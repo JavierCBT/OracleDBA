@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1120">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Oracle 19c DBA | Certification Suite</title>
+  <title>Certification Hub | Oracle 19c DBA &amp; Microsoft AZ-900</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
   <link rel="stylesheet" href="assets/css/simulator.css">
@@ -15,10 +15,10 @@
 
 <header>
   <div class="brand">
-    <span class="brand-badge">Oracle 19c</span>
+    <span class="brand-badge">Cert Hub</span>
     <div>
-      <h1>Oracle DBA &mdash; Certification Hub</h1>
-      <small class="brand-sub">Web Simulators &bull; Compatible with PC, iPad &amp; Android</small>
+      <h1>Certification Exam Suite</h1>
+      <small class="brand-sub">Oracle 19c &amp; Microsoft Azure &bull; Compatible with PC, iPad &amp; Android</small>
     </div>
   </div>
   <div class="header-actions">
@@ -33,7 +33,7 @@
 
 <main>
   <div class="portal-hero">
-    <h1>Oracle 19c Exam Simulators</h1>
+    <h1>Enterprise Certification Simulators</h1>
     <p>Interactive exam practice with audited questions, detailed technical explanations, official references, and 100% offline support for PC &amp; Tablet.</p>
   </div>
 
@@ -107,6 +107,41 @@
         Launch 1Z0-083 Simulator &rarr;
       </a>
     </div>
+
+    <!-- Card AZ-900 -->
+    <div class="exam-card">
+      <div class="exam-card-header">
+        <div>
+          <span class="badge badge-id" style="margin-bottom:8px; display:inline-block;">AZ-900</span>
+          <h2 class="exam-card-title">Azure Fundamentals</h2>
+          <div class="exam-card-subtitle">Microsoft Certified: Azure Fundamentals (Cloud, Services &amp; Governance).</div>
+        </div>
+        <span class="brand-badge">Azure</span>
+      </div>
+
+      <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
+        <strong>Domains:</strong> Cloud Concepts, Azure Architecture &amp; Services, and Management &amp; Governance.
+      </div>
+
+      <div class="exam-card-stats">
+        <div>
+          <div class="exam-card-stat-val" id="stats-az900-total">647</div>
+          <div class="exam-card-stat-label">Questions</div>
+        </div>
+        <div>
+          <div class="exam-card-stat-val" id="stats-az900-mastered" style="color:var(--success);">0</div>
+          <div class="exam-card-stat-label">Mastered</div>
+        </div>
+        <div>
+          <div class="exam-card-stat-val" id="stats-az900-acc">0%</div>
+          <div class="exam-card-stat-label">Accuracy</div>
+        </div>
+      </div>
+
+      <a href="az-900/" class="button primary exam-card-btn">
+        Launch AZ-900 Simulator &rarr;
+      </a>
+    </div>
   </div>
 
   <!-- Automatic GitHub Gist Sync Info -->
@@ -141,6 +176,10 @@
     // 1Z0-083
     const stats83 = JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-083') || localStorage.getItem('1z0_stats_en') || '{}');
     updateExamStats('83', stats83);
+
+    // AZ-900
+    const statsAz900 = JSON.parse(localStorage.getItem('az900_stats_v1') || '{}');
+    updateExamStats('az900', statsAz900);
   }
 
   function updateExamStats(prefix, stats) {
@@ -180,6 +219,10 @@
         '1z0-083': {
           stats: JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-083') || localStorage.getItem('1z0_stats_en') || '{}'),
           threshold: localStorage.getItem('oracle_dba_threshold_1z0-083') || localStorage.getItem('1z0_threshold_en') || '3'
+        },
+        'az-900': {
+          stats: JSON.parse(localStorage.getItem('az900_stats_v1') || '{}'),
+          threshold: localStorage.getItem('az900_threshold_v1') || '3'
         }
       }
     };
@@ -210,12 +253,21 @@
             localStorage.setItem('oracle_dba_stats_1z0-083', JSON.stringify(data.exams['1z0-083'].stats || {}));
             localStorage.setItem('oracle_dba_threshold_1z0-083', data.exams['1z0-083'].threshold || '3');
           }
+          if (data.exams['az-900']) {
+            localStorage.setItem('az900_stats_v1', JSON.stringify(data.exams['az-900'].stats || {}));
+            localStorage.setItem('az900_threshold_v1', data.exams['az-900'].threshold || '3');
+          }
           loadDashboardStats();
           alert('Global progress successfully imported!');
         } else if (data.examId && data.stats) {
           // Individual backup
-          localStorage.setItem(`oracle_dba_stats_${data.examId}`, JSON.stringify(data.stats));
-          if (data.threshold) localStorage.setItem(`oracle_dba_threshold_${data.examId}`, data.threshold);
+          if (data.examId === 'az-900') {
+            localStorage.setItem('az900_stats_v1', JSON.stringify(data.stats));
+            if (data.threshold) localStorage.setItem('az900_threshold_v1', data.threshold);
+          } else {
+            localStorage.setItem(`oracle_dba_stats_${data.examId}`, JSON.stringify(data.stats));
+            if (data.threshold) localStorage.setItem(`oracle_dba_threshold_${data.examId}`, data.threshold);
+          }
           loadDashboardStats();
           alert(`Progress for ${data.examId} successfully imported!`);
         } else {

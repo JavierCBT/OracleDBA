@@ -127,7 +127,7 @@ def validate_exam(json_path):
 if __name__ == '__main__':
     data_dir = os.path.join(os.path.dirname(__file__), '..', 'data')
     success = True
-    for exam in ['1z0-078.json', '1z0-083.json']:
+    for exam in ['1z0-078.json', '1z0-083.json', 'az-900.json']:
         filepath = os.path.join(data_dir, exam)
         if not validate_exam(filepath):
             success = False

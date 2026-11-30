@@ -1,7 +1,7 @@
 {
-  "name": "Oracle 19c DBA Exam Simulator",
-  "short_name": "OracleDBA",
-  "description": "Enterprise Exam Simulator & Study Suite for Oracle 1Z0-078 and 1Z0-083 Certifications",
+  "name": "Oracle & Azure Certification Exam Simulator",
+  "short_name": "CertHub",
+  "description": "Enterprise Exam Simulator & Study Suite for Oracle 1Z0-078, 1Z0-083, and Microsoft AZ-900 Certifications",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "any",

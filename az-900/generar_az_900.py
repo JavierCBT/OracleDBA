@@ -13,6 +13,7 @@ from typing import Any, Dict, List
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "az900_questions.json"
+HUB_DATA_PATH = BASE_DIR.parent / "data" / "az-900.json"
 OUTPUT_HTML = BASE_DIR / "az-900.html"
 
 VALID_DOMAINS = {
@@ -2101,6 +2102,9 @@ def compile_html() -> None:
     )
 
     OUTPUT_HTML.write_text(html, encoding="utf-8")
+    if HUB_DATA_PATH.parent.exists():
+        HUB_DATA_PATH.write_text(json.dumps(questions, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Synced hub dataset -> {HUB_DATA_PATH}")
     print(f"Compiled {OUTPUT_HTML} ({OUTPUT_HTML.stat().st_size:,} bytes, {len(questions)} questions).")
     print(f"Domain counts: {counts}")
 

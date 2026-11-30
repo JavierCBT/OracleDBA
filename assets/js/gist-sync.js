@@ -71,6 +71,9 @@
     const stats83 = JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-083') || localStorage.getItem('1z0_stats_en') || '{}');
     const th83 = parseInt(localStorage.getItem('oracle_dba_threshold_1z0-083') || localStorage.getItem('1z0_threshold_en') || '3', 10);
 
+    const statsAz900 = JSON.parse(localStorage.getItem('az900_stats_v1') || '{}');
+    const thAz900 = parseInt(localStorage.getItem('az900_threshold_v1') || '3', 10);
+
     return {
       version: '2.0',
       updatedAt: new Date().toISOString(),
@@ -84,6 +87,11 @@
         '1z0-083': {
           stats: stats83,
           threshold: th83,
+          updatedAt: new Date().toISOString()
+        },
+        'az-900': {
+          stats: statsAz900,
+          threshold: thAz900,
           updatedAt: new Date().toISOString()
         }
       }
@@ -140,6 +148,19 @@
       localStorage.setItem('oracle_dba_stats_1z0-083', JSON.stringify(merged83));
       if (remote83.threshold) {
         localStorage.setItem('oracle_dba_threshold_1z0-083', remote83.threshold);
+      }
+      modified = true;
+    }
+
+    // Merge AZ-900
+    if (remotePayload.exams['az-900']) {
+      const remoteAz = remotePayload.exams['az-900'];
+      const localAz = JSON.parse(localStorage.getItem('az900_stats_v1') || '{}');
+      const mergedAz = mergeExamStats(localAz, remoteAz.stats || {});
+
+      localStorage.setItem('az900_stats_v1', JSON.stringify(mergedAz));
+      if (remoteAz.threshold) {
+        localStorage.setItem('az900_threshold_v1', remoteAz.threshold);
       }
       modified = true;
     }

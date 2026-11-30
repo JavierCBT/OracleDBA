@@ -1,6 +1,6 @@
 /**
- * OracleDBA Exam Simulator Core Engine
- * Unified engine for 1Z0-078 and 1Z0-083 simulators.
+ * Exam Simulator Core Engine
+ * Unified engine for Oracle 1Z0-078, 1Z0-083, and Microsoft AZ-900 simulators.
  * Supports Desktop, Tablet (Touch/Swipe), and Offline PWA.
  */
 
@@ -14,10 +14,14 @@
     dataPath: '',
     examCount: 60,
     timeLimitSeconds: 7200,
+    passingPercent: 65,
     storageKey: '',
     thresholdKey: '',
     legacyStorageKey: '',
-    legacyThresholdKey: ''
+    legacyThresholdKey: '',
+    backupPrefix: 'oracle',
+    docSectionTitle: 'Oracle 19c Documentation',
+    docUrlRegex: /^https:\/\/docs\.oracle\.com\//
   };
 
   let ALL_QUESTIONS = [];
@@ -273,6 +277,7 @@
   function setMode(mode) {
     currentMode = mode;
     currentIndex = 0;
+    currentQuestionId = null;
     selectedAnswers.clear();
     checkedCurrent = false;
 
@@ -315,6 +320,7 @@
     examAnswers = {};
     examSecondsRemaining = config.timeLimitSeconds || 7200;
     currentIndex = 0;
+    currentQuestionId = null;
 
     if (examTimerInterval) clearInterval(examTimerInterval);
     updateTimerDisplay();
@@ -535,6 +541,13 @@
       renderActiveFiltersBar();
       updateHeaderStats();
       return;
+    }
+
+    if (currentQuestionId !== null) {
+      const matchIdx = filtered.findIndex(q => q.id === currentQuestionId);
+      if (matchIdx !== -1) {
+        currentIndex = matchIdx;
+      }
     }
 
     if (currentIndex >= filtered.length) currentIndex = 0;
@@ -790,7 +803,6 @@
       // Current question was filtered out (e.g. mastered or cleared from weak list)
       currentIndex = findTargetIndexAfterRemoval(filtered, currentQuestionId, direction);
     }
-
     renderCurrentQuestion();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -854,6 +866,7 @@
 
     if (idx !== -1) {
       currentIndex = idx;
+      currentQuestionId = filtered[idx].id;
       renderCurrentQuestion();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -897,6 +910,7 @@
     const newIdx = updatedFiltered.findIndex(q => q.id === targetId);
     if (newIdx !== -1) {
       currentIndex = newIdx;
+      currentQuestionId = updatedFiltered[newIdx].id;
       renderCurrentQuestion();
       if (filterAdjusted) {
         showJumpFeedback(`Showing #${targetId} (filter unhidden)`);
@@ -907,6 +921,7 @@
 
   function onSearch() {
     currentIndex = 0;
+    currentQuestionId = null;
     renderCurrentQuestion();
   }
 
@@ -931,7 +946,8 @@
     });
 
     const pct = Math.round((correctCount / examQuestions.length) * 100);
-    const passed = pct >= 65;
+    const passPct = config.passingPercent || 65;
+    const passed = pct >= passPct;
 
     let domSummary = Object.keys(domainStats).map(d => {
       const s = domainStats[d];
@@ -943,7 +959,7 @@
       container.innerHTML = `
         <div class="question-card" style="text-align:center; padding:30px;">
           <h2 style="color:${passed ? 'var(--success)' : 'var(--error)'}">${passed ? '🎉 PASSED!' : '❌ NOT PASSED'}</h2>
-          <p style="font-size:1.2rem; margin:14px 0;">Final Score: <strong>${pct}%</strong> (Passing Threshold: 65%)</p>
+          <p style="font-size:1.2rem; margin:14px 0;">Final Score: <strong>${pct}%</strong> (Passing Threshold: ${passPct}%)</p>
           <p style="color:var(--text-muted); margin-bottom:20px;">Correct: ${correctCount} of ${examQuestions.length} questions</p>
           <div style="text-align:left; background:#0b1120; padding:16px; border-radius:8px; border:1px solid var(--border); max-width:420px; margin:0 auto 20px auto;">
             <h4 style="margin-bottom:8px; color:var(--accent);">Domain Breakdown:</h4>
@@ -1050,7 +1066,8 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `oracle_${config.examId}_backup_${new Date().toISOString().slice(0, 10)}.json`;
+    const prefix = config.backupPrefix || 'oracle';
+    a.download = `${prefix}_${config.examId}_backup_${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -1135,13 +1152,13 @@
 
   function renderExplanation(text) {
     const source = String(text || '');
-    const blockPattern = /```(?:sql|text|bash|shell)?\s*([\s\S]*?)```/gi;
+    const blockPattern = /```(?:[a-z0-9_-]+)?\s*\n?([\s\S]*?)```/gi;
     let html = '';
     let lastIndex = 0;
     let match;
     while ((match = blockPattern.exec(source)) !== null) {
       html += renderExplanationText(source.slice(lastIndex, match.index));
-      html += `<pre class="explanation-code"><code>${escapeHtml(match[1].trim())}</code></pre>`;
+      html += `<pre class="code-block explanation-code"><code>${escapeHtml(match[1].trim())}</code></pre>`;
       lastIndex = blockPattern.lastIndex;
     }
     html += renderExplanationText(source.slice(lastIndex));
@@ -1156,12 +1173,15 @@
       .sort((a, b) => b.length - a.length);
 
     sorted.forEach(kw => {
-      const trimmed = String(kw).trim();
+      const trimmed = escapeHtml(String(kw).trim());
       const escapedKw = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const boundaryPrefix = /^\w/.test(trimmed) ? '\\b' : '';
       const boundarySuffix = /\w$/.test(trimmed) ? '\\b' : '';
       const regex = new RegExp(`(${boundaryPrefix}${escapedKw}${boundarySuffix})`, 'gi');
-      escaped = escaped.replace(regex, '<mark class="mnemonic-kw">$1</mark>');
+      escaped = escaped.split(/(<[^>]+>)/g).map(part => {
+        if (part.startsWith('<')) return part;
+        return part.replace(regex, '<mark class="mnemonic-kw">$1</mark>');
+      }).join('');
     });
     return escaped;
   }
@@ -1207,14 +1227,16 @@
       ? `<div class="review-note"><strong>Review Note</strong><br>${renderExplanationText(q.review_note)}</div>`
       : '';
 
-    const refs = (q.sources || []).filter(ref => /^https:\/\/docs\.oracle\.com\//.test(ref.url));
+    const docRegex = config.docUrlRegex || /^https:\/\/docs\.oracle\.com\//;
+    const docTitle = config.docSectionTitle || 'Oracle 19c Documentation';
+    const refs = (q.sources || []).filter(ref => docRegex.test(ref.url));
     const links = refs.map(ref => `
       <a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">
-        🔗 ${escapeHtml(ref.title || 'Oracle 19c Documentation')}
+        🔗 ${escapeHtml(ref.title || docTitle)}
       </a>
     `).join('');
 
-    const docSection = links ? `<div class="oracle-reference"><strong>Oracle 19c Documentation</strong>${links}</div>` : '';
+    const docSection = links ? `<div class="oracle-reference"><strong>${escapeHtml(docTitle)}</strong>${links}</div>` : '';
 
     return `
       ${mnemonicBox}
@@ -1233,15 +1255,16 @@
       .replace(/([^\n])\n(\s*1\.\s+)/g, '$1\n\n$2')
       .replace(/\n(\d+\.\s+[^\n]+)\n(?!\s*(?:\d+\.|`))([^\n])/g, '\n$1\n\n$2')
       .replace(/([.!?:])\s+(?=(?:Which|What|How|When|Where|Why|To what|In which|For which|From which|At what|Under what|Choose)\b[^?]*\?(?:\s*\(Choose[^)]*\))?\s*$)/i, '$1\n\n');
-    const parts = formatted.split(/```(?:text|sql)?/g);
+    const blockPattern = /```(?:[a-z0-9_-]+)?\s*\n?([\s\S]*?)```/gi;
     let result = '';
-    for (let i = 0; i < parts.length; i++) {
-      if (i % 2 === 1) {
-        result += '<pre class="code-block">' + escapeHtml(parts[i].trim()) + '</pre>';
-      } else {
-        result += escapeHtml(parts[i]);
-      }
+    let lastIndex = 0;
+    let match;
+    while ((match = blockPattern.exec(formatted)) !== null) {
+      result += escapeHtml(formatted.slice(lastIndex, match.index)).replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+      result += '<pre class="code-block">' + escapeHtml(match[1].trim()) + '</pre>';
+      lastIndex = blockPattern.lastIndex;
     }
+    result += escapeHtml(formatted.slice(lastIndex)).replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
     return result;
   }
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oracledba-cache-v15';
+const CACHE_NAME = 'oracledba-cache-v16';
 
 const STATIC_ASSETS = [
   './',
@@ -12,10 +12,14 @@ const STATIC_ASSETS = [
   './assets/icons/icon-512.png',
   './data/1z0-078.json',
   './data/1z0-083.json',
+  './data/az-900.json',
   './1z0-078/',
   './1z0-078/index.html',
   './1z0-083/',
-  './1z0-083/index.html'
+  './1z0-083/index.html',
+  './az-900/',
+  './az-900/index.html',
+  './az-900/az-900.html'
 ];
 
 self.addEventListener('install', event => {
