@@ -463,6 +463,7 @@
     }
 
     currentIndex = 0;
+    currentQuestionId = null;
     renderCurrentQuestion();
   }
 
@@ -789,6 +790,7 @@
     if (filtered.length === 0) {
       if (currentQuestionId !== null) {
         currentIndex = 0;
+        currentQuestionId = null;
         renderCurrentQuestion();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -803,6 +805,7 @@
       // Current question was filtered out (e.g. mastered or cleared from weak list)
       currentIndex = findTargetIndexAfterRemoval(filtered, currentQuestionId, direction);
     }
+    currentQuestionId = filtered[currentIndex] ? filtered[currentIndex].id : null;
     renderCurrentQuestion();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
