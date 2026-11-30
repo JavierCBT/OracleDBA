@@ -10,5 +10,13 @@ desktop.ini
 
 # Logs and temp files
 *.log
+*.tmp
 scratch/
 __pycache__/
+
+# AZ-900 local scraping & profile artifacts
+az-900/.pw_profile/
+az-900/raw_pages/
+az-900/raw_api/
+az-900/github_sources/
+az-900/az900_raw.json
