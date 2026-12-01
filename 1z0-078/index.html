@@ -33,6 +33,7 @@
 
   <div class="header-actions">
     <button type="button" class="gist-sync-status" onclick="GistSync.openModal()" title="GitHub Gist Synchronization">☁️ Connect Gist</button>
+    <button type="button" onclick="OracleApp.openHistoryModal()" title="Exam Simulator History">📊 History (<span id="history-count">0</span>)</button>
     <button type="button" onclick="OracleApp.exportProgress()" title="Export progress to JSON">💾 Backup</button>
     <button type="button" onclick="document.getElementById('import-input').click()" title="Import progress from JSON">📥 Restore</button>
     <input type="file" id="import-input" accept=".json" style="display:none;" onchange="OracleApp.importProgress(this)">
@@ -86,20 +87,12 @@
   </div>
 </div>
 
+<script src="../assets/js/storage-adapter.js"></script>
 <script src="../assets/js/simulator-core.js"></script>
 <script src="../assets/js/gist-sync.js"></script>
 <script>
   window.addEventListener('DOMContentLoaded', () => {
-    OracleApp.init({
-      examId: '1z0-078',
-      examTitle: 'Oracle 1Z0-078 — RAC & Grid Infrastructure',
-      examBadge: 'RAC 19c',
-      dataPath: '../data/1z0-078.json',
-      examCount: 60,
-      timeLimitSeconds: 7200,
-      legacyStorageKey: '1z0_078_stats_v2',
-      legacyThresholdKey: '1z0_078_threshold_v2'
-    });
+    OracleApp.initFromCatalog('1z0-078', '../data/catalog.json');
   });
 
   // Register PWA Service Worker

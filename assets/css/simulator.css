@@ -1017,6 +1017,122 @@ mark.mnemonic-kw {
   gap: 10px;
 }
 
+/* History Modal */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-empty {
+  background: #0b1120;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.history-item {
+  background: #0b1120;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.history-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.4px;
+}
+
+.history-pass {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid #059669;
+}
+
+.history-fail {
+  background: var(--error-bg);
+  color: #fda4af;
+  border: 1px solid var(--error);
+}
+
+.history-timeout-tag {
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--warning-bg);
+  color: #fde047;
+  border: 1px solid #d97706;
+  font-weight: 600;
+}
+
+.history-domain-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.history-domain-pill {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: #cbd5e1;
+}
+
+.history-wrong-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(51, 65, 85, 0.7);
+}
+
+.history-wrong-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.history-wrong-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button.history-wrong-chip {
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  background: var(--error-bg);
+  border-color: rgba(244, 63, 94, 0.5);
+  color: #fda4af;
+}
+
+button.history-wrong-chip:hover {
+  border-color: var(--error);
+  color: #fff;
+}
+
 /* ==========================================================================
    Portal / Index Styles
    ========================================================================== */
@@ -1092,11 +1208,29 @@ mark.mnemonic-kw {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 14px;
-  margin: 20px 0;
+  margin: 20px 0 10px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   text-align: center;
+}
+
+.exam-card-history {
+  background: rgba(11, 17, 32, 0.7);
+  border: 1px solid rgba(51, 65, 85, 0.7);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.exam-card-history-val {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
 }
 
 .exam-card-stat-val {

@@ -147,7 +147,8 @@ OracleDBA/
 │   ├── css/
 │   │   └── simulator.css        # Unified responsive stylesheet (dark theme)
 │   ├── js/
-│   │   ├── simulator-core.js    # Core exam engine, filters, Fisher-Yates & swipe
+│   │   ├── storage-adapter.js   # Catalog loader, StorageAdapter & history helpers
+│   │   ├── simulator-core.js    # Core exam engine, filters, history, Fisher-Yates & swipe
 │   │   └── gist-sync.js         # GitHub Gist two-way cloud sync service
 │   └── icons/
 │       ├── icon.svg             # Scalable vector icon
@@ -155,6 +156,7 @@ OracleDBA/
 │       └── icon-512.png         # High-resolution splash icon
 │
 ├── data/
+│   ├── catalog.json             # Single source of truth for exam metadata & storage keys
 │   ├── 1z0-078.json             # 78 verified questions dataset
 │   ├── 1z0-083.json             # 181 verified questions dataset
 │   └── az-900.json              # 647 verified questions dataset

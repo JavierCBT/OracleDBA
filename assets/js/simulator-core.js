@@ -17,6 +17,7 @@
     passingPercent: 65,
     storageKey: '',
     thresholdKey: '',
+    historyKey: '',
     metaKey: '',
     legacyStorageKey: '',
     legacyThresholdKey: '',
@@ -29,6 +30,7 @@
   let currentIndex = 0;
   let currentQuestionId = null;
   let userStats = {};
+  let examHistory = [];
   let masteryThreshold = 3;
   let currentMode = 'study'; // 'study', 'exam', 'weak', 'memory'
   let activeFilters = {
@@ -42,14 +44,38 @@
   let examQuestions = [];
   let examAnswers = {};
   let examTimerInterval = null;
+  let examInitialSeconds = 7200;
   let examSecondsRemaining = 7200;
 
   // Touch swipe support for tablets/phones
   let touchStartX = 0;
   let touchStartY = 0;
 
+  function storageGet(key) {
+    return global.CertStorage ? global.CertStorage.StorageAdapter.get(key) : localStorage.getItem(key);
+  }
+
+  function storageSet(key, value) {
+    if (global.CertStorage) {
+      global.CertStorage.StorageAdapter.set(key, value);
+    } else {
+      localStorage.setItem(key, String(value));
+    }
+  }
+
   function loadStatsAndThresholdFromStorage() {
-    const savedThreshold = localStorage.getItem(config.thresholdKey);
+    if (global.CertStorage && config.examId) {
+      const state = global.CertStorage.readExamState(config.examId);
+      masteryThreshold = state.threshold;
+      const sel = document.getElementById('threshold-select');
+      if (sel) sel.value = String(masteryThreshold);
+      userStats = state.stats || {};
+      examHistory = state.history || [];
+      updateHistoryButtonBadge();
+      return;
+    }
+
+    const savedThreshold = storageGet(config.thresholdKey);
     if (savedThreshold) {
       const parsedThreshold = parseInt(savedThreshold, 10);
       if (!isNaN(parsedThreshold) && parsedThreshold > 0) {
@@ -59,7 +85,7 @@
       }
     }
 
-    const savedStats = localStorage.getItem(config.storageKey);
+    const savedStats = storageGet(config.storageKey);
     if (savedStats) {
       try {
         const parsedStats = JSON.parse(savedStats);
@@ -70,25 +96,49 @@
     } else {
       userStats = {};
     }
+
+    const savedHistory = storageGet(config.historyKey);
+    if (savedHistory) {
+      try {
+        const parsedHistory = JSON.parse(savedHistory);
+        examHistory = Array.isArray(parsedHistory) ? parsedHistory : [];
+      } catch (e) {
+        examHistory = [];
+      }
+    } else {
+      examHistory = [];
+    }
+    updateHistoryButtonBadge();
   }
 
   function readMeta() {
-    if (!config.metaKey) return { resetAt: 0, thresholdUpdatedAt: 0 };
+    if (global.CertStorage && config.examId) {
+      return global.CertStorage.readExamState(config.examId).meta;
+    }
+    if (!config.metaKey) return { resetAt: 0, thresholdUpdatedAt: 0, historyResetAt: 0 };
     try {
-      const parsed = JSON.parse(localStorage.getItem(config.metaKey) || '{}');
+      const parsed = JSON.parse(storageGet(config.metaKey) || '{}');
       return {
         resetAt: Number(parsed.resetAt) || 0,
-        thresholdUpdatedAt: Number(parsed.thresholdUpdatedAt) || 0
+        thresholdUpdatedAt: Number(parsed.thresholdUpdatedAt) || 0,
+        historyResetAt: Number(parsed.historyResetAt) || 0
       };
     } catch (e) {
-      return { resetAt: 0, thresholdUpdatedAt: 0 };
+      return { resetAt: 0, thresholdUpdatedAt: 0, historyResetAt: 0 };
     }
   }
 
   function writeMeta(patch) {
     if (!config.metaKey) return;
     const next = Object.assign(readMeta(), patch);
-    localStorage.setItem(config.metaKey, JSON.stringify(next));
+    storageSet(config.metaKey, JSON.stringify(next));
+  }
+
+  function updateHistoryButtonBadge() {
+    const countEl = document.getElementById('history-count');
+    if (countEl) {
+      countEl.textContent = String(examHistory.length);
+    }
   }
 
   function reloadFromStorage() {
@@ -97,15 +147,79 @@
     if (ALL_QUESTIONS.length > 0) {
       updateHeaderStats();
       updateCardStreakIndicator(getCurrentQuestion());
+      const historyModal = document.getElementById('history-modal');
+      if (historyModal && historyModal.classList.contains('active')) {
+        renderHistoryModalBody();
+      }
     }
   }
 
+  function applyCatalogDomMetadata(entry) {
+    if (!entry) return;
+    if (entry.pageTitle) document.title = entry.pageTitle;
+
+    const brandBadge = document.querySelector('header .brand-badge');
+    if (brandBadge && (entry.examBadge || entry.badge)) {
+      brandBadge.textContent = entry.examBadge || entry.badge;
+    }
+    const brandTitle = document.querySelector('header .brand h1');
+    if (brandTitle && entry.examTitle) {
+      brandTitle.textContent = entry.examTitle;
+    }
+    const searchInput = document.getElementById('search-input');
+    if (searchInput && entry.searchPlaceholder) {
+      searchInput.placeholder = entry.searchPlaceholder;
+    }
+    const examSummary = document.querySelector('#exam-controls > div:first-child');
+    if (examSummary && entry.examCount && entry.timeLimitSeconds) {
+      const mins = Math.round(entry.timeLimitSeconds / 60);
+      examSummary.innerHTML = `Exam Mode: <strong>${entry.examCount} Random Questions</strong> (Time Limit: ${mins} mins)`;
+    }
+    const timerEl = document.getElementById('exam-timer');
+    if (timerEl && entry.timeLimitSeconds) {
+      const mins = Math.floor(entry.timeLimitSeconds / 60);
+      const secs = entry.timeLimitSeconds % 60;
+      timerEl.textContent = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+    const resetHint = document.querySelector('#reset-modal p');
+    if (resetHint && entry.resetHint) {
+      resetHint.textContent = entry.resetHint;
+    }
+  }
+
+  async function initFromCatalog(examId, catalogPath = '../data/catalog.json') {
+    if (global.CertStorage) {
+      await global.CertStorage.loadCatalog(catalogPath);
+      const entry = global.CertStorage.getExamConfig(examId);
+      if (entry) {
+        applyCatalogDomMetadata(entry);
+        const prepared = Object.assign({}, entry);
+        if (!prepared.examId) prepared.examId = entry.id || examId;
+        if (!prepared.examBadge) prepared.examBadge = entry.badge;
+        if (!prepared.docUrlRegex && prepared.docUrlPattern) {
+          prepared.docUrlRegex = new RegExp(prepared.docUrlPattern);
+        }
+        initExamSimulator(prepared);
+        return;
+      }
+    }
+    initExamSimulator({ examId: examId });
+  }
+
   function initExamSimulator(userConfig) {
-    config = Object.assign(config, userConfig);
+    const normalized = Object.assign({}, userConfig);
+    if (!normalized.examId && normalized.id) {
+      normalized.examId = normalized.id;
+    }
+    if (!normalized.docUrlRegex && normalized.docUrlPattern) {
+      normalized.docUrlRegex = new RegExp(normalized.docUrlPattern);
+    }
+    config = Object.assign(config, normalized);
 
     // Setup Storage Keys
     if (!config.storageKey) config.storageKey = `oracle_dba_stats_${config.examId}`;
     if (!config.thresholdKey) config.thresholdKey = `oracle_dba_threshold_${config.examId}`;
+    if (!config.historyKey) config.historyKey = `oracle_dba_history_${config.examId}`;
     if (!config.metaKey) config.metaKey = `oracle_dba_meta_${config.examId}`;
 
     // Migrate legacy progress if present
@@ -204,7 +318,7 @@
 
     // Keep open tabs synchronized with localStorage updates
     window.addEventListener('storage', e => {
-      if (!e.key || e.key === config.storageKey || e.key === config.thresholdKey || e.key === config.metaKey) {
+      if (!e.key || e.key === config.storageKey || e.key === config.thresholdKey || e.key === config.historyKey || e.key === config.metaKey) {
         reloadFromStorage();
       }
     });
@@ -374,7 +488,8 @@
     const count = Math.min(config.examCount, ALL_QUESTIONS.length);
     examQuestions = shuffled.slice(0, count);
     examAnswers = {};
-    examSecondsRemaining = config.timeLimitSeconds || 7200;
+    examInitialSeconds = config.timeLimitSeconds || 7200;
+    examSecondsRemaining = examInitialSeconds;
     currentIndex = 0;
     currentQuestionId = null;
 
@@ -385,8 +500,10 @@
       updateTimerDisplay();
       if (examSecondsRemaining <= 0) {
         clearInterval(examTimerInterval);
+        examSecondsRemaining = 0;
+        updateTimerDisplay();
         alert('Time limit reached! Submitting exam automatically.');
-        finishExam();
+        finishExam({ timedOut: true });
       }
     }, 1000);
 
@@ -934,7 +1051,10 @@
 
     const targetId = parseInt(val, 10);
     if (isNaN(targetId)) return;
+    jumpToQuestionById(targetId);
+  }
 
+  function jumpToQuestionById(targetId) {
     const filtered = getFilteredQuestions();
     const idx = filtered.findIndex(q => q.id === targetId);
 
@@ -1004,29 +1124,91 @@
     renderCurrentQuestion();
   }
 
-  function finishExam() {
+  function formatDuration(totalSeconds) {
+    const secs = Math.max(0, Math.round(Number(totalSeconds) || 0));
+    const hours = Math.floor(secs / 3600);
+    const mins = Math.floor((secs % 3600) / 60);
+    const remSecs = secs % 60;
+    if (hours > 0) {
+      return `${hours}h ${mins < 10 ? '0' : ''}${mins}m ${remSecs < 10 ? '0' : ''}${remSecs}s`;
+    }
+    return `${mins}m ${remSecs < 10 ? '0' : ''}${remSecs}s`;
+  }
+
+  function finishExam(options = {}) {
+    const timedOut = Boolean(options && options.timedOut);
+
+    let answeredCount = 0;
+    examQuestions.forEach(q => {
+      if (examAnswers[q.id] && examAnswers[q.id].length > 0) {
+        answeredCount++;
+      }
+    });
+    const unansweredCount = examQuestions.length - answeredCount;
+
+    if (!timedOut && examQuestions.length > 0 && unansweredCount > 0) {
+      const msg = unansweredCount === examQuestions.length
+        ? `You have not answered any questions (${unansweredCount} unanswered). Submit exam anyway?`
+        : `You still have ${unansweredCount} unanswered question${unansweredCount === 1 ? '' : 's'}. Submit exam anyway?`;
+      if (!confirm(msg)) {
+        return;
+      }
+    }
+
     if (examTimerInterval) clearInterval(examTimerInterval);
 
     let correctCount = 0;
     const domainStats = {};
+    const wrongIds = [];
 
     examQuestions.forEach(q => {
       if (!domainStats[q.domain]) domainStats[q.domain] = { total: 0, correct: 0 };
       domainStats[q.domain].total++;
 
       const userAns = examAnswers[q.id] || [];
+      const hasAnswered = userAns.length > 0;
       const correctSet = new Set(q.correct);
-      const isCorrect = userAns.length === q.correct.length && userAns.every(a => correctSet.has(a));
+      const isCorrect = hasAnswered && userAns.length === q.correct.length && userAns.every(a => correctSet.has(a));
 
       if (isCorrect) {
         correctCount++;
         domainStats[q.domain].correct++;
+      } else if (hasAnswered) {
+        wrongIds.push(q.id);
       }
     });
 
     const pct = examQuestions.length > 0 ? Math.round((correctCount / examQuestions.length) * 100) : 0;
     const passPct = config.passingPercent || 65;
     const passed = pct >= passPct;
+    const durationSeconds = Math.max(0, examInitialSeconds - Math.max(0, examSecondsRemaining));
+
+    if (answeredCount > 0 && examQuestions.length > 0) {
+      const attempt = {
+        id: 'exam_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8),
+        completedAt: new Date().toISOString(),
+        scorePct: pct,
+        correct: correctCount,
+        total: examQuestions.length,
+        answered: answeredCount,
+        passed: passed,
+        passingPercent: passPct,
+        durationSeconds: durationSeconds,
+        timedOut: timedOut,
+        domainStats: domainStats,
+        wrongIds: wrongIds
+      };
+      if (global.CertStorage) {
+        examHistory = global.CertStorage.appendExamAttempt(config.examId, attempt, 50);
+      } else {
+        examHistory = [attempt].concat(examHistory).slice(0, 50);
+        storageSet(config.historyKey, JSON.stringify(examHistory));
+      }
+      updateHistoryButtonBadge();
+      if (global.GistSync && typeof global.GistSync.triggerDebouncedSync === 'function') {
+        global.GistSync.triggerDebouncedSync();
+      }
+    }
 
     let domSummary = Object.keys(domainStats).map(d => {
       const s = domainStats[d];
@@ -1034,21 +1216,117 @@
       return `<li><strong>${escapeHtml(d.toUpperCase())}</strong>: ${s.correct} / ${s.total} (${domPct}%)</li>`;
     }).join('');
 
+    const skippedHistoryNote = answeredCount === 0
+      ? `<p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:16px;">Not saved to history (0 questions answered).</p>`
+      : '';
+
     const container = document.getElementById('quiz-container');
     if (container) {
       container.innerHTML = `
         <div class="question-card" style="text-align:center; padding:30px;">
           <h2 style="color:${passed ? 'var(--success)' : 'var(--error)'}">${passed ? '🎉 PASSED!' : '❌ NOT PASSED'}</h2>
           <p style="font-size:1.2rem; margin:14px 0;">Final Score: <strong>${pct}%</strong> (Passing Threshold: ${passPct}%)</p>
-          <p style="color:var(--text-muted); margin-bottom:20px;">Correct: ${correctCount} of ${examQuestions.length} questions</p>
+          <p style="color:var(--text-muted); margin-bottom:12px;">Correct: ${correctCount} of ${examQuestions.length} questions &bull; Answered: ${answeredCount} &bull; Duration: ${formatDuration(durationSeconds)}</p>
+          ${skippedHistoryNote}
           <div style="text-align:left; background:#0b1120; padding:16px; border-radius:8px; border:1px solid var(--border); max-width:420px; margin:0 auto 20px auto;">
             <h4 style="margin-bottom:8px; color:var(--accent);">Domain Breakdown:</h4>
             <ul style="padding-left:20px; font-size:0.9rem; line-height:1.6;">${domSummary}</ul>
           </div>
-          <button type="button" class="primary" onclick="OracleApp.setMode('study')">Return to Study Mode</button>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="primary" onclick="OracleApp.setMode('study')">Return to Study Mode</button>
+            <button type="button" onclick="OracleApp.openHistoryModal()">📊 View History (${examHistory.length})</button>
+          </div>
         </div>
       `;
     }
+  }
+
+  function ensureHistoryModalDOM() {
+    let modal = document.getElementById('history-modal');
+    if (modal) return modal;
+    modal = document.createElement('div');
+    modal.id = 'history-modal';
+    modal.className = 'modal';
+    modal.innerHTML = `
+      <div class="modal-content" style="max-width:640px;">
+        <h3>📊 Exam Simulator History</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">Recent completed exam sessions (up to 50 attempts stored and synced).</p>
+        <div id="history-modal-body" class="history-list"></div>
+        <div class="modal-actions" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <button type="button" style="border-color:var(--warning); color:var(--warning); background:none;" onclick="OracleApp.clearExamHistory()">🗑️ Clear History</button>
+          <button type="button" onclick="OracleApp.closeHistoryModal()">Close</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  function renderHistoryModalBody() {
+    const body = document.getElementById('history-modal-body');
+    if (!body) return;
+
+    if (!examHistory || examHistory.length === 0) {
+      body.innerHTML = `<div class="history-empty">No completed exam attempts yet. Finish an Exam Simulator session with at least 1 answered question to track your scores here.</div>`;
+      return;
+    }
+
+    body.innerHTML = examHistory.map(attempt => {
+      const dateText = new Date(attempt.completedAt).toLocaleString();
+      const statusBadge = attempt.passed
+        ? '<span class="history-badge history-pass">PASSED</span>'
+        : '<span class="history-badge history-fail">NOT PASSED</span>';
+      const timeoutTag = attempt.timedOut ? '<span class="history-timeout-tag">Timed Out</span>' : '';
+      const domChips = Object.keys(attempt.domainStats || {}).sort().map(dom => {
+        const d = attempt.domainStats[dom];
+        const domPct = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+        return `<span class="history-domain-pill">${escapeHtml(dom.toUpperCase())}: ${d.correct}/${d.total} (${domPct}%)</span>`;
+      }).join('');
+
+      const wrongChips = (attempt.wrongIds || []).length > 0
+        ? `<div class="history-wrong-row">
+             <span class="history-wrong-label">Incorrect answers:</span>
+             <div class="history-wrong-chips">
+               ${attempt.wrongIds.map(qid => `<button type="button" class="history-wrong-chip" onclick="OracleApp.reviewHistoryQuestion(${qid})">#${qid}</button>`).join('')}
+             </div>
+           </div>`
+        : '<div class="history-wrong-row"><span class="history-wrong-label" style="color:var(--success);">No incorrect answers in submitted responses.</span></div>';
+
+      return `
+        <div class="history-item">
+          <div class="history-item-header">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              ${statusBadge}
+              <strong style="font-size:1.05rem;">${attempt.scorePct}%</strong>
+              <span style="font-size:0.85rem; color:var(--text-muted);">(${attempt.correct}/${attempt.total} correct, ${attempt.answered} answered)</span>
+              ${timeoutTag}
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(dateText)} &bull; ${formatDuration(attempt.durationSeconds)}</div>
+          </div>
+          <div class="history-domain-pills">${domChips}</div>
+          ${wrongChips}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openHistoryModal() {
+    const modal = ensureHistoryModalDOM();
+    renderHistoryModalBody();
+    modal.classList.add('active');
+  }
+
+  function closeHistoryModal() {
+    const modal = document.getElementById('history-modal');
+    if (modal) modal.classList.remove('active');
+  }
+
+  function reviewHistoryQuestion(qid) {
+    closeHistoryModal();
+    if (currentMode === 'exam' || currentMode === 'memory') {
+      setMode('study');
+    }
+    jumpToQuestionById(qid);
   }
 
   function updateThreshold(val) {
@@ -1056,7 +1334,7 @@
     if (isNaN(parsed) || parsed <= 0) return;
     const now = Date.now();
     masteryThreshold = parsed;
-    localStorage.setItem(config.thresholdKey, String(masteryThreshold));
+    storageSet(config.thresholdKey, String(masteryThreshold));
     writeMeta({ thresholdUpdatedAt: now });
     Object.keys(userStats).forEach(id => {
       if (userStats[id]) {
@@ -1109,6 +1387,7 @@
       html += `<button type="button" onclick="OracleApp.resetDomain('${escapeHtml(d)}')">Reset ${escapeHtml(d.toUpperCase())} Domain (${domainCounts[d]} questions)</button>`;
     });
     html += `<button type="button" class="primary" onclick="OracleApp.resetAll()">⚠️ Reset ALL Progress</button>`;
+    html += `<button type="button" style="border-color:var(--warning); color:var(--warning);" onclick="OracleApp.clearExamHistory()">🗑️ Clear Exam History</button>`;
     modalDomainsContainer.innerHTML = html;
   }
 
@@ -1139,10 +1418,31 @@
     }
   }
 
+  function clearExamHistory() {
+    if (confirm('Are you sure you want to clear your completed exam history for this module?')) {
+      if (global.CertStorage) {
+        global.CertStorage.clearExamHistory(config.examId);
+      } else {
+        storageSet(config.historyKey, JSON.stringify([]));
+        writeMeta({ historyResetAt: Date.now() });
+      }
+      examHistory = [];
+      updateHistoryButtonBadge();
+      const historyModal = document.getElementById('history-modal');
+      if (historyModal && historyModal.classList.contains('active')) {
+        renderHistoryModalBody();
+      }
+      closeResetModal();
+      if (global.GistSync && typeof global.GistSync.triggerDebouncedSync === 'function') {
+        global.GistSync.triggerDebouncedSync();
+      }
+    }
+  }
+
   function saveStats() {
-    localStorage.setItem(config.storageKey, JSON.stringify(userStats));
-    if (window.GistSync && typeof window.GistSync.triggerDebouncedSync === 'function') {
-      window.GistSync.triggerDebouncedSync();
+    storageSet(config.storageKey, JSON.stringify(userStats));
+    if (global.GistSync && typeof global.GistSync.triggerDebouncedSync === 'function') {
+      global.GistSync.triggerDebouncedSync();
     }
   }
 
@@ -1152,7 +1452,8 @@
       examId: config.examId,
       exportedAt: new Date().toISOString(),
       stats: userStats,
-      threshold: masteryThreshold
+      threshold: masteryThreshold,
+      examHistory: examHistory
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -1179,7 +1480,7 @@
             const parsedTh = parseInt(importedExam.threshold, 10);
             if (!isNaN(parsedTh) && parsedTh > 0) {
               masteryThreshold = parsedTh;
-              localStorage.setItem(config.thresholdKey, String(masteryThreshold));
+              storageSet(config.thresholdKey, String(masteryThreshold));
               const sel = document.getElementById('threshold-select');
               if (sel) sel.value = String(masteryThreshold);
             }
@@ -1198,10 +1499,25 @@
             };
           });
           userStats = stampedStats;
-          writeMeta({
+
+          const metaPatch = {
             resetAt: now,
             thresholdUpdatedAt: importedExam.threshold ? now : readMeta().thresholdUpdatedAt
-          });
+          };
+
+          if (Array.isArray(importedExam.examHistory)) {
+            const normalizedHistory = global.CertStorage
+              ? global.CertStorage.normalizeHistoryList(importedExam.examHistory, 0, 50)
+              : importedExam.examHistory.slice(0, 50);
+            examHistory = normalizedHistory;
+            storageSet(config.historyKey, JSON.stringify(examHistory));
+            metaPatch.historyResetAt = global.CertStorage
+              ? global.CertStorage.computeImportHistoryResetAt(examHistory)
+              : 0;
+          }
+
+          writeMeta(metaPatch);
+          updateHistoryButtonBadge();
           saveStats();
           updateHeaderStats();
           renderCurrentQuestion();
@@ -1387,6 +1703,7 @@
   // Public API
   global.OracleApp = {
     init: initExamSimulator,
+    initFromCatalog: initFromCatalog,
     reloadFromStorage: reloadFromStorage,
     renderCurrentQuestion: renderCurrentQuestion,
     updateHeaderStats: updateHeaderStats,
@@ -1402,6 +1719,10 @@
     clearBadgeFilters: clearBadgeFilters,
     clearAllFilters: clearAllFilters,
     finishExam: finishExam,
+    openHistoryModal: openHistoryModal,
+    closeHistoryModal: closeHistoryModal,
+    reviewHistoryQuestion: reviewHistoryQuestion,
+    clearExamHistory: clearExamHistory,
     updateThreshold: updateThreshold,
     resetQuestionStreak: resetQuestionStreak,
     openResetModal: openResetModal,

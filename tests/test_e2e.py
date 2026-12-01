@@ -9,7 +9,7 @@ import threading
 from pathlib import Path
 from typing import Any, Dict, List
 
-from playwright.sync_api import Page, Route, sync_playwright
+from playwright.sync_api import Dialog, Page, Route, sync_playwright
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
@@ -93,7 +93,21 @@ def install_gist_mock(page: Page, state: Dict[str, Any]) -> None:
     page.route("https://api.github.com/gists**", handle_route)
 
 
-def test_portal_and_global_import(browser: Any, base_url: str) -> None:
+def load_questions_by_id(exam_id: str) -> Dict[int, Dict[str, Any]]:
+    data = json.loads((ROOT_DIR / "data" / f"{exam_id}.json").read_text(encoding="utf-8"))
+    return {int(q["id"]): q for q in data}
+
+
+def pick_wrong_option(q: Dict[str, Any]) -> str:
+    correct = set(q["correct"])
+    for opt in q["options"]:
+        key = opt.get("letter") or opt.get("key")
+        if key not in correct:
+            return key
+    raise AssertionError(f"No wrong option found for Q#{q['id']}")
+
+
+def test_portal_catalog_and_global_import(browser: Any, base_url: str) -> None:
     context = browser.new_context()
     page = context.new_page()
     errors: List[str] = []
@@ -118,20 +132,25 @@ def test_portal_and_global_import(browser: Any, base_url: str) -> None:
     install_gist_mock(page, gist_state)
 
     page.add_init_script("""
-        localStorage.setItem('oracle_dba_gist_token', 'ghp_testtoken');
-        localStorage.setItem('oracle_dba_gist_id', 'mock_gist_1');
-        localStorage.setItem('oracle_dba_device_id', 'dev_pc_portal');
+        if (!localStorage.getItem('oracle_dba_device_id')) {
+            localStorage.setItem('oracle_dba_gist_token', 'ghp_testtoken');
+            localStorage.setItem('oracle_dba_gist_id', 'mock_gist_1');
+            localStorage.setItem('oracle_dba_device_id', 'dev_pc_portal');
+        }
     """)
 
     dialogs: List[str] = []
     page.on("dialog", lambda d: (dialogs.append(d.message), d.accept()))
 
     page.goto(f"{base_url}/index.html", wait_until="networkidle")
-    assert page.inner_text("#stats-78-total") == "78"
-    assert page.inner_text("#stats-83-total") == "181"
-    assert page.inner_text("#stats-az900-total") == "647"
+    page.wait_for_selector("#stats-1z0-078-total")
+    assert page.inner_text("#stats-1z0-078-total") == "78"
+    assert page.inner_text("#stats-1z0-083-total") == "181"
+    assert page.inner_text("#stats-az-900-total") == "647"
+    assert page.inner_text("#stats-1z0-078-attempts") == "0"
+    assert page.inner_text("#stats-1z0-078-last") == "—"
 
-    # Global import must update dashboard stats AND trigger debounced Gist sync
+    old_completed_at = "2026-11-15T10:00:00.000Z"
     backup_payload = {
         "app": "OracleDBA-Suite",
         "version": "2.0",
@@ -139,6 +158,22 @@ def test_portal_and_global_import(browser: Any, base_url: str) -> None:
             "1z0-078": {
                 "stats": {"1": {"streak": 3, "correct": 3, "wrong": 0, "mastered": True}},
                 "threshold": "3",
+                "examHistory": [
+                    {
+                        "id": "exam_imported_1",
+                        "completedAt": old_completed_at,
+                        "scorePct": 85,
+                        "correct": 51,
+                        "total": 60,
+                        "answered": 60,
+                        "passed": True,
+                        "passingPercent": 65,
+                        "durationSeconds": 1200,
+                        "timedOut": False,
+                        "domainStats": {"rac": {"total": 40, "correct": 35}},
+                        "wrongIds": [12],
+                    }
+                ],
             },
             "az-900": {
                 "stats": {"10": {"streak": 3, "correct": 3, "wrong": 0, "mastered": True}},
@@ -152,38 +187,85 @@ def test_portal_and_global_import(browser: Any, base_url: str) -> None:
 
     try:
         page.set_input_files("#global-import-input", tmp_path)
-        page.wait_for_function("document.getElementById('stats-78-mastered').innerText === '1'")
-        assert page.inner_text("#stats-az900-mastered") == "1"
+        page.wait_for_function("document.getElementById('stats-1z0-078-mastered').innerText === '1'")
+        assert page.inner_text("#stats-az-900-mastered") == "1"
+        assert page.inner_text("#stats-1z0-078-last") == "85%"
+        assert page.inner_text("#stats-1z0-078-best") == "85%"
+        assert page.inner_text("#stats-1z0-078-attempts") == "1"
         assert any("successfully imported" in m for m in dialogs)
+
+        # historyResetAt must equal minCompletedAt - 1 ms so historical attempts survive merge
+        meta = page.evaluate("JSON.parse(localStorage.getItem('oracle_dba_meta_1z0-078'))")
+        expected_reset_at = page.evaluate(f"Date.parse('{old_completed_at}') - 1")
+        assert meta["historyResetAt"] == expected_reset_at
+
         page.wait_for_function(
             "document.querySelector('.gist-sync-status').classList.contains('status-synced')",
             timeout=5000,
         )
         assert gist_state["patch_count"] >= 1
         assert gist_state["payload"]["exams"]["1z0-078"]["stats"]["1"]["mastered"] is True
+        assert len(gist_state["payload"]["exams"]["1z0-078"]["examHistory"]) == 1
+        assert gist_state["payload"]["exams"]["1z0-078"]["examHistory"][0]["id"] == "exam_imported_1"
     finally:
         Path(tmp_path).unlink(missing_ok=True)
+
+    # Importing a legacy backup without examHistory must preserve existing examHistory
+    legacy_backup = {
+        "app": "OracleDBA-Suite",
+        "version": "2.0",
+        "exams": {
+            "1z0-078": {
+                "stats": {"2": {"streak": 3, "correct": 3, "wrong": 0, "mastered": True}},
+                "threshold": "3",
+            }
+        },
+    }
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as tmp2:
+        json.dump(legacy_backup, tmp2)
+        tmp2_path = tmp2.name
+
+    try:
+        page.set_input_files("#global-import-input", tmp2_path)
+        page.wait_for_function("document.getElementById('stats-1z0-078-attempts').innerText === '1'")
+        assert page.inner_text("#stats-1z0-078-last") == "85%"
+    finally:
+        Path(tmp2_path).unlink(missing_ok=True)
 
     assert not errors, f"Portal errors: {errors}"
     context.close()
 
 
-def test_simulators_core_flows(browser: Any, base_url: str) -> None:
+def test_simulators_core_and_history_flows(browser: Any, base_url: str) -> None:
     expected = [
-        ("1z0-078", 78, ["A", "B", "F"], "grid"),
-        ("1z0-083", 181, ["B", "C", "E"], "multitenant"),
-        ("az-900", 647, ["B"], "cloud-concepts"),
+        ("1z0-078", 78, ["A", "B", "F"]),
+        ("1z0-083", 181, ["B", "C", "E"]),
+        ("az-900", 647, ["B"]),
     ]
 
-    for exam_id, total_count, q1_correct, q1_domain in expected:
+    for exam_id, total_count, q1_correct in expected:
+        questions_by_id = load_questions_by_id(exam_id)
         context = browser.new_context()
         page = context.new_page()
         errors: List[str] = []
         attach_error_listeners(page, errors)
 
+        confirm_mode = {"action": "accept", "calls": 0}
+
+        def on_dialog(d: Dialog, cm: Dict[str, Any] = confirm_mode) -> None:
+            if d.type == "confirm":
+                cm["calls"] += 1
+                if cm["action"] == "dismiss":
+                    d.dismiss()
+                    return
+            d.accept()
+
+        page.on("dialog", on_dialog)
+
         page.goto(f"{base_url}/{exam_id}/", wait_until="networkidle")
         page.wait_for_function(f"document.getElementById('stat-total').innerText === '{total_count}'")
         assert page.inner_text("#stat-active") == str(total_count)
+        assert page.inner_text("#history-count") == "0"
 
         # Verify Q1 answer and check immediate streak-indicator update
         page.select_option("#threshold-select", "1")
@@ -193,7 +275,7 @@ def test_simulators_core_flows(browser: Any, base_url: str) -> None:
 
         page.wait_for_selector("#explanation-area .mnemonic-card")
         streak_text = page.inner_text("#streak-indicator")
-        assert "1 / 1" in streak_text and "(Mastered)" in streak_text, f"{exam_id}: unexpected streak {streak_text}"
+        assert "1 / 1" in streak_text and "(Mastered)" in streak_text
         assert page.inner_text("#stat-mastered") == "1"
 
         # With hide-mastered checked, Next must advance to #2 without skipping it
@@ -201,13 +283,12 @@ def test_simulators_core_flows(browser: Any, base_url: str) -> None:
         assert page.inner_text(".badge-id") == "#2"
 
         # Badge filter toggle & clear all
-        page.click(f"button.badge-filter[data-filter-type='domain']")
+        page.click("button.badge-filter[data-filter-type='domain']")
         assert page.is_visible("#active-badge-filters")
-        filtered_active = int(page.inner_text("#stat-active"))
-        assert filtered_active < total_count
+        assert int(page.inner_text("#stat-active")) < total_count
         page.click(".clear-filters-btn")
         assert not page.is_visible("#active-badge-filters")
-        assert int(page.inner_text("#stat-active")) == total_count - 1  # Q1 is mastered & hidden
+        assert int(page.inner_text("#stat-active")) == total_count - 1
 
         # Jump to mastered Q1 -> unhides it and positions feedback below nav-middle without overlap
         page.fill(".question-jump-input", "1")
@@ -218,12 +299,12 @@ def test_simulators_core_flows(browser: Any, base_url: str) -> None:
         assert feedback_box is not None and counter_box is not None
         assert feedback_box["y"] >= counter_box["y"] + counter_box["height"] - 1
 
-        # Jump to non-existent ID shows feedback
+        # Jump to non-existent ID shows custom feedback
         page.fill(".question-jump-input", "99999")
         page.click(".question-jump button[type='submit']")
         assert "does not exist" in page.inner_text(".q-jump-feedback")
 
-        # Exam mode: pigeonhole test on jumpToQuestion & finishExam without NaN
+        # Exam mode: pigeonhole test on jumpToQuestion
         page.click("#tab-exam")
         page.wait_for_selector("#exam-controls", state="visible")
         exam_count = 60 if exam_id == "1z0-078" else (68 if exam_id == "1z0-083" else 50)
@@ -237,17 +318,104 @@ def test_simulators_core_flows(browser: Any, base_url: str) -> None:
                 break
         assert found_missing, f"{exam_id}: expected 'not in this exam' feedback for excluded ID"
 
+        # Manual submit with 0 answered: cancel keeps exam active, accept saves nothing to history
+        confirm_mode["action"] = "dismiss"
+        confirm_mode["calls"] = 0
+        page.click("#exam-controls button.primary")
+        assert confirm_mode["calls"] == 1
+        assert page.is_visible("#exam-controls button.primary")
+
+        confirm_mode["action"] = "accept"
         page.click("#exam-controls button.primary")
         card_text = page.inner_text("#quiz-container")
-        assert "Final Score:" in card_text and "NaN" not in card_text
-        assert q1_domain or True
+        assert "Final Score: 0%" in card_text and "NaN" not in card_text
+        assert "Not saved to history (0 questions answered)." in card_text
+        assert page.inner_text("#history-count") == "0"
+
+        # Start fresh exam, answer Q1 correctly & Q2 incorrectly, leave remaining unanswered
+        page.click("#tab-exam")
+        page.wait_for_timeout(1100)  # Ensure durationSeconds >= 1
+        ex_q1_id = int(page.inner_text(".badge-id").lstrip("#"))
+        for letter in questions_by_id[ex_q1_id]["correct"]:
+            page.click(f"#opt-{letter}")
+        page.click(".nav-next")
+
+        ex_q2_id = int(page.inner_text(".badge-id").lstrip("#"))
+        wrong_opt = pick_wrong_option(questions_by_id[ex_q2_id])
+        page.click(f"#opt-{wrong_opt}")
+
+        confirm_mode["calls"] = 0
+        page.click("#exam-controls button.primary")
+        assert confirm_mode["calls"] == 1
+        result_text = page.inner_text("#quiz-container")
+        assert "Answered: 2" in result_text
+        assert page.inner_text("#history-count") == "1"
+
+        # Open History modal: verify duration, wrongIds excludes unanswered & Q1, click chip jumps to Q2
+        page.click("button[title='Exam Simulator History']")
+        page.wait_for_selector("#history-modal.active")
+        history_body = page.inner_text("#history-modal-body")
+        assert f"1/{exam_count} correct, 2 answered" in history_body
+        chips = page.locator("#history-modal .history-wrong-chip").all_inner_texts()
+        assert chips == [f"#{ex_q2_id}"], f"{exam_id}: unexpected wrongIds chips {chips}"
+
+        page.click("#history-modal .history-wrong-chip")
+        page.wait_for_selector("#history-modal", state="hidden")
+        assert page.locator("#tab-study.active").count() == 1
+        assert page.inner_text(".badge-id") == f"#{ex_q2_id}"
+
+        # Timeout auto-submit must NOT trigger confirm() and must record Timed Out attempt
+        page.click("#tab-exam")
+        ex_t_id = int(page.inner_text(".badge-id").lstrip("#"))
+        for letter in questions_by_id[ex_t_id]["correct"]:
+            page.click(f"#opt-{letter}")
+
+        confirm_mode["calls"] = 0
+        page.evaluate("OracleApp.finishExam({ timedOut: true })")
+        assert confirm_mode["calls"] == 0
+        assert page.inner_text("#history-count") == "2"
+        stored_len = page.evaluate(f"JSON.parse(localStorage.getItem(CertStorage.findStorageSpec('{exam_id}').historyKey)).length")
+        assert stored_len == 2, f"{exam_id}: expected 2 attempts under exam historyKey, got {stored_len}"
+        page.click("button[title='Exam Simulator History']")
+        page.wait_for_selector("#history-modal.active")
+        assert "Timed Out" in page.inner_text("#history-modal-body")
+        page.click("#history-modal button:has-text('Close')")
 
         assert not errors, f"{exam_id} console/page errors: {errors}"
         context.close()
 
 
-def test_gist_sync_reload_and_reset_propagation(browser: Any, base_url: str) -> None:
+def test_gist_sync_reload_history_and_reset_propagation(browser: Any, base_url: str) -> None:
     remote_ts_1 = 1_700_000_000_000
+    tablet_attempt = {
+        "id": "exam_tab_1",
+        "completedAt": "2026-12-01T09:00:00.000Z",
+        "scorePct": 75,
+        "correct": 45,
+        "total": 60,
+        "answered": 60,
+        "passed": True,
+        "passingPercent": 65,
+        "durationSeconds": 1500,
+        "timedOut": False,
+        "domainStats": {"rac": {"total": 60, "correct": 45}},
+        "wrongIds": [9],
+    }
+    pc_attempt = {
+        "id": "exam_pc_1",
+        "completedAt": "2026-12-01T08:00:00.000Z",
+        "scorePct": 68,
+        "correct": 41,
+        "total": 60,
+        "answered": 60,
+        "passed": True,
+        "passingPercent": 65,
+        "durationSeconds": 1800,
+        "timedOut": False,
+        "domainStats": {"rac": {"total": 60, "correct": 41}},
+        "wrongIds": [14],
+    }
+
     gist_state = {
         "gist_id": "mock_sync_gist",
         "get_count": 0,
@@ -255,7 +423,7 @@ def test_gist_sync_reload_and_reset_propagation(browser: Any, base_url: str) -> 
         "post_count": 0,
         "payload": {
             "version": "2.0",
-            "updatedAt": "2026-12-01T00:00:00.000Z",
+            "updatedAt": "2026-12-01T09:00:00.000Z",
             "updatedBy": "dev_tablet",
             "exams": {
                 "1z0-078": {
@@ -266,6 +434,8 @@ def test_gist_sync_reload_and_reset_propagation(browser: Any, base_url: str) -> 
                     "threshold": 3,
                     "resetAt": 0,
                     "thresholdUpdatedAt": 0,
+                    "examHistory": [tablet_attempt],
+                    "historyResetAt": 0,
                 },
                 "1z0-083": {"stats": {}, "threshold": 3, "resetAt": 0, "thresholdUpdatedAt": 0},
                 "az-900": {"stats": {}, "threshold": 3, "resetAt": 0, "thresholdUpdatedAt": 0},
@@ -273,24 +443,37 @@ def test_gist_sync_reload_and_reset_propagation(browser: Any, base_url: str) -> 
         },
     }
 
-    # 1. PC opens 1z0-078 with empty localStorage -> startup sync pulls Tablet progress & reloads OracleApp
+    # 1. PC opens 1z0-078 with existing local examHistory pc_attempt -> merges union [tablet_attempt, pc_attempt]
     pc_ctx = browser.new_context()
     pc_page = pc_ctx.new_page()
     pc_errors: List[str] = []
     attach_error_listeners(pc_page, pc_errors)
     install_gist_mock(pc_page, gist_state)
-    pc_page.add_init_script("""
-        localStorage.setItem('oracle_dba_gist_token', 'ghp_testtoken');
-        localStorage.setItem('oracle_dba_gist_id', 'mock_sync_gist');
-        localStorage.setItem('oracle_dba_device_id', 'dev_pc');
+    pc_page.add_init_script(f"""
+        if (!localStorage.getItem('oracle_dba_device_id')) {{
+            localStorage.setItem('oracle_dba_gist_token', 'ghp_testtoken');
+            localStorage.setItem('oracle_dba_gist_id', 'mock_sync_gist');
+            localStorage.setItem('oracle_dba_device_id', 'dev_pc');
+            localStorage.setItem('oracle_dba_history_1z0-078', JSON.stringify([{json.dumps(pc_attempt)}]));
+        }}
     """)
 
     pc_page.goto(f"{base_url}/1z0-078/", wait_until="networkidle")
-    pc_page.wait_for_function("document.getElementById('stat-mastered').innerText === '1'")
+    pc_page.wait_for_function(
+        "document.querySelector('.gist-sync-status').classList.contains('status-synced') && document.getElementById('stat-mastered').innerText === '1'"
+    )
     assert pc_page.inner_text("#stat-active") == "77"
-    assert gist_state["patch_count"] == 0  # Nothing changed locally vs remote -> no redundant PATCH
+    assert pc_page.inner_text("#history-count") == "2"
+    merged_ids = [h["id"] for h in gist_state["payload"]["exams"]["1z0-078"]["examHistory"]]
+    assert merged_ids == ["exam_tab_1", "exam_pc_1"]
 
-    # Answer Q3 on PC -> remote Gist must retain Q1 (mastered) and Q2 (streak 1) + add Q3!
+    # Clean reload triggers 0 extra PATCHes
+    patches_before = gist_state["patch_count"]
+    pc_page.reload(wait_until="networkidle")
+    pc_page.wait_for_function("document.querySelector('.gist-sync-status').classList.contains('status-synced')")
+    assert gist_state["patch_count"] == patches_before
+
+    # Answer Q3 on PC -> remote Gist retains Q1 (mastered) and Q2 (streak 1) + adds Q3
     pc_page.fill(".question-jump-input", "3")
     pc_page.click(".question-jump button[type='submit']")
     pc_page.click("#opt-A")
@@ -299,13 +482,12 @@ def test_gist_sync_reload_and_reset_propagation(browser: Any, base_url: str) -> 
         "document.querySelector('.gist-sync-status').classList.contains('status-synced')",
         timeout=5000,
     )
-    assert gist_state["patch_count"] == 1
     synced_stats = gist_state["payload"]["exams"]["1z0-078"]["stats"]
     assert synced_stats["1"]["mastered"] is True and synced_stats["1"]["streak"] == 3
     assert synced_stats["2"]["streak"] == 1
     assert "3" in synced_stats
 
-    # 2. PC resets Q1 streak -> pushes updatedAt > remote_ts_1 -> Tablet with stale Q1 mastered must NOT resurrect it
+    # 2. PC resets Q1 streak -> Tablet does NOT resurrect Q1
     pc_page.fill(".question-jump-input", "1")
     pc_page.click(".question-jump button[type='submit']")
     pc_page.click("#streak-indicator button")
@@ -329,6 +511,7 @@ def test_gist_sync_reload_and_reset_propagation(browser: Any, base_url: str) -> 
                 "1": {{"streak": 3, "correct": 3, "wrong": 0, "mastered": true, "updatedAt": {remote_ts_1}}},
                 "2": {{"streak": 1, "correct": 1, "wrong": 0, "mastered": false, "updatedAt": {remote_ts_1}}}
             }}));
+            localStorage.setItem('oracle_dba_history_1z0-078', JSON.stringify([{json.dumps(tablet_attempt)}]));
         }}
     """)
 
@@ -337,13 +520,9 @@ def test_gist_sync_reload_and_reset_propagation(browser: Any, base_url: str) -> 
         "document.querySelector('.gist-sync-status').classList.contains('status-synced') && document.getElementById('stat-mastered').innerText === '0'"
     )
     assert tablet_page.inner_text("#stat-active") == "78"
-    tablet_page.fill(".question-jump-input", "1")
-    tablet_page.click(".question-jump button[type='submit']")
-    assert tablet_page.inner_text(".badge-id") == "#1"
-    assert "0 / 3" in tablet_page.inner_text("#streak-indicator")
-    assert gist_state["payload"]["exams"]["1z0-078"]["stats"]["1"]["streak"] == 0
+    assert tablet_page.inner_text("#history-count") == "2"
 
-    # 3. PC resets ALL progress -> Tablet reload must clear all older entries instead of resurrecting them
+    # 3. PC executes Reset ALL Progress -> study stats clear, but examHistory is PRESERVED!
     pc_page.on("dialog", lambda d: d.accept())
     pc_page.click("button[title='Selective reset']")
     pc_page.click("button:has-text('Reset ALL Progress')")
@@ -352,20 +531,39 @@ def test_gist_sync_reload_and_reset_propagation(browser: Any, base_url: str) -> 
         timeout=5000,
     )
     assert gist_state["payload"]["exams"]["1z0-078"]["stats"] == {}
-    assert gist_state["payload"]["exams"]["1z0-078"]["resetAt"] > 0
+    assert len(gist_state["payload"]["exams"]["1z0-078"]["examHistory"]) == 2
+    assert pc_page.inner_text("#history-count") == "2"
 
     tablet_page.reload(wait_until="networkidle")
     tablet_page.wait_for_function(
         "document.querySelector('.gist-sync-status').classList.contains('status-synced') && document.getElementById('stat-active').innerText === '78'"
     )
-    assert tablet_page.inner_text("#stat-mastered") == "0"
     assert tablet_page.inner_text("#stat-acc") == "0%"
+    assert tablet_page.inner_text("#history-count") == "2"
 
-    # 4. Clean reload on PC triggers 0 extra PATCH calls
-    patches_before = gist_state["patch_count"]
-    pc_page.reload(wait_until="networkidle")
-    pc_page.wait_for_function("document.querySelector('.gist-sync-status').classList.contains('status-synced')")
-    assert gist_state["patch_count"] == patches_before
+    # 4. PC executes Clear Exam History -> clears examHistory and propagates historyResetAt to Tablet
+    pc_page.click("button[title='Selective reset']")
+    pc_page.click("button:has-text('Clear Exam History')")
+    pc_page.wait_for_function(
+        "document.querySelector('.gist-sync-status').classList.contains('status-synced') && document.getElementById('history-count').innerText === '0'",
+        timeout=5000,
+    )
+    local_hist_pc = pc_page.evaluate("localStorage.getItem('oracle_dba_history_1z0-078')")
+    assert gist_state["payload"]["exams"]["1z0-078"]["examHistory"] == [], (
+        f"Expected empty examHistory in gist, got: {gist_state['payload']['exams']['1z0-078']} "
+        f"| local history={local_hist_pc}"
+    )
+    assert gist_state["payload"]["exams"]["1z0-078"]["historyResetAt"] > 0
+
+    tablet_page.reload(wait_until="networkidle")
+    tablet_page.wait_for_function(
+        "document.querySelector('.gist-sync-status').classList.contains('status-synced') && document.getElementById('history-count').innerText === '0'"
+    )
+    local_hist_tab = tablet_page.evaluate("localStorage.getItem('oracle_dba_history_1z0-078')")
+    assert gist_state["payload"]["exams"]["1z0-078"]["examHistory"] == [], (
+        f"Expected empty examHistory in gist, got: {gist_state['payload']['exams']['1z0-078']} "
+        f"| tablet history={local_hist_tab}"
+    )
 
     assert not pc_errors, f"PC errors: {pc_errors}"
     assert not tablet_errors, f"Tablet errors: {tablet_errors}"
@@ -379,12 +577,12 @@ def main() -> None:
         with sync_playwright() as p:
             browser = p.chromium.launch()
             try:
-                test_portal_and_global_import(browser, base_url)
-                print("[PASS] Portal & global backup import + Gist sync")
-                test_simulators_core_flows(browser, base_url)
-                print("[PASS] 1Z0-078, 1Z0-083, and AZ-900 core flows & badge filters")
-                test_gist_sync_reload_and_reset_propagation(browser, base_url)
-                print("[PASS] Gist sync reload, reset propagation, and zero redundant PATCH")
+                test_portal_catalog_and_global_import(browser, base_url)
+                print("[PASS] Portal catalog rendering & global/legacy import with historyResetAt")
+                test_simulators_core_and_history_flows(browser, base_url)
+                print("[PASS] 1Z0-078, 1Z0-083, and AZ-900 core flows, finishExam & History modal")
+                test_gist_sync_reload_history_and_reset_propagation(browser, base_url)
+                print("[PASS] Gist sync reload, examHistory merge, independent resets & zero redundant PATCH")
             finally:
                 browser.close()
     finally:

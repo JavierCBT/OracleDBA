@@ -1,15 +1,17 @@
-const CACHE_NAME = 'oracledba-cache-v18';
+const CACHE_NAME = 'oracledba-cache-v19';
 
 const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './assets/css/simulator.css',
+  './assets/js/storage-adapter.js',
   './assets/js/simulator-core.js',
   './assets/js/gist-sync.js',
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
+  './data/catalog.json',
   './data/1z0-078.json',
   './data/1z0-083.json',
   './data/az-900.json',
@@ -45,7 +47,24 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-  if (new URL(event.request.url).origin !== self.location.origin) return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+
+  // Serve catalog.json with Network-First so new exam definitions appear immediately when online
+  if (reqUrl.pathname.endsWith('/data/catalog.json')) {
+    event.respondWith(
+      fetch(event.request)
+        .then(networkResponse => {
+          if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, responseToCache));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then(cachedResponse => {

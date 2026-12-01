@@ -1,7 +1,7 @@
 /**
  * OracleDBA - GitHub Gist Automatic Sync Service
  * Seamless two-way cloud synchronization for PC, Tablet, and Mobile.
- * Uses GitHub REST API v3 to read and write a secret Gist containing study stats.
+ * Uses GitHub REST API v3 to read and write a secret Gist containing study stats and exam history.
  */
 
 (function (global) {
@@ -15,79 +15,20 @@
     deviceId: 'oracle_dba_device_id'
   };
 
-  const EXAM_SPECS = [
-    {
-      id: '1z0-078',
-      statsKeys: ['oracle_dba_stats_1z0-078', '1z0_078_stats_v2'],
-      thresholdKeys: ['oracle_dba_threshold_1z0-078', '1z0_078_threshold_v2'],
-      metaKey: 'oracle_dba_meta_1z0-078'
-    },
-    {
-      id: '1z0-083',
-      statsKeys: ['oracle_dba_stats_1z0-083', '1z0_stats_en'],
-      thresholdKeys: ['oracle_dba_threshold_1z0-083', '1z0_threshold_en'],
-      metaKey: 'oracle_dba_meta_1z0-083'
-    },
-    {
-      id: 'az-900',
-      statsKeys: ['az900_stats_v1'],
-      thresholdKeys: ['az900_threshold_v1'],
-      metaKey: 'oracle_dba_meta_az-900'
-    }
-  ];
-
   let debounceTimer = null;
   let isSyncing = false;
 
-  function safeJsonParse(raw, fallback) {
-    if (!raw) return fallback;
-    try {
-      const parsed = JSON.parse(raw);
-      return parsed && typeof parsed === 'object' ? parsed : fallback;
-    } catch (e) {
-      return fallback;
+  async function ensureCatalogLoaded() {
+    if (global.CertStorage && typeof global.CertStorage.loadCatalog === 'function') {
+      await global.CertStorage.loadCatalog();
     }
   }
 
-  function readFirstStorage(keys) {
-    for (let i = 0; i < keys.length; i++) {
-      const val = localStorage.getItem(keys[i]);
-      if (val !== null) return val;
+  function getExamSpecs() {
+    if (global.CertStorage && typeof global.CertStorage.getExamStorageSpecs === 'function') {
+      return global.CertStorage.getExamStorageSpecs();
     }
-    return null;
-  }
-
-  function readExamMeta(spec) {
-    const parsed = safeJsonParse(localStorage.getItem(spec.metaKey), {});
-    return {
-      resetAt: Number(parsed.resetAt) || 0,
-      thresholdUpdatedAt: Number(parsed.thresholdUpdatedAt) || 0
-    };
-  }
-
-  function readExamState(spec) {
-    const stats = safeJsonParse(readFirstStorage(spec.statsKeys), {});
-    const rawThreshold = readFirstStorage(spec.thresholdKeys);
-    const parsedThreshold = parseInt(rawThreshold || '3', 10);
-    return {
-      stats: stats,
-      threshold: isNaN(parsedThreshold) ? 3 : parsedThreshold,
-      hasThreshold: rawThreshold !== null,
-      meta: readExamMeta(spec)
-    };
-  }
-
-  function writeExamState(spec, stats, threshold, meta) {
-    localStorage.setItem(spec.statsKeys[0], JSON.stringify(stats || {}));
-    if (threshold !== undefined && threshold !== null) {
-      localStorage.setItem(spec.thresholdKeys[0], String(threshold));
-    }
-    if (meta) {
-      localStorage.setItem(spec.metaKey, JSON.stringify({
-        resetAt: Number(meta.resetAt) || 0,
-        thresholdUpdatedAt: Number(meta.thresholdUpdatedAt) || 0
-      }));
-    }
+    return [];
   }
 
   function normalizeStatEntry(entry) {
@@ -159,6 +100,13 @@
     });
   }
 
+  function normalizeHistory(list, cutoffTs = 0) {
+    if (global.CertStorage && typeof global.CertStorage.normalizeHistoryList === 'function') {
+      return global.CertStorage.normalizeHistoryList(list, cutoffTs, global.CertStorage.MAX_HISTORY_ITEMS);
+    }
+    return [];
+  }
+
   function canonicalExamDigest(exam) {
     const e = exam || {};
     const stats = e.stats || {};
@@ -167,19 +115,23 @@
       const s = normalizeStatEntry(stats[qid]);
       if (s) orderedStats[qid] = s;
     });
+    const normalizedHistory = normalizeHistory(e.examHistory || [], 0);
     return JSON.stringify({
       stats: orderedStats,
       threshold: Number(e.threshold) || 3,
       resetAt: Number(e.resetAt) || 0,
-      thresholdUpdatedAt: Number(e.thresholdUpdatedAt) || 0
+      thresholdUpdatedAt: Number(e.thresholdUpdatedAt) || 0,
+      examHistory: normalizedHistory,
+      historyResetAt: Number(e.historyResetAt) || 0
     });
   }
 
   function areExamsEqual(examsA, examsB) {
     const a = examsA || {};
     const b = examsB || {};
-    for (let i = 0; i < EXAM_SPECS.length; i++) {
-      const id = EXAM_SPECS[i].id;
+    const specs = getExamSpecs();
+    for (let i = 0; i < specs.length; i++) {
+      const id = specs[i].id;
       if (canonicalExamDigest(a[id]) !== canonicalExamDigest(b[id])) {
         return false;
       }
@@ -187,18 +139,20 @@
     return true;
   }
 
-  // Gather all local exam stats into a single payload
+  // Gather all local exam stats and exam history into a single payload
   function getLocalPayload() {
     const nowIso = new Date().toISOString();
     const exams = {};
 
-    EXAM_SPECS.forEach(spec => {
-      const state = readExamState(spec);
+    getExamSpecs().forEach(spec => {
+      const state = global.CertStorage.readExamState(spec.id);
       exams[spec.id] = {
         stats: state.stats,
         threshold: state.threshold,
         resetAt: state.meta.resetAt,
         thresholdUpdatedAt: state.meta.thresholdUpdatedAt,
+        examHistory: state.history,
+        historyResetAt: state.meta.historyResetAt,
         updatedAt: nowIso
       };
     });
@@ -261,10 +215,18 @@
     return merged;
   }
 
+  function mergeExamHistory(localHistory, remoteHistory, cutoffTs = 0) {
+    return normalizeHistory((localHistory || []).concat(remoteHistory || []), cutoffTs);
+  }
+
   function mergeExamRecord(localState, remoteExam) {
     const localResetAt = Number(localState.meta.resetAt) || 0;
     const remoteResetAt = Number(remoteExam.resetAt) || 0;
     const mergedResetAt = Math.max(localResetAt, remoteResetAt);
+
+    const localHistoryResetAt = Number(localState.meta.historyResetAt) || 0;
+    const remoteHistoryResetAt = Number(remoteExam.historyResetAt) || 0;
+    const mergedHistoryResetAt = Math.max(localHistoryResetAt, remoteHistoryResetAt);
 
     const localThTs = Number(localState.meta.thresholdUpdatedAt) || 0;
     const remoteThTs = Number(remoteExam.thresholdUpdatedAt) || 0;
@@ -290,12 +252,20 @@
       });
     }
 
+    const mergedHistory = mergeExamHistory(
+      localState.history,
+      Array.isArray(remoteExam.examHistory) ? remoteExam.examHistory : [],
+      mergedHistoryResetAt
+    );
+
     return {
       stats: mergedStats,
       threshold: mergedThreshold,
+      history: mergedHistory,
       meta: {
         resetAt: mergedResetAt,
-        thresholdUpdatedAt: mergedThTs
+        thresholdUpdatedAt: mergedThTs,
+        historyResetAt: mergedHistoryResetAt
       }
     };
   }
@@ -305,16 +275,18 @@
 
     let modified = false;
 
-    EXAM_SPECS.forEach(spec => {
+    getExamSpecs().forEach(spec => {
       const remoteExam = remotePayload.exams[spec.id];
       if (!remoteExam) return;
 
-      const localState = readExamState(spec);
+      const localState = global.CertStorage.readExamState(spec.id);
       const beforeDigest = canonicalExamDigest({
         stats: localState.stats,
         threshold: localState.threshold,
         resetAt: localState.meta.resetAt,
-        thresholdUpdatedAt: localState.meta.thresholdUpdatedAt
+        thresholdUpdatedAt: localState.meta.thresholdUpdatedAt,
+        examHistory: localState.history,
+        historyResetAt: localState.meta.historyResetAt
       });
 
       const merged = mergeExamRecord(localState, remoteExam);
@@ -322,10 +294,12 @@
         stats: merged.stats,
         threshold: merged.threshold,
         resetAt: merged.meta.resetAt,
-        thresholdUpdatedAt: merged.meta.thresholdUpdatedAt
+        thresholdUpdatedAt: merged.meta.thresholdUpdatedAt,
+        examHistory: merged.history,
+        historyResetAt: merged.meta.historyResetAt
       });
 
-      writeExamState(spec, merged.stats, merged.threshold, merged.meta);
+      global.CertStorage.writeExamState(spec.id, merged);
       if (beforeDigest !== afterDigest) {
         modified = true;
       }
@@ -435,6 +409,7 @@
 
     const cfg = getConfig();
     try {
+      await ensureCatalogLoaded();
       const payload = getLocalPayload();
       await updateGist(cfg.token, cfg.gistId, payload);
 
@@ -465,6 +440,8 @@
     const cfg = getConfig();
 
     try {
+      await ensureCatalogLoaded();
+
       // 1. Pull remote data
       const remoteData = await fetchGist(cfg.token, cfg.gistId);
 
@@ -507,7 +484,7 @@
     }
   }
 
-  // Debounced auto-save (called after user answers questions)
+  // Debounced auto-save (called after user answers questions or completes an exam)
   function triggerDebouncedSync() {
     if (!isConfigured()) return;
     updateStatusUI('syncing');
@@ -559,6 +536,7 @@
     }
 
     try {
+      await ensureCatalogLoaded();
       if (!gistId) {
         // Auto-create secret Gist
         const initialPayload = getLocalPayload();
@@ -574,7 +552,7 @@
 
       alert(`✅ Connection to GitHub Gist successful!\n\nGist ID: ${gistId}\n\nUse this same ID and Token on your Tablet to sync.`);
       closeConfigModal();
-      syncNow(true);
+      await syncNow(true);
     } catch (err) {
       alert('❌ Error connecting to GitHub Gist: ' + err.message);
     } finally {
@@ -604,7 +582,7 @@
       <div class="modal-content" style="max-width:540px;">
         <h3>☁️ Automatic GitHub Gist Sync</h3>
         <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">
-          Automatically synchronize your statistics, failed questions, and streaks between your PC and Tablet using a personal <strong>secret Gist</strong> on your GitHub account.
+          Automatically synchronize your statistics, failed questions, streaks, and exam history between your PC and Tablet using a personal <strong>secret Gist</strong> on your GitHub account.
         </p>
 
         <div style="background:#0b1120; border:1px solid var(--border); border-radius:8px; padding:14px; margin-bottom:16px; font-size:0.82rem; line-height:1.6; color:#94a3b8;">
@@ -644,19 +622,24 @@
   }
 
   function findSpec(examId) {
-    return EXAM_SPECS.find(spec => spec.id === examId) || null;
+    return getExamSpecs().find(spec => spec.id === examId) || null;
   }
 
   function readExamSnapshot(examId) {
-    const spec = findSpec(examId);
-    if (!spec) return { stats: {}, threshold: 3 };
-    const state = readExamState(spec);
-    return { stats: state.stats, threshold: state.threshold };
+    if (!global.CertStorage) return { stats: {}, threshold: 3, examHistory: [] };
+    const state = global.CertStorage.readExamState(examId);
+    return {
+      stats: state.stats,
+      threshold: state.threshold,
+      examHistory: state.history
+    };
   }
 
-  function saveImportedExam(examId, stats, threshold) {
+  function saveImportedExam(examId, stats, threshold, examHistory) {
+    if (!global.CertStorage) return false;
     const spec = findSpec(examId);
     if (!spec) return false;
+
     const now = Date.now();
     const stamped = {};
     Object.keys(stats || {}).forEach(qid => {
@@ -665,23 +648,34 @@
       entry.updatedAt = Math.max(entry.updatedAt || 0, now);
       stamped[qid] = entry;
     });
-    const prev = readExamState(spec);
+
+    const prev = global.CertStorage.readExamState(examId);
     const nextThreshold = threshold ? parseInt(threshold, 10) : prev.threshold;
-    writeExamState(
-      spec,
-      stamped,
-      isNaN(nextThreshold) ? prev.threshold : nextThreshold,
-      {
+    const hasImportedHistory = Array.isArray(examHistory);
+    const nextHistory = hasImportedHistory
+      ? normalizeHistory(examHistory, 0)
+      : prev.history;
+    const nextHistoryResetAt = hasImportedHistory
+      ? global.CertStorage.computeImportHistoryResetAt(nextHistory)
+      : prev.meta.historyResetAt;
+
+    global.CertStorage.writeExamState(examId, {
+      stats: stamped,
+      threshold: isNaN(nextThreshold) ? prev.threshold : nextThreshold,
+      history: nextHistory,
+      meta: {
         resetAt: now,
-        thresholdUpdatedAt: threshold ? now : prev.meta.thresholdUpdatedAt
+        thresholdUpdatedAt: threshold ? now : prev.meta.thresholdUpdatedAt,
+        historyResetAt: nextHistoryResetAt
       }
-    );
+    });
     return true;
   }
 
-  // Auto-init on page load
-  window.addEventListener('DOMContentLoaded', () => {
+  // Auto-init on page load (awaits catalog before startup pull)
+  window.addEventListener('DOMContentLoaded', async () => {
     createConfigModalDOM();
+    await ensureCatalogLoaded();
     if (isConfigured()) {
       updateStatusUI('synced');
       // Background pull on startup

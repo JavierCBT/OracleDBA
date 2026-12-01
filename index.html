@@ -35,112 +35,7 @@
     <p>Interactive exam practice with audited questions, detailed technical explanations, official references, and 100% offline support for PC &amp; Tablet.</p>
   </div>
 
-  <div class="exam-grid">
-    <!-- Card 1Z0-078 -->
-    <div class="exam-card">
-      <div class="exam-card-header">
-        <div>
-          <span class="badge badge-id" style="margin-bottom:8px; display:inline-block;">1Z0-078</span>
-          <h2 class="exam-card-title">RAC &amp; Grid Infrastructure</h2>
-          <div class="exam-card-subtitle">Oracle Database 19c: RAC and Grid Infrastructure Administration.</div>
-        </div>
-        <span class="brand-badge">RAC 19c</span>
-      </div>
-
-      <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
-        <strong>Domains:</strong> Real Application Clusters (RAC), Clusterware, ASM, and ACFS.
-      </div>
-
-      <div class="exam-card-stats">
-        <div>
-          <div class="exam-card-stat-val" id="stats-78-total">78</div>
-          <div class="exam-card-stat-label">Questions</div>
-        </div>
-        <div>
-          <div class="exam-card-stat-val" id="stats-78-mastered" style="color:var(--success);">0</div>
-          <div class="exam-card-stat-label">Mastered</div>
-        </div>
-        <div>
-          <div class="exam-card-stat-val" id="stats-78-acc">0%</div>
-          <div class="exam-card-stat-label">Accuracy</div>
-        </div>
-      </div>
-
-      <a href="1z0-078/" class="button primary exam-card-btn">
-        Launch 1Z0-078 Simulator &rarr;
-      </a>
-    </div>
-
-    <!-- Card 1Z0-083 -->
-    <div class="exam-card">
-      <div class="exam-card-header">
-        <div>
-          <span class="badge badge-id" style="margin-bottom:8px; display:inline-block;">1Z0-083</span>
-          <h2 class="exam-card-title">Database Administration II</h2>
-          <div class="exam-card-subtitle">Oracle Database 19c: Administration II (OCP Certification).</div>
-        </div>
-        <span class="brand-badge">19c OCP</span>
-      </div>
-
-      <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
-        <strong>Domains:</strong> Multitenant, Backup &amp; RMAN, Upgrade, Performance, and Flashback.
-      </div>
-
-      <div class="exam-card-stats">
-        <div>
-          <div class="exam-card-stat-val" id="stats-83-total">181</div>
-          <div class="exam-card-stat-label">Questions</div>
-        </div>
-        <div>
-          <div class="exam-card-stat-val" id="stats-83-mastered" style="color:var(--success);">0</div>
-          <div class="exam-card-stat-label">Mastered</div>
-        </div>
-        <div>
-          <div class="exam-card-stat-val" id="stats-83-acc">0%</div>
-          <div class="exam-card-stat-label">Accuracy</div>
-        </div>
-      </div>
-
-      <a href="1z0-083/" class="button primary exam-card-btn">
-        Launch 1Z0-083 Simulator &rarr;
-      </a>
-    </div>
-
-    <!-- Card AZ-900 -->
-    <div class="exam-card">
-      <div class="exam-card-header">
-        <div>
-          <span class="badge badge-id" style="margin-bottom:8px; display:inline-block;">AZ-900</span>
-          <h2 class="exam-card-title">Azure Fundamentals</h2>
-          <div class="exam-card-subtitle">Microsoft Certified: Azure Fundamentals (Cloud, Services &amp; Governance).</div>
-        </div>
-        <span class="brand-badge">Azure</span>
-      </div>
-
-      <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
-        <strong>Domains:</strong> Cloud Concepts, Azure Architecture &amp; Services, and Management &amp; Governance.
-      </div>
-
-      <div class="exam-card-stats">
-        <div>
-          <div class="exam-card-stat-val" id="stats-az900-total">647</div>
-          <div class="exam-card-stat-label">Questions</div>
-        </div>
-        <div>
-          <div class="exam-card-stat-val" id="stats-az900-mastered" style="color:var(--success);">0</div>
-          <div class="exam-card-stat-label">Mastered</div>
-        </div>
-        <div>
-          <div class="exam-card-stat-val" id="stats-az900-acc">0%</div>
-          <div class="exam-card-stat-label">Accuracy</div>
-        </div>
-      </div>
-
-      <a href="az-900/" class="button primary exam-card-btn">
-        Launch AZ-900 Simulator &rarr;
-      </a>
-    </div>
-  </div>
+  <div class="exam-grid" id="exam-grid"></div>
 
   <!-- Automatic GitHub Gist Sync Info -->
   <div class="sync-card">
@@ -148,7 +43,7 @@
       <h3 style="margin:0;">☁️ Automatic Sync with GitHub Gist</h3>
       <button type="button" class="gist-sync-status" onclick="GistSync.openModal()">☁️ Connect Gist</button>
     </div>
-    <p>Automatically save and sync your answered questions, mistakes, and streaks between your PC and Tablet without external databases. Configure it once with your personal GitHub token and your progress stays synchronized on all your devices.</p>
+    <p>Automatically save and sync your answered questions, mistakes, streaks, and exam history between your PC and Tablet without external databases. Configure it once with your personal GitHub token and your progress stays synchronized on all your devices.</p>
   </div>
 
   <!-- Tablet Study Guide -->
@@ -164,23 +59,95 @@
   </div>
 </main>
 
+<script src="assets/js/storage-adapter.js"></script>
 <script src="assets/js/gist-sync.js"></script>
 <script>
-  const DASHBOARD_EXAMS = [
-    { id: '1z0-078', prefix: '78' },
-    { id: '1z0-083', prefix: '83' },
-    { id: 'az-900', prefix: 'az900' }
-  ];
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
-  // Load consolidated stats in the Dashboard
+  function renderExamCards() {
+    const grid = document.getElementById('exam-grid');
+    if (!grid || !window.CertStorage) return;
+    const exams = window.CertStorage.getCatalog().exams || [];
+
+    grid.innerHTML = exams.map(exam => {
+      const id = escapeHtml(exam.id);
+      const code = escapeHtml(exam.codeLabel || exam.id.toUpperCase());
+      return `
+        <div class="exam-card" data-exam-id="${id}">
+          <div class="exam-card-header">
+            <div>
+              <span class="badge badge-id" style="margin-bottom:8px; display:inline-block;">${code}</span>
+              <h2 class="exam-card-title">${escapeHtml(exam.title)}</h2>
+              <div class="exam-card-subtitle">${escapeHtml(exam.subtitle)}</div>
+            </div>
+            <span class="brand-badge">${escapeHtml(exam.badge)}</span>
+          </div>
+
+          <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
+            <strong>Domains:</strong> ${escapeHtml(exam.domainsLabel)}
+          </div>
+
+          <div class="exam-card-stats">
+            <div>
+              <div class="exam-card-stat-val" id="stats-${id}-total">${Number(exam.questionCount) || 0}</div>
+              <div class="exam-card-stat-label">Questions</div>
+            </div>
+            <div>
+              <div class="exam-card-stat-val" id="stats-${id}-mastered" style="color:var(--success);">0</div>
+              <div class="exam-card-stat-label">Mastered</div>
+            </div>
+            <div>
+              <div class="exam-card-stat-val" id="stats-${id}-acc">0%</div>
+              <div class="exam-card-stat-label">Accuracy</div>
+            </div>
+          </div>
+
+          <div class="exam-card-history">
+            <div>
+              <div class="exam-card-history-val" id="stats-${id}-last">&mdash;</div>
+              <div class="exam-card-stat-label">Last Exam</div>
+            </div>
+            <div>
+              <div class="exam-card-history-val" id="stats-${id}-best">&mdash;</div>
+              <div class="exam-card-stat-label">Best Score</div>
+            </div>
+            <div>
+              <div class="exam-card-history-val" id="stats-${id}-attempts">0</div>
+              <div class="exam-card-stat-label">Attempts</div>
+            </div>
+          </div>
+
+          <a href="${escapeHtml(exam.route)}" class="button primary exam-card-btn">
+            Launch ${code} Simulator &rarr;
+          </a>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Load consolidated stats and exam history summary in the Dashboard
   function loadDashboardStats() {
-    DASHBOARD_EXAMS.forEach(({ id, prefix }) => {
-      const snap = window.GistSync ? window.GistSync.readExamSnapshot(id) : { stats: {} };
-      updateExamStats(prefix, snap.stats || {});
+    if (!window.CertStorage) return;
+    const grid = document.getElementById('exam-grid');
+    if (grid && grid.children.length === 0) {
+      renderExamCards();
+    }
+    const exams = window.CertStorage.getCatalog().exams || [];
+    exams.forEach(exam => {
+      const snap = window.GistSync
+        ? window.GistSync.readExamSnapshot(exam.id)
+        : window.CertStorage.readExamState(exam.id);
+      updateExamStats(exam.id, snap.stats || {}, snap.examHistory || snap.history || []);
     });
   }
 
-  function updateExamStats(prefix, stats) {
+  function updateExamStats(examId, stats, examHistory) {
     let mastered = 0;
     let correct = 0;
     let attempts = 0;
@@ -193,24 +160,57 @@
       }
     });
 
-    const masteredEl = document.getElementById(`stats-${prefix}-mastered`);
+    const masteredEl = document.getElementById(`stats-${examId}-mastered`);
     if (masteredEl) masteredEl.innerText = mastered;
 
-    const accEl = document.getElementById(`stats-${prefix}-acc`);
+    const accEl = document.getElementById(`stats-${examId}-acc`);
     if (accEl) {
       const acc = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
       accEl.innerText = `${acc}%`;
     }
+
+    const history = Array.isArray(examHistory) ? examHistory : [];
+    const lastEl = document.getElementById(`stats-${examId}-last`);
+    const bestEl = document.getElementById(`stats-${examId}-best`);
+    const attemptsEl = document.getElementById(`stats-${examId}-attempts`);
+
+    if (attemptsEl) attemptsEl.innerText = String(history.length);
+
+    if (history.length > 0) {
+      const latest = history[0];
+      const best = history.reduce((max, item) => Math.max(max, Number(item.scorePct) || 0), 0);
+      if (lastEl) {
+        lastEl.innerText = `${latest.scorePct}%`;
+        lastEl.style.color = latest.passed ? 'var(--success)' : 'var(--error)';
+      }
+      if (bestEl) {
+        bestEl.innerText = `${best}%`;
+        bestEl.style.color = 'var(--accent)';
+      }
+    } else {
+      if (lastEl) {
+        lastEl.textContent = '—';
+        lastEl.style.color = 'var(--text-muted)';
+      }
+      if (bestEl) {
+        bestEl.textContent = '—';
+        bestEl.style.color = 'var(--text-muted)';
+      }
+    }
   }
 
   // Unified global backup export
-  function exportAllProgress() {
+  async function exportAllProgress() {
+    await window.CertStorage.loadCatalog('./data/catalog.json');
     const exams = {};
-    DASHBOARD_EXAMS.forEach(({ id }) => {
-      const snap = window.GistSync ? window.GistSync.readExamSnapshot(id) : { stats: {}, threshold: 3 };
+    (window.CertStorage.getCatalog().exams || []).forEach(({ id }) => {
+      const snap = window.GistSync
+        ? window.GistSync.readExamSnapshot(id)
+        : window.CertStorage.readExamState(id);
       exams[id] = {
         stats: snap.stats || {},
-        threshold: String(snap.threshold || 3)
+        threshold: String(snap.threshold || 3),
+        examHistory: snap.examHistory || snap.history || []
       };
     });
 
@@ -235,13 +235,21 @@
     if (!file) return;
 
     const reader = new FileReader();
-    reader.onload = e => {
+    reader.onload = async e => {
       try {
+        await window.CertStorage.loadCatalog('./data/catalog.json');
         const data = JSON.parse(e.target.result);
+        const catalogExams = window.CertStorage.getCatalog().exams || [];
+
         if (data.exams) {
-          DASHBOARD_EXAMS.forEach(({ id }) => {
+          catalogExams.forEach(({ id }) => {
             if (data.exams[id] && window.GistSync) {
-              window.GistSync.saveImportedExam(id, data.exams[id].stats || {}, data.exams[id].threshold);
+              window.GistSync.saveImportedExam(
+                id,
+                data.exams[id].stats || {},
+                data.exams[id].threshold,
+                data.exams[id].examHistory
+              );
             }
           });
           if (window.GistSync) window.GistSync.triggerDebouncedSync();
@@ -249,7 +257,7 @@
           alert('Global progress successfully imported!');
         } else if (data.examId && data.stats) {
           // Individual backup
-          if (window.GistSync && window.GistSync.saveImportedExam(data.examId, data.stats, data.threshold)) {
+          if (window.GistSync && window.GistSync.saveImportedExam(data.examId, data.stats, data.threshold, data.examHistory)) {
             window.GistSync.triggerDebouncedSync();
             loadDashboardStats();
             alert(`Progress for ${data.examId} successfully imported!`);
@@ -267,7 +275,11 @@
     input.value = '';
   }
 
-  window.addEventListener('DOMContentLoaded', loadDashboardStats);
+  window.addEventListener('DOMContentLoaded', async () => {
+    await window.CertStorage.loadCatalog('./data/catalog.json');
+    renderExamCards();
+    loadDashboardStats();
+  });
   window.addEventListener('storage', loadDashboardStats);
 
   // Register Service Worker for offline PWA
