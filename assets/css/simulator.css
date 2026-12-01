@@ -412,6 +412,7 @@ button.clear-filters-btn:hover {
 }
 
 .nav-middle {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -455,9 +456,24 @@ button.clear-filters-btn:hover {
 }
 
 .q-jump-feedback {
-  font-size: 0.8rem;
-  color: var(--error);
   position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.78rem;
+  color: var(--warning);
+  background: #0f172a;
+  border: 1px solid var(--border);
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 20;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.q-jump-feedback:empty {
+  display: none;
 }
 
 /* ==========================================================================

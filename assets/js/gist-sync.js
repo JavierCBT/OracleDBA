@@ -15,8 +15,104 @@
     deviceId: 'oracle_dba_device_id'
   };
 
+  const EXAM_SPECS = [
+    {
+      id: '1z0-078',
+      statsKeys: ['oracle_dba_stats_1z0-078', '1z0_078_stats_v2'],
+      thresholdKeys: ['oracle_dba_threshold_1z0-078', '1z0_078_threshold_v2'],
+      metaKey: 'oracle_dba_meta_1z0-078'
+    },
+    {
+      id: '1z0-083',
+      statsKeys: ['oracle_dba_stats_1z0-083', '1z0_stats_en'],
+      thresholdKeys: ['oracle_dba_threshold_1z0-083', '1z0_threshold_en'],
+      metaKey: 'oracle_dba_meta_1z0-083'
+    },
+    {
+      id: 'az-900',
+      statsKeys: ['az900_stats_v1'],
+      thresholdKeys: ['az900_threshold_v1'],
+      metaKey: 'oracle_dba_meta_az-900'
+    }
+  ];
+
   let debounceTimer = null;
   let isSyncing = false;
+
+  function safeJsonParse(raw, fallback) {
+    if (!raw) return fallback;
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function readFirstStorage(keys) {
+    for (let i = 0; i < keys.length; i++) {
+      const val = localStorage.getItem(keys[i]);
+      if (val !== null) return val;
+    }
+    return null;
+  }
+
+  function readExamMeta(spec) {
+    const parsed = safeJsonParse(localStorage.getItem(spec.metaKey), {});
+    return {
+      resetAt: Number(parsed.resetAt) || 0,
+      thresholdUpdatedAt: Number(parsed.thresholdUpdatedAt) || 0
+    };
+  }
+
+  function readExamState(spec) {
+    const stats = safeJsonParse(readFirstStorage(spec.statsKeys), {});
+    const rawThreshold = readFirstStorage(spec.thresholdKeys);
+    const parsedThreshold = parseInt(rawThreshold || '3', 10);
+    return {
+      stats: stats,
+      threshold: isNaN(parsedThreshold) ? 3 : parsedThreshold,
+      hasThreshold: rawThreshold !== null,
+      meta: readExamMeta(spec)
+    };
+  }
+
+  function writeExamState(spec, stats, threshold, meta) {
+    localStorage.setItem(spec.statsKeys[0], JSON.stringify(stats || {}));
+    if (threshold !== undefined && threshold !== null) {
+      localStorage.setItem(spec.thresholdKeys[0], String(threshold));
+    }
+    if (meta) {
+      localStorage.setItem(spec.metaKey, JSON.stringify({
+        resetAt: Number(meta.resetAt) || 0,
+        thresholdUpdatedAt: Number(meta.thresholdUpdatedAt) || 0
+      }));
+    }
+  }
+
+  function normalizeStatEntry(entry) {
+    if (!entry || typeof entry !== 'object') return null;
+    const normalized = {
+      streak: Number(entry.streak) || 0,
+      correct: Number(entry.correct) || 0,
+      wrong: Number(entry.wrong) || 0,
+      mastered: Boolean(entry.mastered)
+    };
+    const ts = Number(entry.updatedAt) || 0;
+    if (ts > 0) normalized.updatedAt = ts;
+    return normalized;
+  }
+
+  function filterStatsAfterReset(stats, cutoffTs) {
+    const out = {};
+    Object.keys(stats || {}).forEach(qid => {
+      const entry = normalizeStatEntry(stats[qid]);
+      if (!entry) return;
+      if (cutoffTs > 0 && (entry.updatedAt || 0) < cutoffTs) return;
+      out[qid] = entry;
+    });
+    return out;
+  }
 
   // Generate or get unique device ID
   function getDeviceId() {
@@ -63,62 +159,145 @@
     });
   }
 
+  function canonicalExamDigest(exam) {
+    const e = exam || {};
+    const stats = e.stats || {};
+    const orderedStats = {};
+    Object.keys(stats).sort().forEach(qid => {
+      const s = normalizeStatEntry(stats[qid]);
+      if (s) orderedStats[qid] = s;
+    });
+    return JSON.stringify({
+      stats: orderedStats,
+      threshold: Number(e.threshold) || 3,
+      resetAt: Number(e.resetAt) || 0,
+      thresholdUpdatedAt: Number(e.thresholdUpdatedAt) || 0
+    });
+  }
+
+  function areExamsEqual(examsA, examsB) {
+    const a = examsA || {};
+    const b = examsB || {};
+    for (let i = 0; i < EXAM_SPECS.length; i++) {
+      const id = EXAM_SPECS[i].id;
+      if (canonicalExamDigest(a[id]) !== canonicalExamDigest(b[id])) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   // Gather all local exam stats into a single payload
   function getLocalPayload() {
-    const stats78 = JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-078') || localStorage.getItem('1z0_078_stats_v2') || '{}');
-    const th78 = parseInt(localStorage.getItem('oracle_dba_threshold_1z0-078') || localStorage.getItem('1z0_078_threshold_v2') || '3', 10);
+    const nowIso = new Date().toISOString();
+    const exams = {};
 
-    const stats83 = JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-083') || localStorage.getItem('1z0_stats_en') || '{}');
-    const th83 = parseInt(localStorage.getItem('oracle_dba_threshold_1z0-083') || localStorage.getItem('1z0_threshold_en') || '3', 10);
-
-    const statsAz900 = JSON.parse(localStorage.getItem('az900_stats_v1') || '{}');
-    const thAz900 = parseInt(localStorage.getItem('az900_threshold_v1') || '3', 10);
+    EXAM_SPECS.forEach(spec => {
+      const state = readExamState(spec);
+      exams[spec.id] = {
+        stats: state.stats,
+        threshold: state.threshold,
+        resetAt: state.meta.resetAt,
+        thresholdUpdatedAt: state.meta.thresholdUpdatedAt,
+        updatedAt: nowIso
+      };
+    });
 
     return {
       version: '2.0',
-      updatedAt: new Date().toISOString(),
+      updatedAt: nowIso,
       updatedBy: getDeviceId(),
-      exams: {
-        '1z0-078': {
-          stats: stats78,
-          threshold: th78,
-          updatedAt: new Date().toISOString()
-        },
-        '1z0-083': {
-          stats: stats83,
-          threshold: th83,
-          updatedAt: new Date().toISOString()
-        },
-        'az-900': {
-          stats: statsAz900,
-          threshold: thAz900,
-          updatedAt: new Date().toISOString()
-        }
-      }
+      exams: exams
     };
   }
 
-  // Intelligent merge: combine local and remote data without data loss
-  function mergeExamStats(localStats, remoteStats) {
-    const merged = Object.assign({}, localStats);
+  // Intelligent merge: combine local and remote data preserving resets and newer outcomes
+  function mergeExamStats(localStats, remoteStats, cutoffTs = 0) {
+    const cleanLocal = filterStatsAfterReset(localStats, cutoffTs);
+    const cleanRemote = filterStatsAfterReset(remoteStats, cutoffTs);
+    const merged = Object.assign({}, cleanLocal);
 
-    Object.keys(remoteStats || {}).forEach(qid => {
-      const r = remoteStats[qid];
+    Object.keys(cleanRemote).forEach(qid => {
+      const r = cleanRemote[qid];
       const l = merged[qid];
 
       if (!l) {
         merged[qid] = r;
-      } else {
-        merged[qid] = {
-          streak: Math.max(l.streak || 0, r.streak || 0),
-          correct: Math.max(l.correct || 0, r.correct || 0),
-          wrong: Math.max(l.wrong || 0, r.wrong || 0),
-          mastered: Boolean(l.mastered || r.mastered)
-        };
+        return;
       }
+
+      const lTs = Number(l.updatedAt) || 0;
+      const rTs = Number(r.updatedAt) || 0;
+      const lTotal = (l.correct || 0) + (l.wrong || 0);
+      const rTotal = (r.correct || 0) + (r.wrong || 0);
+
+      let streak;
+      let mastered;
+      if (lTs > 0 && rTs > 0) {
+        const winner = lTs >= rTs ? l : r;
+        streak = winner.streak;
+        mastered = winner.mastered;
+      } else if (lTs === 0 && rTs === 0) {
+        streak = Math.max(l.streak || 0, r.streak || 0);
+        mastered = Boolean(l.mastered || r.mastered);
+      } else {
+        const legacyWon = (lTs === 0 ? lTotal > rTotal : rTotal > lTotal);
+        const winner = legacyWon ? (lTs === 0 ? l : r) : (lTs > 0 ? l : r);
+        streak = winner.streak;
+        mastered = winner.mastered;
+      }
+
+      const entry = {
+        streak: streak,
+        correct: Math.max(l.correct || 0, r.correct || 0),
+        wrong: Math.max(l.wrong || 0, r.wrong || 0),
+        mastered: Boolean(mastered)
+      };
+      const maxTs = Math.max(lTs, rTs);
+      if (maxTs > 0) entry.updatedAt = maxTs;
+      merged[qid] = entry;
     });
 
     return merged;
+  }
+
+  function mergeExamRecord(localState, remoteExam) {
+    const localResetAt = Number(localState.meta.resetAt) || 0;
+    const remoteResetAt = Number(remoteExam.resetAt) || 0;
+    const mergedResetAt = Math.max(localResetAt, remoteResetAt);
+
+    const localThTs = Number(localState.meta.thresholdUpdatedAt) || 0;
+    const remoteThTs = Number(remoteExam.thresholdUpdatedAt) || 0;
+    let mergedThreshold = localState.threshold;
+    let mergedThTs = localThTs;
+
+    if (remoteExam.threshold) {
+      const remoteTh = parseInt(remoteExam.threshold, 10);
+      if (!isNaN(remoteTh) && remoteTh > 0) {
+        if (remoteThTs > localThTs || (remoteThTs === 0 && localThTs === 0)) {
+          mergedThreshold = remoteTh;
+          mergedThTs = Math.max(localThTs, remoteThTs);
+        }
+      }
+    }
+
+    const mergedStats = mergeExamStats(localState.stats, remoteExam.stats || {}, mergedResetAt);
+    if (mergedThreshold !== localState.threshold) {
+      Object.keys(mergedStats).forEach(qid => {
+        if (mergedStats[qid]) {
+          mergedStats[qid].mastered = mergedStats[qid].streak >= mergedThreshold;
+        }
+      });
+    }
+
+    return {
+      stats: mergedStats,
+      threshold: mergedThreshold,
+      meta: {
+        resetAt: mergedResetAt,
+        thresholdUpdatedAt: mergedThTs
+      }
+    };
   }
 
   function applyRemoteData(remotePayload) {
@@ -126,44 +305,31 @@
 
     let modified = false;
 
-    // Merge 1Z0-078
-    if (remotePayload.exams['1z0-078']) {
-      const remote78 = remotePayload.exams['1z0-078'];
-      const local78 = JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-078') || localStorage.getItem('1z0_078_stats_v2') || '{}');
-      const merged78 = mergeExamStats(local78, remote78.stats || {});
+    EXAM_SPECS.forEach(spec => {
+      const remoteExam = remotePayload.exams[spec.id];
+      if (!remoteExam) return;
 
-      localStorage.setItem('oracle_dba_stats_1z0-078', JSON.stringify(merged78));
-      if (remote78.threshold) {
-        localStorage.setItem('oracle_dba_threshold_1z0-078', remote78.threshold);
+      const localState = readExamState(spec);
+      const beforeDigest = canonicalExamDigest({
+        stats: localState.stats,
+        threshold: localState.threshold,
+        resetAt: localState.meta.resetAt,
+        thresholdUpdatedAt: localState.meta.thresholdUpdatedAt
+      });
+
+      const merged = mergeExamRecord(localState, remoteExam);
+      const afterDigest = canonicalExamDigest({
+        stats: merged.stats,
+        threshold: merged.threshold,
+        resetAt: merged.meta.resetAt,
+        thresholdUpdatedAt: merged.meta.thresholdUpdatedAt
+      });
+
+      writeExamState(spec, merged.stats, merged.threshold, merged.meta);
+      if (beforeDigest !== afterDigest) {
+        modified = true;
       }
-      modified = true;
-    }
-
-    // Merge 1Z0-083
-    if (remotePayload.exams['1z0-083']) {
-      const remote83 = remotePayload.exams['1z0-083'];
-      const local83 = JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-083') || localStorage.getItem('1z0_stats_en') || '{}');
-      const merged83 = mergeExamStats(local83, remote83.stats || {});
-
-      localStorage.setItem('oracle_dba_stats_1z0-083', JSON.stringify(merged83));
-      if (remote83.threshold) {
-        localStorage.setItem('oracle_dba_threshold_1z0-083', remote83.threshold);
-      }
-      modified = true;
-    }
-
-    // Merge AZ-900
-    if (remotePayload.exams['az-900']) {
-      const remoteAz = remotePayload.exams['az-900'];
-      const localAz = JSON.parse(localStorage.getItem('az900_stats_v1') || '{}');
-      const mergedAz = mergeExamStats(localAz, remoteAz.stats || {});
-
-      localStorage.setItem('az900_stats_v1', JSON.stringify(mergedAz));
-      if (remoteAz.threshold) {
-        localStorage.setItem('az900_threshold_v1', remoteAz.threshold);
-      }
-      modified = true;
-    }
+    });
 
     return modified;
   }
@@ -198,7 +364,7 @@
   // GitHub REST API: Update remote Gist
   async function updateGist(token, gistId, payload) {
     const body = {
-      description: 'Oracle 19c DBA Exam Progress Sync',
+      description: 'Certification Exam Suite Progress Sync (OracleDBA & AZ-900)',
       files: {
         [GIST_FILENAME]: {
           content: JSON.stringify(payload, null, 2)
@@ -228,7 +394,7 @@
   // GitHub REST API: Create secret Gist if not exists
   async function createGist(token, initialPayload) {
     const body = {
-      description: 'Oracle 19c DBA Exam Progress Sync',
+      description: 'Certification Exam Suite Progress Sync (OracleDBA & AZ-900)',
       public: false,
       files: {
         [GIST_FILENAME]: {
@@ -259,7 +425,11 @@
 
   // Background auto-save push (only sends local updates; never pulls or resets the active question)
   async function autoSavePush() {
-    if (!isConfigured() || isSyncing) return;
+    if (!isConfigured()) return;
+    if (isSyncing) {
+      triggerDebouncedSync();
+      return;
+    }
     isSyncing = true;
     updateStatusUI('syncing');
 
@@ -279,7 +449,7 @@
     }
   }
 
-  // Full two-way synchronization: Pull, Merge, and Push back
+  // Full two-way synchronization: Pull, Merge, and Push back if needed
   async function syncNow(notify = false) {
     if (!isConfigured()) {
       updateStatusUI('unconfigured');
@@ -287,6 +457,8 @@
     }
 
     if (isSyncing) return;
+    clearTimeout(debounceTimer);
+    debounceTimer = null;
     isSyncing = true;
     updateStatusUI('syncing');
 
@@ -300,8 +472,9 @@
       if (remoteData && remoteData.updatedBy !== cfg.deviceId) {
         const changed = applyRemoteData(remoteData);
         if (changed) {
-          // Refresh headers only, never change or reset active question index
-          if (global.OracleApp && typeof global.OracleApp.updateHeaderStats === 'function') {
+          if (global.OracleApp && typeof global.OracleApp.reloadFromStorage === 'function') {
+            global.OracleApp.reloadFromStorage();
+          } else if (global.OracleApp && typeof global.OracleApp.updateHeaderStats === 'function') {
             global.OracleApp.updateHeaderStats();
           }
           if (typeof global.loadDashboardStats === 'function') {
@@ -310,9 +483,11 @@
         }
       }
 
-      // 3. Prepare merged payload and push back to Gist
+      // 3. Prepare merged payload and push back only if remote differs
       const mergedPayload = getLocalPayload();
-      await updateGist(cfg.token, cfg.gistId, mergedPayload);
+      if (!remoteData || !areExamsEqual(mergedPayload.exams, remoteData.exams)) {
+        await updateGist(cfg.token, cfg.gistId, mergedPayload);
+      }
 
       const now = new Date().toISOString();
       localStorage.setItem(STORAGE_KEYS.lastSync, now);
@@ -338,6 +513,7 @@
     updateStatusUI('syncing');
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
+      debounceTimer = null;
       autoSavePush();
     }, 2000); // 2s debounce to batch consecutive answers without disturbing active UI
   }
@@ -456,15 +632,51 @@
         </div>
 
         <div class="modal-actions" style="margin-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <button style="border-color:var(--error); color:var(--error); background:none;" onclick="GistSync.disconnect()">Disconnect</button>
+          <button type="button" style="border-color:var(--error); color:var(--error); background:none;" onclick="GistSync.disconnect()">Disconnect</button>
           <div style="display:flex; gap:8px;">
-            <button onclick="GistSync.closeModal()">Close</button>
-            <button class="primary" id="btn-save-gist" onclick="GistSync.saveConfiguration()">Save &amp; Sync</button>
+            <button type="button" onclick="GistSync.closeModal()">Close</button>
+            <button type="button" class="primary" id="btn-save-gist" onclick="GistSync.saveConfiguration()">Save &amp; Sync</button>
           </div>
         </div>
       </div>
     `;
     document.body.appendChild(div);
+  }
+
+  function findSpec(examId) {
+    return EXAM_SPECS.find(spec => spec.id === examId) || null;
+  }
+
+  function readExamSnapshot(examId) {
+    const spec = findSpec(examId);
+    if (!spec) return { stats: {}, threshold: 3 };
+    const state = readExamState(spec);
+    return { stats: state.stats, threshold: state.threshold };
+  }
+
+  function saveImportedExam(examId, stats, threshold) {
+    const spec = findSpec(examId);
+    if (!spec) return false;
+    const now = Date.now();
+    const stamped = {};
+    Object.keys(stats || {}).forEach(qid => {
+      const entry = normalizeStatEntry(stats[qid]);
+      if (!entry) return;
+      entry.updatedAt = Math.max(entry.updatedAt || 0, now);
+      stamped[qid] = entry;
+    });
+    const prev = readExamState(spec);
+    const nextThreshold = threshold ? parseInt(threshold, 10) : prev.threshold;
+    writeExamState(
+      spec,
+      stamped,
+      isNaN(nextThreshold) ? prev.threshold : nextThreshold,
+      {
+        resetAt: now,
+        thresholdUpdatedAt: threshold ? now : prev.meta.thresholdUpdatedAt
+      }
+    );
+    return true;
   }
 
   // Auto-init on page load
@@ -487,7 +699,9 @@
     closeModal: closeConfigModal,
     saveConfiguration: saveConfiguration,
     disconnect: disconnect,
-    isConfigured: isConfigured
+    isConfigured: isConfigured,
+    readExamSnapshot: readExamSnapshot,
+    saveImportedExam: saveImportedExam
   };
 
 })(window);

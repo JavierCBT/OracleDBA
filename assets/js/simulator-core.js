@@ -17,6 +17,7 @@
     passingPercent: 65,
     storageKey: '',
     thresholdKey: '',
+    metaKey: '',
     legacyStorageKey: '',
     legacyThresholdKey: '',
     backupPrefix: 'oracle',
@@ -47,32 +48,71 @@
   let touchStartX = 0;
   let touchStartY = 0;
 
+  function loadStatsAndThresholdFromStorage() {
+    const savedThreshold = localStorage.getItem(config.thresholdKey);
+    if (savedThreshold) {
+      const parsedThreshold = parseInt(savedThreshold, 10);
+      if (!isNaN(parsedThreshold) && parsedThreshold > 0) {
+        masteryThreshold = parsedThreshold;
+        const sel = document.getElementById('threshold-select');
+        if (sel) sel.value = String(masteryThreshold);
+      }
+    }
+
+    const savedStats = localStorage.getItem(config.storageKey);
+    if (savedStats) {
+      try {
+        const parsedStats = JSON.parse(savedStats);
+        userStats = parsedStats && typeof parsedStats === 'object' ? parsedStats : {};
+      } catch (e) {
+        userStats = {};
+      }
+    } else {
+      userStats = {};
+    }
+  }
+
+  function readMeta() {
+    if (!config.metaKey) return { resetAt: 0, thresholdUpdatedAt: 0 };
+    try {
+      const parsed = JSON.parse(localStorage.getItem(config.metaKey) || '{}');
+      return {
+        resetAt: Number(parsed.resetAt) || 0,
+        thresholdUpdatedAt: Number(parsed.thresholdUpdatedAt) || 0
+      };
+    } catch (e) {
+      return { resetAt: 0, thresholdUpdatedAt: 0 };
+    }
+  }
+
+  function writeMeta(patch) {
+    if (!config.metaKey) return;
+    const next = Object.assign(readMeta(), patch);
+    localStorage.setItem(config.metaKey, JSON.stringify(next));
+  }
+
+  function reloadFromStorage() {
+    if (!config.storageKey) return;
+    loadStatsAndThresholdFromStorage();
+    if (ALL_QUESTIONS.length > 0) {
+      updateHeaderStats();
+      updateCardStreakIndicator(getCurrentQuestion());
+    }
+  }
+
   function initExamSimulator(userConfig) {
     config = Object.assign(config, userConfig);
 
     // Setup Storage Keys
     if (!config.storageKey) config.storageKey = `oracle_dba_stats_${config.examId}`;
     if (!config.thresholdKey) config.thresholdKey = `oracle_dba_threshold_${config.examId}`;
+    if (!config.metaKey) config.metaKey = `oracle_dba_meta_${config.examId}`;
 
     // Migrate legacy progress if present
     migrateLegacyStorage();
 
     // Load saved settings
-    const savedThreshold = localStorage.getItem(config.thresholdKey);
-    if (savedThreshold) {
-      masteryThreshold = parseInt(savedThreshold, 10);
-      const sel = document.getElementById('threshold-select');
-      if (sel) sel.value = masteryThreshold;
-    }
-
-    const savedStats = localStorage.getItem(config.storageKey);
-    if (savedStats) {
-      try {
-        userStats = JSON.parse(savedStats);
-      } catch (e) {
-        userStats = {};
-      }
-    }
+    loadStatsAndThresholdFromStorage();
 
     // Attach event listeners
     initEventListeners();
@@ -161,6 +201,13 @@
         }
       }
     }, { passive: true });
+
+    // Keep open tabs synchronized with localStorage updates
+    window.addEventListener('storage', e => {
+      if (!e.key || e.key === config.storageKey || e.key === config.thresholdKey || e.key === config.metaKey) {
+        reloadFromStorage();
+      }
+    });
   }
 
   function updateHeaderStats() {
@@ -314,6 +361,15 @@
   }
 
   function startExam() {
+    if (examTimerInterval) clearInterval(examTimerInterval);
+
+    if (ALL_QUESTIONS.length === 0) {
+      examQuestions = [];
+      examAnswers = {};
+      renderCurrentQuestion();
+      return;
+    }
+
     const shuffled = shuffleArray(ALL_QUESTIONS);
     const count = Math.min(config.examCount, ALL_QUESTIONS.length);
     examQuestions = shuffled.slice(0, count);
@@ -322,7 +378,6 @@
     currentIndex = 0;
     currentQuestionId = null;
 
-    if (examTimerInterval) clearInterval(examTimerInterval);
     updateTimerDisplay();
 
     examTimerInterval = setInterval(() => {
@@ -563,7 +618,6 @@
       selectedAnswers = new Set(examAnswers[q.id]);
     }
 
-    const s = userStats[q.id] || { streak: 0, correct: 0, wrong: 0, mastered: false };
     const counterText = `${currentIndex + 1} of ${filtered.length}`;
     const isSingle = getQuestionSelectCount(q) === 1;
 
@@ -609,10 +663,8 @@
           <div class="badges">
             ${renderQuestionBadges(q)}
           </div>
-          <div class="streak-indicator">
-            Streak: <strong>${s.streak} / ${masteryThreshold}</strong>
-            ${s.mastered ? '<span style="color:var(--success); margin-left:6px;">(Mastered)</span>' : ''}
-            ${s.streak > 0 ? `<button style="padding:2px 8px; font-size:0.75rem; margin-left:8px;" onclick="OracleApp.resetQuestionStreak(${q.id})">Reset</button>` : ''}
+          <div class="streak-indicator" id="streak-indicator">
+            ${renderStreakIndicatorHtml(q)}
           </div>
         </div>
 
@@ -634,12 +686,29 @@
     updateHeaderStats();
   }
 
+  function renderStreakIndicatorHtml(q) {
+    if (!q) return '';
+    const s = userStats[q.id] || { streak: 0, correct: 0, wrong: 0, mastered: false };
+    return `
+      Streak: <strong>${s.streak} / ${masteryThreshold}</strong>
+      ${s.mastered ? '<span style="color:var(--success); margin-left:6px;">(Mastered)</span>' : ''}
+      ${s.streak > 0 ? `<button type="button" style="padding:2px 8px; font-size:0.75rem; margin-left:8px;" onclick="OracleApp.resetQuestionStreak(${q.id})">Reset</button>` : ''}
+    `;
+  }
+
+  function updateCardStreakIndicator(q) {
+    const el = document.getElementById('streak-indicator');
+    if (el && q) {
+      el.innerHTML = renderStreakIndicatorHtml(q);
+    }
+  }
+
   function questionNavigationMarkup(counterText, curId = '') {
     return `
       <div class="bottom-nav">
         <button type="button" class="nav-prev" onclick="OracleApp.prevQuestion()" aria-label="Previous question">&lt; Previous</button>
         <div class="nav-middle">
-          <form class="question-jump" onsubmit="OracleApp.jumpToQuestion(event)">
+          <form class="question-jump" novalidate onsubmit="OracleApp.jumpToQuestion(event)">
             <label>Go to #</label>
             <input type="number" class="question-jump-input" min="1" max="${ALL_QUESTIONS.length}" step="1" value="${curId}" inputmode="numeric" aria-label="Question number to display" onfocus="this.select()" oninput="OracleApp.syncJumpInputs(this.value)">
             <button type="submit">Go</button>
@@ -666,7 +735,7 @@
 
     const q = getCurrentQuestion();
     if (!q) return;
-    const maxSelect = q.select_count || 1;
+    const maxSelect = getQuestionSelectCount(q);
 
     if (maxSelect === 1) {
       selectedAnswers.clear();
@@ -727,9 +796,11 @@
       userStats[q.id].wrong++;
       userStats[q.id].mastered = false;
     }
+    userStats[q.id].updatedAt = Date.now();
 
     saveStats();
     updateHeaderStats();
+    updateCardStreakIndicator(q);
 
     // Visual feedback
     (q.options || []).forEach(opt => {
@@ -882,6 +953,11 @@
       return;
     }
 
+    if (currentMode === 'exam') {
+      showJumpFeedback(`Question #${targetId} is not in this exam.`);
+      return;
+    }
+
     // Question exists in bank but is hidden by filter (e.g. hide-mastered, search, or badge filters):
     // Unhide it automatically so the user lands on the requested question!
     let filterAdjusted = false;
@@ -948,13 +1024,14 @@
       }
     });
 
-    const pct = Math.round((correctCount / examQuestions.length) * 100);
+    const pct = examQuestions.length > 0 ? Math.round((correctCount / examQuestions.length) * 100) : 0;
     const passPct = config.passingPercent || 65;
     const passed = pct >= passPct;
 
     let domSummary = Object.keys(domainStats).map(d => {
       const s = domainStats[d];
-      return `<li><strong>${d.toUpperCase()}</strong>: ${s.correct} / ${s.total} (${Math.round((s.correct / s.total) * 100)}%)</li>`;
+      const domPct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+      return `<li><strong>${escapeHtml(d.toUpperCase())}</strong>: ${s.correct} / ${s.total} (${domPct}%)</li>`;
     }).join('');
 
     const container = document.getElementById('quiz-container');
@@ -968,18 +1045,26 @@
             <h4 style="margin-bottom:8px; color:var(--accent);">Domain Breakdown:</h4>
             <ul style="padding-left:20px; font-size:0.9rem; line-height:1.6;">${domSummary}</ul>
           </div>
-          <button class="primary" onclick="OracleApp.setMode('study')">Return to Study Mode</button>
+          <button type="button" class="primary" onclick="OracleApp.setMode('study')">Return to Study Mode</button>
         </div>
       `;
     }
   }
 
   function updateThreshold(val) {
-    masteryThreshold = parseInt(val, 10);
-    localStorage.setItem(config.thresholdKey, masteryThreshold);
+    const parsed = parseInt(val, 10);
+    if (isNaN(parsed) || parsed <= 0) return;
+    const now = Date.now();
+    masteryThreshold = parsed;
+    localStorage.setItem(config.thresholdKey, String(masteryThreshold));
+    writeMeta({ thresholdUpdatedAt: now });
     Object.keys(userStats).forEach(id => {
       if (userStats[id]) {
-        userStats[id].mastered = userStats[id].streak >= masteryThreshold;
+        const nextMastered = userStats[id].streak >= masteryThreshold;
+        if (Boolean(userStats[id].mastered) !== nextMastered) {
+          userStats[id].mastered = nextMastered;
+          userStats[id].updatedAt = now;
+        }
       }
     });
     saveStats();
@@ -991,6 +1076,7 @@
     if (userStats[qid]) {
       userStats[qid].streak = 0;
       userStats[qid].mastered = false;
+      userStats[qid].updatedAt = Date.now();
       saveStats();
       updateHeaderStats();
       renderCurrentQuestion();
@@ -1020,17 +1106,19 @@
 
     let html = '';
     Object.keys(domainCounts).sort().forEach(d => {
-      html += `<button onclick="OracleApp.resetDomain('${d}')">Reset ${d.toUpperCase()} Domain (${domainCounts[d]} questions)</button>`;
+      html += `<button type="button" onclick="OracleApp.resetDomain('${escapeHtml(d)}')">Reset ${escapeHtml(d.toUpperCase())} Domain (${domainCounts[d]} questions)</button>`;
     });
-    html += `<button class="primary" onclick="OracleApp.resetAll()">⚠️ Reset ALL Progress</button>`;
+    html += `<button type="button" class="primary" onclick="OracleApp.resetAll()">⚠️ Reset ALL Progress</button>`;
     modalDomainsContainer.innerHTML = html;
   }
 
   function resetDomain(domain) {
+    const now = Date.now();
     ALL_QUESTIONS.filter(q => q.domain === domain).forEach(q => {
       if (userStats[q.id]) {
         userStats[q.id].streak = 0;
         userStats[q.id].mastered = false;
+        userStats[q.id].updatedAt = now;
       }
     });
     saveStats();
@@ -1043,6 +1131,7 @@
   function resetAll() {
     if (confirm('Are you sure you want to reset all question streaks back to 0?')) {
       userStats = {};
+      writeMeta({ resetAt: Date.now() });
       saveStats();
       updateHeaderStats();
       closeResetModal();
@@ -1083,13 +1172,37 @@
     reader.onload = e => {
       try {
         const data = JSON.parse(e.target.result);
-        if (data.stats) {
-          userStats = data.stats;
-          saveStats();
-          if (data.threshold) {
-            masteryThreshold = data.threshold;
-            localStorage.setItem(config.thresholdKey, masteryThreshold);
+        const importedExam = (data.exams && data.exams[config.examId]) ? data.exams[config.examId] : data;
+        if (importedExam && importedExam.stats && typeof importedExam.stats === 'object') {
+          const now = Date.now();
+          if (importedExam.threshold) {
+            const parsedTh = parseInt(importedExam.threshold, 10);
+            if (!isNaN(parsedTh) && parsedTh > 0) {
+              masteryThreshold = parsedTh;
+              localStorage.setItem(config.thresholdKey, String(masteryThreshold));
+              const sel = document.getElementById('threshold-select');
+              if (sel) sel.value = String(masteryThreshold);
+            }
           }
+          const stampedStats = {};
+          Object.keys(importedExam.stats).forEach(qid => {
+            const entry = importedExam.stats[qid];
+            if (!entry || typeof entry !== 'object') return;
+            const streak = Number(entry.streak) || 0;
+            stampedStats[qid] = {
+              streak: streak,
+              correct: Number(entry.correct) || 0,
+              wrong: Number(entry.wrong) || 0,
+              mastered: importedExam.threshold ? (streak >= masteryThreshold) : Boolean(entry.mastered),
+              updatedAt: Math.max(Number(entry.updatedAt) || 0, now)
+            };
+          });
+          userStats = stampedStats;
+          writeMeta({
+            resetAt: now,
+            thresholdUpdatedAt: importedExam.threshold ? now : readMeta().thresholdUpdatedAt
+          });
+          saveStats();
           updateHeaderStats();
           renderCurrentQuestion();
           alert('Progress successfully imported!');
@@ -1274,6 +1387,7 @@
   // Public API
   global.OracleApp = {
     init: initExamSimulator,
+    reloadFromStorage: reloadFromStorage,
     renderCurrentQuestion: renderCurrentQuestion,
     updateHeaderStats: updateHeaderStats,
     setMode: setMode,

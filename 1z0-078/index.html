@@ -32,13 +32,11 @@
   </div>
 
   <div class="header-actions">
-    <button class="gist-sync-status" onclick="GistSync.openModal()" title="GitHub Gist Synchronization">☁️ Connect Gist</button>
-    <button onclick="OracleApp.exportProgress()" title="Export progress to JSON">💾 Backup</button>
-    <label class="button" style="display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
-      <button onclick="document.getElementById('import-input').click()" title="Import progress from JSON">📥 Restore</button>
-      <input type="file" id="import-input" accept=".json" style="display:none;" onchange="OracleApp.importProgress(this)">
-    </label>
-    <button onclick="OracleApp.openResetModal()" title="Selective reset">🔄 Reset</button>
+    <button type="button" class="gist-sync-status" onclick="GistSync.openModal()" title="GitHub Gist Synchronization">☁️ Connect Gist</button>
+    <button type="button" onclick="OracleApp.exportProgress()" title="Export progress to JSON">💾 Backup</button>
+    <button type="button" onclick="document.getElementById('import-input').click()" title="Import progress from JSON">📥 Restore</button>
+    <input type="file" id="import-input" accept=".json" style="display:none;" onchange="OracleApp.importProgress(this)">
+    <button type="button" onclick="OracleApp.openResetModal()" title="Selective reset">🔄 Reset</button>
   </div>
 </header>
 

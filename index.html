@@ -22,12 +22,10 @@
     </div>
   </div>
   <div class="header-actions">
-    <button class="gist-sync-status" onclick="GistSync.openModal()" title="GitHub Gist Synchronization">☁️ Connect Gist</button>
-    <button class="primary" onclick="exportAllProgress()" title="Download full backup">💾 Export</button>
-    <label class="button" style="display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
-      <button onclick="document.getElementById('global-import-input').click()" title="Restore progress from JSON file">📥 Import</button>
-      <input type="file" id="global-import-input" accept=".json" style="display:none;" onchange="importAllProgress(this)">
-    </label>
+    <button type="button" class="gist-sync-status" onclick="GistSync.openModal()" title="GitHub Gist Synchronization">☁️ Connect Gist</button>
+    <button type="button" class="primary" onclick="exportAllProgress()" title="Download full backup">💾 Export</button>
+    <button type="button" onclick="document.getElementById('global-import-input').click()" title="Restore progress from JSON file">📥 Import</button>
+    <input type="file" id="global-import-input" accept=".json" style="display:none;" onchange="importAllProgress(this)">
   </div>
 </header>
 
@@ -148,7 +146,7 @@
   <div class="sync-card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
       <h3 style="margin:0;">☁️ Automatic Sync with GitHub Gist</h3>
-      <button class="gist-sync-status" onclick="GistSync.openModal()">☁️ Connect Gist</button>
+      <button type="button" class="gist-sync-status" onclick="GistSync.openModal()">☁️ Connect Gist</button>
     </div>
     <p>Automatically save and sync your answered questions, mistakes, and streaks between your PC and Tablet without external databases. Configure it once with your personal GitHub token and your progress stays synchronized on all your devices.</p>
   </div>
@@ -166,20 +164,20 @@
   </div>
 </main>
 
+<script src="assets/js/gist-sync.js"></script>
 <script>
+  const DASHBOARD_EXAMS = [
+    { id: '1z0-078', prefix: '78' },
+    { id: '1z0-083', prefix: '83' },
+    { id: 'az-900', prefix: 'az900' }
+  ];
+
   // Load consolidated stats in the Dashboard
   function loadDashboardStats() {
-    // 1Z0-078
-    const stats78 = JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-078') || localStorage.getItem('1z0_078_stats_v2') || '{}');
-    updateExamStats('78', stats78);
-
-    // 1Z0-083
-    const stats83 = JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-083') || localStorage.getItem('1z0_stats_en') || '{}');
-    updateExamStats('83', stats83);
-
-    // AZ-900
-    const statsAz900 = JSON.parse(localStorage.getItem('az900_stats_v1') || '{}');
-    updateExamStats('az900', statsAz900);
+    DASHBOARD_EXAMS.forEach(({ id, prefix }) => {
+      const snap = window.GistSync ? window.GistSync.readExamSnapshot(id) : { stats: {} };
+      updateExamStats(prefix, snap.stats || {});
+    });
   }
 
   function updateExamStats(prefix, stats) {
@@ -207,24 +205,20 @@
 
   // Unified global backup export
   function exportAllProgress() {
+    const exams = {};
+    DASHBOARD_EXAMS.forEach(({ id }) => {
+      const snap = window.GistSync ? window.GistSync.readExamSnapshot(id) : { stats: {}, threshold: 3 };
+      exams[id] = {
+        stats: snap.stats || {},
+        threshold: String(snap.threshold || 3)
+      };
+    });
+
     const backup = {
       app: 'OracleDBA-Suite',
       version: '2.0',
       exportedAt: new Date().toISOString(),
-      exams: {
-        '1z0-078': {
-          stats: JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-078') || localStorage.getItem('1z0_078_stats_v2') || '{}'),
-          threshold: localStorage.getItem('oracle_dba_threshold_1z0-078') || localStorage.getItem('1z0_078_threshold_v2') || '3'
-        },
-        '1z0-083': {
-          stats: JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-083') || localStorage.getItem('1z0_stats_en') || '{}'),
-          threshold: localStorage.getItem('oracle_dba_threshold_1z0-083') || localStorage.getItem('1z0_threshold_en') || '3'
-        },
-        'az-900': {
-          stats: JSON.parse(localStorage.getItem('az900_stats_v1') || '{}'),
-          threshold: localStorage.getItem('az900_threshold_v1') || '3'
-        }
-      }
+      exams: exams
     };
 
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
@@ -245,31 +239,23 @@
       try {
         const data = JSON.parse(e.target.result);
         if (data.exams) {
-          if (data.exams['1z0-078']) {
-            localStorage.setItem('oracle_dba_stats_1z0-078', JSON.stringify(data.exams['1z0-078'].stats || {}));
-            localStorage.setItem('oracle_dba_threshold_1z0-078', data.exams['1z0-078'].threshold || '3');
-          }
-          if (data.exams['1z0-083']) {
-            localStorage.setItem('oracle_dba_stats_1z0-083', JSON.stringify(data.exams['1z0-083'].stats || {}));
-            localStorage.setItem('oracle_dba_threshold_1z0-083', data.exams['1z0-083'].threshold || '3');
-          }
-          if (data.exams['az-900']) {
-            localStorage.setItem('az900_stats_v1', JSON.stringify(data.exams['az-900'].stats || {}));
-            localStorage.setItem('az900_threshold_v1', data.exams['az-900'].threshold || '3');
-          }
+          DASHBOARD_EXAMS.forEach(({ id }) => {
+            if (data.exams[id] && window.GistSync) {
+              window.GistSync.saveImportedExam(id, data.exams[id].stats || {}, data.exams[id].threshold);
+            }
+          });
+          if (window.GistSync) window.GistSync.triggerDebouncedSync();
           loadDashboardStats();
           alert('Global progress successfully imported!');
         } else if (data.examId && data.stats) {
           // Individual backup
-          if (data.examId === 'az-900') {
-            localStorage.setItem('az900_stats_v1', JSON.stringify(data.stats));
-            if (data.threshold) localStorage.setItem('az900_threshold_v1', data.threshold);
+          if (window.GistSync && window.GistSync.saveImportedExam(data.examId, data.stats, data.threshold)) {
+            window.GistSync.triggerDebouncedSync();
+            loadDashboardStats();
+            alert(`Progress for ${data.examId} successfully imported!`);
           } else {
-            localStorage.setItem(`oracle_dba_stats_${data.examId}`, JSON.stringify(data.stats));
-            if (data.threshold) localStorage.setItem(`oracle_dba_threshold_${data.examId}`, data.threshold);
+            alert(`Unrecognized exam ID in backup: ${data.examId}`);
           }
-          loadDashboardStats();
-          alert(`Progress for ${data.examId} successfully imported!`);
         } else {
           alert('Unrecognized backup file format.');
         }
@@ -282,12 +268,12 @@
   }
 
   window.addEventListener('DOMContentLoaded', loadDashboardStats);
+  window.addEventListener('storage', loadDashboardStats);
 
   // Register Service Worker for offline PWA
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration error:', err));
   }
 </script>
-<script src="assets/js/gist-sync.js"></script>
 </body>
 </html>

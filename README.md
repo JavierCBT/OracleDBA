@@ -1,6 +1,6 @@
-# 🎓 Oracle 19c DBA Exam Simulators
+# 🎓 Enterprise Certification Exam Simulators
 
-Web-based exam preparation suite for official **Oracle Database 19c** certifications, optimized for **PC, Tablet (iPad / Android), and Mobile**, featuring **100% Offline support (PWA)** and cross-device progress synchronization via **GitHub Gist**.
+Web-based exam preparation suite for **Oracle Database 19c** (`1Z0-078`, `1Z0-083`) and **Microsoft Azure Fundamentals** (`AZ-900`), optimized for **PC, Tablet (iPad / Android), and Mobile**, featuring **100% Offline support (PWA)** and cross-device progress synchronization via **GitHub Gist**.
 
 ---
 
@@ -9,28 +9,36 @@ Web-based exam preparation suite for official **Oracle Database 19c** certificat
 1. **Oracle 1Z0-078 — RAC and Grid Infrastructure Administration**
    - **78 questions** audited and verified.
    - Domains: Real Application Clusters (RAC), Clusterware, Automatic Storage Management (ASM), and ACFS.
-   - URL: [`/1z0-078/`](1z0-078/index.html).
+   - URL: [`/1z0-078/`](1z0-078/index.html) (Exam simulation: 60 questions / 120 minutes).
 
 2. **Oracle 1Z0-083 — Database Administration II (OCP 19c)**
    - **181 questions** audited and verified.
    - Domains: Multitenant Architecture, Backup & RMAN, Database Upgrade, Performance & Tuning, and Flashback Technologies.
-   - URL: [`/1z0-083/`](1z0-083/index.html).
+   - URL: [`/1z0-083/`](1z0-083/index.html) (Exam simulation: 68 questions / 120 minutes).
+
+3. **Microsoft AZ-900 — Azure Fundamentals**
+   - **647 questions** audited and verified.
+   - Domains: Cloud Concepts, Azure Architecture & Services, and Management & Governance.
+   - URL: [`/az-900/`](az-900/index.html) (Exam simulation: 50 questions / 45 minutes, passing score 70%), plus a standalone `file://` build at [`az-900/az-900.html`](az-900/az-900.html).
 
 ---
 
 ## 🚀 Key Features
 
 - **4 Study Modes**:
-  - 📖 **Practice / Study Mode**: Question-by-question evaluation with instant feedback, comprehensive technical explanations, and direct links to official Oracle 19c documentation.
-  - ⏱️ **Real Exam Simulator**: Timed simulation (120 minutes, 60 questions for 078 / 68 questions for 083) using the unbiased **Fisher-Yates shuffle algorithm**, score breakdown, and domain percentile analytics.
-  - ⚠️ **Weak Questions**: Targeted review mode focused exclusively on failed questions or questions with no streak.
+  - 📖 **Practice / Study Mode**: Question-by-question evaluation with instant feedback, comprehensive technical explanations, and direct links to official Oracle 19c / Microsoft Learn documentation.
+  - ⏱️ **Real Exam Simulator**: Timed simulation using the unbiased **Fisher-Yates shuffle algorithm**, score breakdown, and domain percentile analytics.
+  - ⚠️ **Weak Questions**: Targeted review mode focused exclusively on failed questions or questions whose streak dropped to 0.
   - 🧠 **Memory Mode**: Fast active-recall mode with correct options pre-highlighted, in-option keyword highlighting, and dedicated **Memory Anchors & Clues** (discriminator keywords + punchy memory hooks) displayed right before detailed explanations. Also available after verifying answers in Study/Weak modes.
+- **Interactive Filtering & Navigation**:
+  - Clickable question metadata badges (`Domain`, `Single Choice` / `Choose N`, `Verified` / `Ambiguous`) act as combinable filter toggles.
+  - Keyword search, `#ID` search, and `Go to #` jump bar (automatically unhiding filtered questions in study modes).
 - **Spaced Repetition & Mastery**: Question-level streak tracking with a configurable mastery threshold (1 to 5 consecutive correct answers).
 - **📱 Tablet & Touch Optimization**:
   - **Swipe Gestures**: Swipe left or right anywhere on screen to smoothly navigate between questions.
   - **Enlarged Touch Targets**: Answer options and action buttons feature a minimum touch height of 48px to prevent accidental taps.
-  - **Native Numeric Keypad**: "Jump to #" inputs invoke the native numeric keypad on iOS and Android.
-- **☁️ Automatic GitHub Gist Sync**: Seamless two-way cloud synchronization between PC and Tablet with smart merging.
+  - **Native Numeric Keypad**: "Go to #" inputs invoke the native numeric keypad on iOS and Android.
+- **☁️ Automatic GitHub Gist Sync**: Seamless two-way cloud synchronization between PC and Tablet with smart merging, per-question timestamps, and reset propagation.
 - **⚡ 100% Offline (PWA)**: Integrated Service Worker that caches all static assets and question banks for offline study anywhere.
 
 ---
@@ -44,7 +52,7 @@ Access your exam simulators from anywhere without keeping your PC powered on:
 1. **Push the project to GitHub**:
    ```bash
    git add .
-   git commit -m "Update OracleDBA exam suite"
+   git commit -m "Update exam simulator suite"
    git push origin main
    ```
 2. **Enable GitHub Pages**:
@@ -127,11 +135,19 @@ OracleDBA/
 │   ├── index.html               # Modular 1Z0-083 simulator
 │   └── 1z0-083.html             # Legacy redirector
 │
+├── az-900/                      # Microsoft Azure Fundamentals Module
+│   ├── index.html               # Hub-integrated modular AZ-900 simulator
+│   ├── az-900.html              # Self-contained standalone build (file://)
+│   ├── az900_questions.json     # Compiled AZ-900 question bank
+│   ├── build_az900_dataset.py   # Dataset builder & enrichment pipeline
+│   ├── generar_az_900.py        # Standalone HTML compiler + hub sync
+│   └── scraper_az900.py         # Reference page collector
+│
 ├── assets/
 │   ├── css/
 │   │   └── simulator.css        # Unified responsive stylesheet (dark theme)
 │   ├── js/
-│   │   ├── simulator-core.js    # Core exam engine, Fisher-Yates shuffle & touch swipe
+│   │   ├── simulator-core.js    # Core exam engine, filters, Fisher-Yates & swipe
 │   │   └── gist-sync.js         # GitHub Gist two-way cloud sync service
 │   └── icons/
 │       ├── icon.svg             # Scalable vector icon
@@ -140,13 +156,20 @@ OracleDBA/
 │
 ├── data/
 │   ├── 1z0-078.json             # 78 verified questions dataset
-│   └── 1z0-083.json             # 181 verified questions dataset
+│   ├── 1z0-083.json             # 181 verified questions dataset
+│   └── az-900.json              # 647 verified questions dataset
 │
 ├── scripts/
 │   ├── server.py                # Local HTTP server with automatic IP detection
 │   ├── validate_questions.py    # Automated dataset schema and integrity auditor
+│   ├── verify_files.py          # Service Worker, manifest, and dataset verifier
 │   ├── generate_icons.py        # PWA bitmap icon generator
-│   └── extract_questions.py     # Question extraction utility
+│   ├── generate_mnemonics.py    # Mnemonic keyword & anchor generator
+│   ├── reformat_question_texts.py # Stem formatting normalizer
+│   └── extract_questions.py     # Legacy HTML question extractor
+│
+├── tests/
+│   └── test_e2e.py              # Playwright end-to-end suite (UI, filters, sync)
 │
 └── archive/                     # Safe backup of original monolithic legacy files
     ├── 1z0-078-legacy.html
@@ -155,12 +178,22 @@ OracleDBA/
 
 ---
 
-## 🧪 Dataset Validation & Maintenance
+## 🧪 Dataset Validation & Testing
 
-To verify dataset integrity (questions, choices, correct keys, domains, and explanations) at any time, run:
+To verify dataset integrity (questions, choices, correct keys, domains, mnemonics, and explanations):
 
 ```bash
 python scripts/validate_questions.py
 ```
 
-The script audits both question banks and guarantees zero duplicate IDs, complete choice coverage, and schema conformity.
+To verify Service Worker cached paths, manifest icons, and hub question totals:
+
+```bash
+python scripts/verify_files.py
+```
+
+To run the Playwright end-to-end test suite (covering all three simulators, badge filters, exam navigation, and mocked GitHub Gist two-way sync):
+
+```bash
+python tests/test_e2e.py
+```
