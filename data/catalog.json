@@ -16,6 +16,12 @@
       "examCount": 60,
       "timeLimitSeconds": 7200,
       "passingPercent": 65,
+      "domainWeights": {
+        "rac": 0.60,
+        "asm": 0.25,
+        "grid": 0.12,
+        "acfs": 0.03
+      },
       "storageKey": "oracle_dba_stats_1z0-078",
       "thresholdKey": "oracle_dba_threshold_1z0-078",
       "historyKey": "oracle_dba_history_1z0-078",
@@ -43,6 +49,13 @@
       "examCount": 68,
       "timeLimitSeconds": 7200,
       "passingPercent": 65,
+      "domainWeights": {
+        "multitenant": 0.38,
+        "backup": 0.35,
+        "upgrade": 0.11,
+        "performance": 0.11,
+        "flashback": 0.05
+      },
       "storageKey": "oracle_dba_stats_1z0-083",
       "thresholdKey": "oracle_dba_threshold_1z0-083",
       "historyKey": "oracle_dba_history_1z0-083",
@@ -71,6 +84,11 @@
       "examCount": 50,
       "timeLimitSeconds": 2700,
       "passingPercent": 70,
+      "domainWeights": {
+        "cloud-concepts": 0.28,
+        "architecture-services": 0.38,
+        "management-governance": 0.34
+      },
       "storageKey": "az900_stats_v1",
       "thresholdKey": "az900_threshold_v1",
       "historyKey": "oracle_dba_history_az-900",

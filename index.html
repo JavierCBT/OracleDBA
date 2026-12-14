@@ -60,6 +60,7 @@
 </main>
 
 <script src="assets/js/storage-adapter.js"></script>
+<script src="assets/js/srs-engine.js"></script>
 <script src="assets/js/gist-sync.js"></script>
 <script>
   function escapeHtml(str) {
@@ -123,6 +124,16 @@
             </div>
           </div>
 
+          <div class="portal-readiness-box">
+            <div class="portal-readiness-head">
+              <span>Readiness: <strong id="stats-${id}-readiness">0%</strong> <span class="portal-readiness-label" id="stats-${id}-readiness-label">Not Ready</span></span>
+              <span class="portal-due-pill">Due: <strong id="stats-${id}-due">0</strong></span>
+            </div>
+            <div class="readiness-bar">
+              <div class="readiness-fill" id="stats-${id}-readiness-bar" style="width:0%;"></div>
+            </div>
+          </div>
+
           <a href="${escapeHtml(exam.route)}" class="button primary exam-card-btn">
             Launch ${code} Simulator &rarr;
           </a>
@@ -143,11 +154,13 @@
       const snap = window.GistSync
         ? window.GistSync.readExamSnapshot(exam.id)
         : window.CertStorage.readExamState(exam.id);
-      updateExamStats(exam.id, snap.stats || {}, snap.examHistory || snap.history || []);
+      updateExamStats(exam, snap.stats || {}, snap.examHistory || snap.history || []);
     });
   }
 
-  function updateExamStats(examId, stats, examHistory) {
+  function updateExamStats(examOrId, stats, examHistory) {
+    const examObj = typeof examOrId === 'object' && examOrId ? examOrId : { id: examOrId, questionCount: 0, passingPercent: 65 };
+    const examId = examObj.id;
     let mastered = 0;
     let correct = 0;
     let attempts = 0;
@@ -196,6 +209,23 @@
         bestEl.textContent = '—';
         bestEl.style.color = 'var(--text-muted)';
       }
+    }
+
+    if (window.CertSRS && typeof window.CertSRS.computePortalReadiness === 'function') {
+      const totalQ = Number(examObj.questionCount) || 0;
+      const passPct = Number(examObj.passingPercent) || 65;
+      const r = window.CertSRS.computePortalReadiness(totalQ, stats, history, passPct, Date.now());
+      const rScoreEl = document.getElementById(`stats-${examId}-readiness`);
+      const rLabelEl = document.getElementById(`stats-${examId}-readiness-label`);
+      const rBarEl = document.getElementById(`stats-${examId}-readiness-bar`);
+      const rDueEl = document.getElementById(`stats-${examId}-due`);
+      if (rScoreEl) rScoreEl.textContent = `${r.overallPct}%`;
+      if (rLabelEl) {
+        rLabelEl.textContent = r.label;
+        rLabelEl.className = `portal-readiness-label ${r.tierClass}`;
+      }
+      if (rBarEl) rBarEl.style.width = `${r.overallPct}%`;
+      if (rDueEl) rDueEl.textContent = String(r.dueCount);
     }
   }
 
@@ -283,7 +313,7 @@
   window.addEventListener('storage', loadDashboardStats);
 
   // Register Service Worker for offline PWA
-  if ('serviceWorker' in navigator) {
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration error:', err));
   }
 </script>

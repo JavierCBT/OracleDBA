@@ -38,7 +38,13 @@ def main() -> int:
         if not exists:
             ok = False
 
-    for required_sw_asset in ("./data/catalog.json", "./assets/js/storage-adapter.js"):
+    for required_sw_asset in (
+        "./data/catalog.json",
+        "./data/clusters.json",
+        "./assets/js/storage-adapter.js",
+        "./assets/js/srs-engine.js",
+        "./assets/js/mnemonic-ui.js",
+    ):
         if required_sw_asset not in asset_set:
             print(f"  [MISSING IN SW] {required_sw_asset}")
             ok = False
@@ -127,7 +133,30 @@ def main() -> int:
             print(f"  [MISSING IN SW] {eid}: expected {sw_route} and {sw_data} in sw.js STATIC_ASSETS")
             ok = False
 
-    # 4. Ensure az-900/az900_questions.json and data/az-900.json stay identical
+    # 4. Validate data/clusters.json and domainWeights in catalog
+    clusters_path = ROOT_DIR / "data" / "clusters.json"
+    if not clusters_path.exists():
+        print("  [MISSING] data/clusters.json")
+        ok = False
+    else:
+        clusters_data = json.loads(clusters_path.read_text(encoding="utf-8"))
+        clusters_exams = clusters_data.get("exams") or {}
+        for exam in exams:
+            eid = exam.get("id")
+            if not clusters_exams.get(eid):
+                print(f"  [FAIL] data/clusters.json missing clusters for {eid}")
+                ok = False
+            dw = exam.get("domainWeights")
+            if not isinstance(dw, dict) or not dw:
+                print(f"  [FAIL] {eid}: missing 'domainWeights' in catalog.json")
+                ok = False
+            else:
+                wsum = sum(float(v) for v in dw.values())
+                if abs(wsum - 1.0) > 0.05:
+                    print(f"  [FAIL] {eid}: domainWeights sum={wsum:.2f} (expected ~1.0)")
+                    ok = False
+
+    # 5. Ensure az-900/az900_questions.json and data/az-900.json stay identical
     az_src = ROOT_DIR / "az-900" / "az900_questions.json"
     az_hub = ROOT_DIR / "data" / "az-900.json"
     if az_src.exists() and az_hub.exists() and az_src.read_bytes() != az_hub.read_bytes():

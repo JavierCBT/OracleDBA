@@ -54,11 +54,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "is stopped on all nodes.",
-        "started on HOST01",
-        "is started on all nodes."
+        "The Oracle Clusterware stack is stopped on all nodes",
+        "The Oracle Clusterware stack is started on all nodes",
+        "The Oracle Clusterware stack is prevented from being automatically started on HOST01"
       ],
-      "anchor": "Read the commands in order, and distinguish a boot-time setting from an immediate start or stop operation."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "HOST01, HOST02, HOST03",
+        "root user"
+      ],
+      "rule": "HOST01, HOST02, HOST03 ⇒ The Oracle Clusterware stack is stopped on all nodes · The Oracle Clusterware stack is started on...",
+      "anchor": "HOST01, HOST02, HOST03 ⇒ The Oracle Clusterware stack is stopped on all nodes · The Oracle Clusterware stack is started on... — Read the commands in order, and distinguish a boot-time setting from an immediate start or stop operation.",
+      "cluster_id": "078-clusterware-ocr",
+      "cluster_title": "Clusterware, crsctl, OCR & Voting Disks"
     }
   },
   {
@@ -121,7 +129,15 @@
         "oclumon",
         "osysmond"
       ],
-      "anchor": "Cluster Health Monitor collects operating-system measurements; it is not a replacement location for all Clusterware diagnostic log files."
+      "match_mode": "token",
+      "stem_triggers": [
+        "19c Clusterware",
+        "diagnostic components"
+      ],
+      "rule": "19c Clusterware · diagnostic components ⇒ oclumon · osysmond",
+      "anchor": "19c Clusterware · diagnostic components ⇒ oclumon · osysmond — Cluster Health Monitor collects operating-system measurements; it is not a replacement location for all Clusterware diagnostic...",
+      "cluster_id": "078-cache-fusion-grd",
+      "cluster_title": "Cache Fusion, GRD, Affinity & Diagnostics"
     }
   },
   {
@@ -175,9 +191,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Oracle RAC Resource Runtime Management"
+        "Resource Runtime"
       ],
-      "anchor": "Oracle specifically describes SGA growth during runtime and automatic runtime resource adjustment beginning with 19.3."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SGA Management",
+        "Database 19c"
+      ],
+      "rule": "SGA Management · Database 19c ⇒ Resource Runtime",
+      "anchor": "SGA Management · Database 19c ⇒ Resource Runtime — Oracle RAC Resource Runtime Management, introduced in the 19c release family, allows resources such as SGA capacity to be adjus...",
+      "cluster_id": "078-cache-fusion-grd",
+      "cluster_title": "Cache Fusion, GRD, Affinity & Diagnostics"
     }
   },
   {
@@ -234,11 +258,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "out-of-place patching of Oracle Grid Infrastructure 19c",
-        "system commands including ACFS, AFD, OLFS, and OKA are not updated",
-        "automatically run the root.sh script"
+        "out-of-place",
+        "AFD",
+        "automatically run"
       ],
-      "anchor": "Zero-downtime Grid Infrastructure patching updates eligible GI software while supported 19c-or-later RAC or RAC One Node database instances continue operating."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Provisioning",
+        "Zero-Downtime"
+      ],
+      "rule": "Provisioning · Zero-Downtime ⇒ out-of-place · AFD · automatically run",
+      "anchor": "Provisioning · Zero-Downtime ⇒ out-of-place · AFD · automatically run — Zero-downtime Grid Infrastructure patching updates eligible GI software while supported 19c-or-later RAC or RAC One Node databa...",
+      "cluster_id": "078-gi-patching",
+      "cluster_title": "GI Patching, ZDP & Rolling Updates",
+      "exclude_keywords": [
+        "in-place",
+        "-nodriverupdate"
+      ]
     }
   },
   {
@@ -292,9 +328,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "VIPs for the node being patched are relocated to another node"
+        "relocated"
       ],
-      "anchor": "This supports rapid notification of connection failures; it does not transfer existing database sessions or make the old instance continue executing."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Infrastructure 19c patchset",
+        "Oracle Grid"
+      ],
+      "rule": "Infrastructure 19c patchset · Oracle Grid ⇒ relocated",
+      "anchor": "Infrastructure 19c patchset · Oracle Grid ⇒ relocated — B is the intended answer: during normal rolling GI maintenance, the node VIP can be relocated to another eligible surviving nod...",
+      "cluster_id": "078-gi-patching",
+      "cluster_title": "GI Patching, ZDP & Rolling Updates"
     }
   },
   {
@@ -352,11 +396,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "cannot directly modify the policy set when Quality of Service (QoS) Management is used",
-        "different attributes defined for different policies in the policy set",
-        "same attributes defined for different policies in the policy set"
+        "policies",
+        "QoS"
       ],
-      "anchor": "A policy set stores alternative configurations, and one policy is active at a time."
+      "match_mode": "token",
+      "stem_triggers": [
+        "policy sets",
+        "19c Clusterware"
+      ],
+      "rule": "policy sets · 19c Clusterware ⇒ policies · QoS",
+      "anchor": "policy sets · 19c Clusterware ⇒ policies · QoS — A policy set stores alternative configurations, and one policy is active at a time.",
+      "cluster_id": "078-server-pools-qos",
+      "cluster_title": "Server Pools, Policy-Managed RAC & QoS"
     }
   },
   {
@@ -407,10 +458,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "redundancy is lowered",
-        "changes to allocation units are tracked"
+        "failgroup",
+        "units are tracked"
       ],
-      "anchor": ", provided the failure is temporary, FG1 remains an offline member, and the files have a surviving copy in FG2."
+      "match_mode": "token",
+      "stem_triggers": [
+        "FG1 and FG2",
+        "DGRP1"
+      ],
+      "rule": "FG1 and FG2 · DGRP1 ⇒ failgroup · units are tracked",
+      "anchor": "FG1 and FG2 · DGRP1 ⇒ failgroup · units are tracked — , provided the failure is temporary, FG1 remains an offline member, and the files have a surviving copy in FG2.",
+      "cluster_id": "078-asm-diskgroups",
+      "cluster_title": "ASM Disk Groups, Redundancy, Mirroring & ADVM"
     }
   },
   {
@@ -466,10 +525,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "thread of redo must be created before starting a fourth instance",
-        "thread of redo must contain at least two log groups"
+        "fourth instance",
+        "redo must contain"
       ],
-      "anchor": "A RAC instance writes its own redo thread; the number of cluster nodes does not itself create a usable thread for every possible instance."
+      "match_mode": "token",
+      "stem_triggers": [
+        "redo logs",
+        "four-node cluster"
+      ],
+      "rule": "redo logs · four-node cluster ⇒ fourth instance · redo must contain",
+      "anchor": "redo logs · four-node cluster ⇒ fourth instance · redo must contain — The intended key is A and E.",
+      "cluster_id": "078-services-srvctl",
+      "cluster_title": "RAC Services, srvctl & Multitenant RAC"
     }
   },
   {
@@ -526,10 +593,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "delete node -n host04 command as root on host01",
-        "rootcrs.pl -deconfig -force command as root on host04"
+        "-force command as root on host04",
+        "-n host04 command as root on host01"
       ],
-      "anchor": "C and E describe the intended separation of local deconfiguration and cluster membership deletion."
+      "match_mode": "token",
+      "stem_triggers": [
+        "GNS",
+        "node host04"
+      ],
+      "rule": "GNS · node host04 ⇒ -force command as root on host04 · -n host04 command as root on host01",
+      "anchor": "GNS · node host04 ⇒ -force command as root on host04 · -n host04 command as root on host01 — C and E describe the intended separation of local deconfiguration and cluster membership deletion.",
+      "cluster_id": "078-node-lifecycle",
+      "cluster_title": "Node Add/Delete & GI Upgrade"
     }
   },
   {
@@ -582,11 +657,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "across RAC database instances",
-        "SCAN listeners",
-        "client, the listener, or both"
+        "RAC",
+        "SCAN",
+        "client, the listener"
       ],
-      "anchor": "These decisions operate at different stages, so they can both be used for one connection attempt."
+      "match_mode": "token",
+      "stem_triggers": [
+        "load balancing",
+        "Oracle 19c RAC"
+      ],
+      "rule": "load balancing · Oracle 19c RAC ⇒ RAC · SCAN · client, the listener",
+      "anchor": "load balancing · Oracle 19c RAC ⇒ RAC · SCAN · client, the listener — There are two decisions during a typical connection: the client chooses a listener address, and the SCAN listener chooses an in...",
+      "cluster_id": "078-scan-vip-gns",
+      "cluster_title": "SCAN, VIPs, GNS & Connect-Time Load Balancing"
     }
   },
   {
@@ -648,11 +731,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "local temporary tablespaces",
-        "open one, several, or all PDBs",
-        "UNDO tablespace for each instance"
+        "all CDB",
+        "local temporary",
+        "tablespace for each instance"
       ],
-      "anchor": "RAC and multitenant address different dimensions: instances provide compute and shared database access, while containers provide database isolation."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RAC databases",
+        "multitenant architecture"
+      ],
+      "rule": "RAC databases · multitenant architecture ⇒ all CDB · local temporary · tablespace for each instance",
+      "anchor": "RAC databases · multitenant architecture ⇒ all CDB · local temporary · tablespace for each instance — The intended key is B, C and E.",
+      "cluster_id": "078-services-srvctl",
+      "cluster_title": "RAC Services, srvctl & Multitenant RAC",
+      "exclude_keywords": [
+        "shared",
+        "PDB"
+      ]
     }
   },
   {
@@ -707,9 +802,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "do not need to make any configuration changes"
+        "configuration changes"
       ],
-      "anchor": "Oracle lists Secure Cluster Communication as a 19c feature that is invoked automatically for a new Grid Infrastructure deployment or an upgrade to 19c."
+      "match_mode": "token",
+      "stem_triggers": [
+        "provide privacy",
+        "interconnect communication"
+      ],
+      "rule": "provide privacy · interconnect communication ⇒ configuration changes",
+      "anchor": "provide privacy · interconnect communication ⇒ configuration changes — Oracle lists Secure Cluster Communication as a 19c feature that is invoked automatically for a new Grid Infrastructure deployme...",
+      "cluster_id": "078-cache-fusion-grd",
+      "cluster_title": "Cache Fusion, GRD, Affinity & Diagnostics"
     }
   },
   {
@@ -773,10 +876,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "different outputs depending on the instance type",
-        "seen in v$fixed_table"
+        "v$fixed_table",
+        "instance type"
       ],
-      "anchor": "Dynamic performance views are fixed-instance views, and their availability does not mean they expose the same information from every instance type."
+      "match_mode": "token",
+      "stem_triggers": [
+        "V$ASM_* views",
+        "clustered environment"
+      ],
+      "rule": "V$ASM_* views · clustered environment ⇒ v$fixed_table · instance type",
+      "anchor": "V$ASM_* views · clustered environment ⇒ v$fixed_table · instance type — Dynamic performance views are fixed-instance views, and their availability does not mean they expose the same information from...",
+      "cluster_id": "078-flex-asm",
+      "cluster_title": "Flex ASM, ASM Network & Client Failover"
     }
   },
   {
@@ -831,9 +942,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "one ORACLE_HOME only on the first cluster node"
+        "ORACLE_HOME only"
       ],
-      "anchor": "A is the intended local-home answer, but the abbreviated command is insufficient to prove the complete node scope."
+      "match_mode": "token",
+      "stem_triggers": [
+        "four-node cluster",
+        "command executed"
+      ],
+      "rule": "four-node cluster · command executed ⇒ ORACLE_HOME only",
+      "anchor": "four-node cluster · command executed ⇒ ORACLE_HOME only — A is the intended local-home answer, but the abbreviated command is insufficient to prove the complete node scope.",
+      "cluster_id": "078-gi-patching",
+      "cluster_title": "GI Patching, ZDP & Rolling Updates"
     }
   },
   {
@@ -894,10 +1013,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Clusterware stack must be up on all cluster nodes where",
-        "Grid Infrastructure must be installed on all cluster nodes where"
+        "up on all cluster nodes where the Database",
+        "installed on all cluster nodes where the Database"
       ],
-      "anchor": "A RAC database software installation depends on a working Grid Infrastructure layer on the nodes selected for that database home."
+      "match_mode": "token",
+      "stem_triggers": [
+        "universal installer",
+        "Software for RAC"
+      ],
+      "rule": "universal installer ⇒ up on all cluster nodes where the Database · installed on all cluster nodes where the Database",
+      "anchor": "universal installer ⇒ up on all cluster nodes where the Database · installed on all cluster nodes where the Database — A RAC database software installation depends on a working Grid Infrastructure layer on the nodes selected for that database home.",
+      "cluster_id": "078-clusterware-ocr",
+      "cluster_title": "Clusterware, crsctl, OCR & Voting Disks"
     }
   },
   {
@@ -953,10 +1080,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "appvipcfg utility",
-        "created with the crsctl utility"
+        "appvipcfg",
+        "VIP can be created"
       ],
-      "anchor": "An application VIP gives clients a stable network endpoint for a Clusterware-managed application."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Clusterware-managed application VIPs",
+        "Oracle 19c"
+      ],
+      "rule": "Clusterware-managed application VIPs · Oracle 19c ⇒ appvipcfg · VIP can be created",
+      "anchor": "Clusterware-managed application VIPs · Oracle 19c ⇒ appvipcfg · VIP can be created — An application VIP gives clients a stable network endpoint for a Clusterware-managed application.",
+      "cluster_id": "078-scan-vip-gns",
+      "cluster_title": "SCAN, VIPs, GNS & Connect-Time Load Balancing"
     }
   },
   {
@@ -1015,7 +1150,15 @@
       "keywords": [
         "srvctl"
       ],
-      "anchor": "The intended sequence is E, D, A: stop the old VIP, update its configured address, and start it with the new address."
+      "match_mode": "token",
+      "stem_triggers": [
+        "public VIP",
+        "VIPs on host01"
+      ],
+      "rule": "public VIP · VIPs on host01 ⇒ srvctl",
+      "anchor": "public VIP · VIPs on host01 ⇒ srvctl — The intended sequence is E, D, A: stop the old VIP, update its configured address, and start it with the new address.",
+      "cluster_id": "078-scan-vip-gns",
+      "cluster_title": "SCAN, VIPs, GNS & Connect-Time Load Balancing"
     }
   },
   {
@@ -1080,10 +1223,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "separate administrator-defined categories",
-        "same Oracle-supplied category"
+        "Oracle-supplied",
+        "administrator-defined"
       ],
-      "anchor": "Categories are expressions evaluated against server attributes; they are not a manually exclusive membership list."
+      "match_mode": "token",
+      "stem_triggers": [
+        "19c Clusterware",
+        "server categorization"
+      ],
+      "rule": "19c Clusterware · server categorization ⇒ Oracle-supplied · administrator-defined",
+      "anchor": "19c Clusterware · server categorization ⇒ Oracle-supplied · administrator-defined — Server categorization combines an Oracle-supplied base classification with optional administrator-defined categories that descr...",
+      "cluster_id": "078-server-pools-qos",
+      "cluster_title": "Server Pools, Policy-Managed RAC & QoS"
     }
   },
   {
@@ -1135,10 +1286,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "newtemplate must be defined",
-        "subdirectories ORCL and USERS must already exist"
+        "ORCL",
+        "newtemplate must be defined"
       ],
-      "anchor": "The filename uses the ASM alias-with-template form: the disk group is DATA, the selected template is newtemplate, and the desired alias is ORCL/USERS/mytab.dbf."
+      "match_mode": "token",
+      "stem_triggers": [
+        "command to succeed"
+      ],
+      "rule": "command to succeed ⇒ ORCL · newtemplate must be defined",
+      "anchor": "command to succeed ⇒ ORCL · newtemplate must be defined — The filename uses the ASM alias-with-template form: the disk group is DATA, the selected template is newtemplate, and the desir...",
+      "cluster_id": "078-rac-on-node",
+      "cluster_title": "RAC One Node, DBCA & Templates"
     }
   },
   {
@@ -1198,10 +1356,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "cannot be used to automate the opening",
-        "not automatically registered in the OCR"
+        "PDB",
+        "not automatically registered"
       ],
-      "anchor": "the automatic default PDB service cannot be used as the Clusterware service resource that drives the desired PDB open-state management."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDB creation",
+        "RAC database environment"
+      ],
+      "rule": "PDB creation · RAC database environment ⇒ PDB · not automatically registered",
+      "anchor": "PDB creation · RAC database environment ⇒ PDB · not automatically registered — Creating a PDB creates a default database service bearing the PDB's name, but that automatic database service is not the same t...",
+      "cluster_id": "078-services-srvctl",
+      "cluster_title": "RAC Services, srvctl & Multitenant RAC"
     }
   },
   {
@@ -1263,11 +1429,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Database block buffers",
         "Cursors",
-        "Enqueues"
+        "Enqueues",
+        "block buffers"
       ],
-      "anchor": "RAC must preserve correctness when instances have separate memory structures but access one database."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RAC multi-instance",
+        "concurrency control"
+      ],
+      "rule": "RAC multi-instance · concurrency control ⇒ Cursors · Enqueues · block buffers",
+      "anchor": "RAC multi-instance · concurrency control ⇒ Cursors · Enqueues · block buffers — The intended key is A, E and F.",
+      "cluster_id": "078-cache-fusion-grd",
+      "cluster_title": "Cache Fusion, GRD, Affinity & Diagnostics"
     }
   },
   {
@@ -1331,10 +1505,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "start automatically in observer mode",
-        "Deactivate network time protocol (NTP)"
+        "nodes; Oracle"
       ],
-      "anchor": "CTSS chooses observer or active behavior according to whether it detects a vendor time-synchronization service."
+      "match_mode": "token",
+      "stem_triggers": [
+        "synchronized properly",
+        "actions guarantee"
+      ],
+      "rule": "synchronized properly · actions guarantee ⇒ nodes; Oracle",
+      "anchor": "synchronized properly · actions guarantee ⇒ nodes; Oracle — CTSS chooses observer or active behavior according to whether it detects a vendor time-synchronization service.",
+      "cluster_id": "078-node-lifecycle",
+      "cluster_title": "Node Add/Delete & GI Upgrade"
     }
   },
   {
@@ -1401,11 +1582,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "shuts down the ASM instance on HOST03",
-        "reconnected to the ASM instance on HOST02",
-        "reconnected to the ASM instance on HOST01"
+        "19c",
+        "shuts down"
       ],
-      "anchor": "The intended corrected key is C, D and E, assuming the documented prerequisites for relocation are met."
+      "match_mode": "token",
+      "stem_triggers": [
+        "asmcmd and srvctl",
+        "output shown"
+      ],
+      "rule": "asmcmd and srvctl · output shown ⇒ 19c · shuts down",
+      "anchor": "asmcmd and srvctl · output shown ⇒ 19c · shuts down — The intended corrected key is C, D and E, assuming the documented prerequisites for relocation are met.",
+      "cluster_id": "078-flex-asm",
+      "cluster_title": "Flex ASM, ASM Network & Client Failover"
     }
   },
   {
@@ -1461,10 +1649,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "fail over to any other available CDB1 instance in prod_pool",
-        "available on any one available CDB1 instance in prod_pool at any one time"
+        "instance in prod_pool"
       ],
-      "anchor": "A policy-managed service is constrained by its configured server pool, and its cardinality determines how many eligible instances provide it."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDBs: PDB_1,PDB_2",
+        "six-instance, policy-managed"
+      ],
+      "rule": "PDBs: PDB_1,PDB_2 · six-instance, policy-managed ⇒ instance in prod_pool",
+      "anchor": "PDBs: PDB_1,PDB_2 · six-instance, policy-managed ⇒ instance in prod_pool — A policy-managed service is constrained by its configured server pool, and its cardinality determines how many eligible instanc...",
+      "cluster_id": "078-services-srvctl",
+      "cluster_title": "RAC Services, srvctl & Multitenant RAC"
     }
   },
   {
@@ -1526,11 +1721,24 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "automatically stopped to comply",
+        "automatically stopped",
         "initially inactive",
-        "reassigned to server pools"
+        "pools based"
       ],
-      "anchor": "Creating a policy stores a potential cluster configuration."
+      "match_mode": "token",
+      "stem_triggers": [
+        "user-defined policy",
+        "19c Clusterware"
+      ],
+      "rule": "user-defined policy · 19c Clusterware ⇒ automatically stopped · initially inactive · pools based",
+      "anchor": "user-defined policy · 19c Clusterware ⇒ automatically stopped · initially inactive · pools based — Creating a policy stores a potential cluster configuration.",
+      "cluster_id": "078-server-pools-qos",
+      "cluster_title": "Server Pools, Policy-Managed RAC & QoS",
+      "exclude_keywords": [
+        "srvctl",
+        "automatically started",
+        "initially active"
+      ]
     }
   },
   {
@@ -1577,10 +1785,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "crsctl set trace res",
-        "crsctl set log res"
+        "crsctl"
       ],
-      "anchor": "The unambiguous documented resource recipe in the 19c CRSCTL reference is `crsctl set log res \"resource_name=debugging_level\"`."
+      "match_mode": "token",
+      "stem_triggers": [
+        "methods exist",
+        "debugging information"
+      ],
+      "rule": "methods exist · debugging information ⇒ crsctl",
+      "anchor": "methods exist · debugging information ⇒ crsctl — A and B are the bank's intended pair: change trace or log verbosity for a named Clusterware resource rather than treating CVU v...",
+      "cluster_id": "078-clusterware-ocr",
+      "cluster_title": "Clusterware, crsctl, OCR & Voting Disks"
     }
   },
   {
@@ -1642,10 +1857,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "CLUVFY",
-        "OCRDUMP"
+        "OCRDUMP",
+        "CLUVFY"
       ],
-      "anchor": "C, D and E are the defensible answers when integrity means checking registry contents, with a qualification for C."
+      "match_mode": "token",
+      "stem_triggers": [
+        "OCR and OLR",
+        "diagnostic reporting"
+      ],
+      "rule": "OCR and OLR · diagnostic reporting ⇒ OCRDUMP · CLUVFY",
+      "anchor": "OCR and OLR · diagnostic reporting ⇒ OCRDUMP · CLUVFY — C, D and E are the defensible answers when integrity means checking registry contents, with a qualification for C.",
+      "cluster_id": "078-clusterware-ocr",
+      "cluster_title": "Clusterware, crsctl, OCR & Voting Disks"
     }
   },
   {
@@ -1706,9 +1929,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "started manually using crsctl"
+        "crsctl"
       ],
-      "anchor": "for administrator-defined application resources."
+      "match_mode": "token",
+      "stem_triggers": [
+        "high availability",
+        "19c Clusterware"
+      ],
+      "rule": "high availability · 19c Clusterware ⇒ crsctl",
+      "anchor": "high availability · 19c Clusterware ⇒ crsctl — for administrator-defined application resources.",
+      "cluster_id": "078-server-pools-qos",
+      "cluster_title": "Server Pools, Policy-Managed RAC & QoS"
     }
   },
   {
@@ -1764,11 +1995,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "disjoint subset of rows",
-        "direct all branches",
-        "block pings"
+        "disjoint",
+        "improve cache"
       ],
-      "anchor": "Options B and E are best supported."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Affinity",
+        "resource contention"
+      ],
+      "rule": "Affinity · resource contention ⇒ disjoint · improve cache",
+      "anchor": "Affinity · resource contention ⇒ disjoint · improve cache — Options B and E are best supported.",
+      "cluster_id": "078-cache-fusion-grd",
+      "cluster_title": "Cache Fusion, GRD, Affinity & Diagnostics"
     }
   },
   {
@@ -1814,9 +2052,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Using DBCA to create a template"
+        "DBCA to create a template"
       ],
-      "anchor": "Option D describes the complete DBCA template workflow offered by these choices."
+      "match_mode": "token",
+      "stem_triggers": [
+        "convert a single-instance",
+        "RAC Database"
+      ],
+      "rule": "convert a single-instance · RAC Database ⇒ DBCA to create a template",
+      "anchor": "convert a single-instance · RAC Database ⇒ DBCA to create a template — Option D describes the complete DBCA template workflow offered by these choices.",
+      "cluster_id": "078-rac-on-node",
+      "cluster_title": "RAC One Node, DBCA & Templates"
     }
   },
   {
@@ -1878,11 +2124,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "READ ONLY mode",
-        "CREATE PLUGGABLE DATABASE system privilege",
+        "ONLY",
         "PDB_FILE_NAME_CONVERT"
       ],
-      "anchor": "It clones a local PDB and supplies neither FILE_NAME_CONVERT nor CREATE_FILE_DEST, so source state and an implicit destination naming mechanism matter."
+      "match_mode": "token",
+      "stem_triggers": [
+        "successful execution",
+        "RAC database"
+      ],
+      "rule": "successful execution · RAC database ⇒ ONLY · PDB_FILE_NAME_CONVERT",
+      "anchor": "successful execution · RAC database ⇒ ONLY · PDB_FILE_NAME_CONVERT — for this exact statement.",
+      "cluster_id": "078-services-srvctl",
+      "cluster_title": "RAC Services, srvctl & Multitenant RAC"
     }
   },
   {
@@ -1935,9 +2188,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "compatibility attribute for ADVM must be set to 12.1 or higher"
+        "12.1"
       ],
-      "anchor": "Creating a snapshot from an existing ACFS snapshot requires COMPATIBLE.ADVM of at least 12.1."
+      "match_mode": "token",
+      "stem_triggers": [
+        "successful execution",
+        "command and output"
+      ],
+      "rule": "successful execution · command and output ⇒ 12.1",
+      "anchor": "successful execution · command and output ⇒ 12.1 — Creating a snapshot from an existing ACFS snapshot requires COMPATIBLE.ADVM of at least 12.1.",
+      "cluster_id": "078-acfs",
+      "cluster_title": "ACFS File Systems, Snapshots, Auditing & Encryption"
     }
   },
   {
@@ -1999,11 +2260,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "storage shared across all hub nodes",
-        "Hub nodes require direct access to the OCR file",
-        "Hub nodes require direct access to the voting disks"
+        "hub"
       ],
-      "anchor": "A, E and F are the intended answers for the historical hub-and-leaf architecture."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Clusterware 19c Flex",
+        "Cluster architecture"
+      ],
+      "rule": "Clusterware 19c Flex · Cluster architecture ⇒ hub",
+      "anchor": "Clusterware 19c Flex · Cluster architecture ⇒ hub — However, the 19c framing is obsolete: Oracle desupported Leaf Nodes in Grid Infrastructure 19c, where all Flex Cluster nodes fu...",
+      "cluster_id": "078-clusterware-ocr",
+      "cluster_title": "Clusterware, crsctl, OCR & Voting Disks"
     }
   },
   {
@@ -2071,12 +2338,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "cluvfy.sh can verify that the cluster is ready for an upgrade",
-        "cluvfy.sh can generate fixup scripts",
-        "Oracle Universal Installer which in turn invokes the built-in cluster verification utility",
-        "upgrade must be done out-of-place"
+        "cluster verification",
+        "out-of-place"
       ],
-      "anchor": "Grid Infrastructure release-upgrade preparation combines readiness checks, supported OS fixups and installation into a separate Grid home."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Infrastructure 19c",
+        "Oracle Grid"
+      ],
+      "rule": "Infrastructure 19c · Oracle Grid ⇒ cluster verification · out-of-place",
+      "anchor": "Infrastructure 19c · Oracle Grid ⇒ cluster verification · out-of-place — Grid Infrastructure release-upgrade preparation combines readiness checks, supported OS fixups and installation into a separate...",
+      "cluster_id": "078-gi-patching",
+      "cluster_title": "GI Patching, ZDP & Rolling Updates"
     }
   },
   {
@@ -2132,10 +2405,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "require a quorum failgroup",
-        "creation of a disk group for use by the voting disks and OCR file"
+        "OCR"
       ],
-      "anchor": "Option C cannot be inferred merely from omitting a database-data disk group; Clusterware storage and the actual ASM configuration still matter."
+      "match_mode": "token",
+      "stem_triggers": [
+        "ASM when installing",
+        "Infrastructure 19c"
+      ],
+      "rule": "ASM when installing · Infrastructure 19c ⇒ OCR",
+      "anchor": "ASM when installing · Infrastructure 19c ⇒ OCR — D is the intended second choice, but the phrase require a quorum failgroup needs qualification: the documented voting-quorum de...",
+      "cluster_id": "078-asm-diskgroups",
+      "cluster_title": "ASM Disk Groups, Redundancy, Mirroring & ADVM"
     }
   },
   {
@@ -2190,9 +2470,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Set COMPATIBLE.ASM to 12.1, COMPATIBLE.RDBMS to 11.2, and COMPATIBLE.ADVM to 12.1."
+        "12.1, COMPATIBLE.RDBMS to 11.2"
       ],
-      "anchor": "D is the intended legacy answer, but no option specifies the minimum for the snapshot-based ACFS replication documented in 19c."
+      "match_mode": "token",
+      "stem_triggers": [
+        "COMPATIBLE.ASM, COMPATIBLE.RDBMS",
+        "ACFS Encryption"
+      ],
+      "rule": "COMPATIBLE.ASM, COMPATIBLE.RDBMS · ACFS Encryption ⇒ 12.1, COMPATIBLE.RDBMS to 11.2",
+      "anchor": "COMPATIBLE.ASM, COMPATIBLE.RDBMS · ACFS Encryption ⇒ 12.1, COMPATIBLE.RDBMS to 11.2 — D is the intended legacy answer, but no option specifies the minimum for the snapshot-based ACFS replication documented in 19c.",
+      "cluster_id": "078-asm-diskgroups",
+      "cluster_title": "ASM Disk Groups, Redundancy, Mirroring & ADVM"
     }
   },
   {
@@ -2253,11 +2541,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "policy managed for a multitenant database",
-        "creation of a new server pool using DBCA",
-        "administrator managed for a multitenant database"
+        "DBCA",
+        "multitenant database"
       ],
-      "anchor": "DBCA still creates the default database service and can create/select server pools during database creation."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RAC database"
+      ],
+      "rule": "RAC database ⇒ DBCA · multitenant database",
+      "anchor": "RAC database ⇒ DBCA · multitenant database — DBCA still creates the default database service and can create/select server pools during database creation.",
+      "cluster_id": "078-server-pools-qos",
+      "cluster_title": "Server Pools, Policy-Managed RAC & QoS"
     }
   },
   {
@@ -2319,11 +2613,21 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "read I/O directly to ASM Disks",
-        "Database instances can write metadata",
-        "ASM instances can write metadata"
+        "ASM diskgroups",
+        "I/O directly"
       ],
-      "anchor": "B supplies a third answer only if metadata includes database metadata stored inside database files, such as file/segment headers."
+      "match_mode": "token",
+      "stem_triggers": [
+        "ASM files",
+        "true about accessing"
+      ],
+      "rule": "ASM files · true about accessing ⇒ ASM diskgroups · I/O directly",
+      "anchor": "ASM files · true about accessing ⇒ ASM diskgroups · I/O directly — B supplies a third answer only if metadata includes database metadata stored inside database files, such as file/segment headers.",
+      "cluster_id": "078-flex-asm",
+      "cluster_title": "Flex ASM, ASM Network & Client Failover",
+      "exclude_keywords": [
+        "ASM instance"
+      ]
     }
   },
   {
@@ -2373,9 +2677,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "fall back to a preferred instance when it becomes available after it was failed over"
+        "preferred instance when it becomes"
       ],
-      "anchor": "Option A describes movement away from a preferred instance, not failback."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Fallback",
+        "RAC 19c"
+      ],
+      "rule": "Fallback · RAC 19c ⇒ preferred instance when it becomes",
+      "anchor": "Fallback · RAC 19c ⇒ preferred instance when it becomes — When the service -failback attribute is YES, a service that failed over to an available instance after exhausting preferred ins...",
+      "cluster_id": "078-services-srvctl",
+      "cluster_title": "RAC Services, srvctl & Multitenant RAC"
     }
   },
   {
@@ -2427,10 +2739,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "2 = TRANSACTIONAL",
-        "2 = IMMEDIATE"
+        "2 = IMMEDIATE",
+        "2 = TRANSACTIONAL"
       ],
-      "anchor": "Options C and E give the correct mappings."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Active SQL",
+        "ASM instance shutdown"
+      ],
+      "rule": "Active SQL · ASM instance shutdown ⇒ 2 = IMMEDIATE · 2 = TRANSACTIONAL",
+      "anchor": "Active SQL · ASM instance shutdown ⇒ 2 = IMMEDIATE · 2 = TRANSACTIONAL — Options C and E give the correct mappings.",
+      "cluster_id": "078-flex-asm",
+      "cluster_title": "Flex ASM, ASM Network & Client Failover"
     }
   },
   {
@@ -2486,10 +2806,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "same size for optimal performance",
-        "same hardware specifications and storage attributes"
+        "All ASM"
       ],
-      "anchor": "ASM distributes file extents across disks, so devices with comparable capacity, latency and throughput avoid a subset of storage dominating response time."
+      "match_mode": "token",
+      "stem_triggers": [
+        "ASM performance",
+        "Oracle Clustered"
+      ],
+      "rule": "ASM performance · Oracle Clustered ⇒ All ASM",
+      "anchor": "ASM performance · Oracle Clustered ⇒ All ASM — ASM distributes file extents across disks, so devices with comparable capacity, latency and throughput avoid a subset of storag...",
+      "cluster_id": "078-asm-diskgroups",
+      "cluster_title": "ASM Disk Groups, Redundancy, Mirroring & ADVM"
     }
   },
   {
@@ -2551,10 +2878,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "ACFS auditing information is replicated",
-        "host both primary and standby file systems"
+        "standby file"
       ],
-      "anchor": "B and E are verified for the ACFS replication model documented in 19c."
+      "match_mode": "token",
+      "stem_triggers": [
+        "System (ACFS) replication",
+        "ASM Cluster File"
+      ],
+      "rule": "System (ACFS) replication · ASM Cluster File ⇒ standby file",
+      "anchor": "System (ACFS) replication · ASM Cluster File ⇒ standby file — B and E are verified for the ACFS replication model documented in 19c.",
+      "cluster_id": "078-acfs",
+      "cluster_title": "ACFS File Systems, Snapshots, Auditing & Encryption"
     }
   },
   {
@@ -2611,11 +2945,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "relocated to one or more surviving hub nodes",
-        "Sessions connected to the failed node could be relocated",
-        "node is evicted from the cluster"
+        "relocated",
+        "evicted"
       ],
-      "anchor": "Options B, D and E describe the expected HA response, with qualifications about restartable resources and capable clients."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Clusterware 19c",
+        "events occur"
+      ],
+      "rule": "Clusterware 19c · events occur ⇒ relocated · evicted",
+      "anchor": "Clusterware 19c · events occur ⇒ relocated · evicted — Options B, D and E describe the expected HA response, with qualifications about restartable resources and capable clients.",
+      "cluster_id": "078-scan-vip-gns",
+      "cluster_title": "SCAN, VIPs, GNS & Connect-Time Load Balancing"
     }
   },
   {
@@ -2665,9 +3006,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "routed to the same instance that offers a given service"
+        "given service"
       ],
-      "anchor": "COLOCATION_TAG provides best-effort association between a tag and an instance offering the requested service."
+      "match_mode": "token",
+      "stem_triggers": [
+        "colocation_tag",
+        "client routing"
+      ],
+      "rule": "colocation_tag · client routing ⇒ given service",
+      "anchor": "colocation_tag · client routing ⇒ given service — COLOCATION_TAG provides best-effort association between a tag and an instance offering the requested service.",
+      "cluster_id": "078-services-srvctl",
+      "cluster_title": "RAC Services, srvctl & Multitenant RAC"
     }
   },
   {
@@ -2745,12 +3094,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "SSH user equivalence",
-        "Fix-up scripts generated during the installation",
-        "RAC installations require Oracle Enterprise Edition",
-        "installed into an ACFS file system"
+        "SSH",
+        "RAC",
+        "ACFS",
+        "Fix-up"
       ],
-      "anchor": "There are four true statements in 19c: A, B, E and F."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RAC software"
+      ],
+      "rule": "RAC software ⇒ SSH · RAC · ACFS · Fix-up",
+      "anchor": "RAC software ⇒ SSH · RAC · ACFS · Fix-up — There are four true statements in 19c: A, B, E and F.",
+      "cluster_id": "078-acfs",
+      "cluster_title": "ACFS File Systems, Snapshots, Auditing & Encryption"
     }
   },
   {
@@ -2806,10 +3162,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "ASM_POWER_LIMIT is 1024",
-        "ASM_DISKGROUPS parameter is optional"
+        "1024",
+        "ASM_DISKGROUPS"
       ],
-      "anchor": ", with a compatibility qualification for A."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Clustered ASM",
+        "initialization parameters"
+      ],
+      "rule": "Clustered ASM · initialization parameters ⇒ 1024 · ASM_DISKGROUPS",
+      "anchor": "Clustered ASM · initialization parameters ⇒ 1024 · ASM_DISKGROUPS — , with a compatibility qualification for A.",
+      "cluster_id": "078-flex-asm",
+      "cluster_title": "Flex ASM, ASM Network & Client Failover"
     }
   },
   {
@@ -2866,11 +3230,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "dynamically assign a newly created undo tablespace",
-        "OMF is enabled",
-        "instance recovery can write to the undo tablespace"
+        "OMF",
+        "created undo",
+        "failed instance"
       ],
-      "anchor": "Undo generation belongs to an instance, while shared-storage access permits another instance to recover a failed instance's transactions."
+      "match_mode": "token",
+      "stem_triggers": [
+        "undo management",
+        "RAC environment"
+      ],
+      "rule": "undo management · RAC environment ⇒ OMF · created undo · failed instance",
+      "anchor": "undo management · RAC environment ⇒ OMF · created undo · failed instance — Undo generation belongs to an instance, while shared-storage access permits another instance to recover a failed instance's tra...",
+      "cluster_id": "078-cache-fusion-grd",
+      "cluster_title": "Cache Fusion, GRD, Affinity & Diagnostics",
+      "exclude_keywords": [
+        "manual undo",
+        "specific undo"
+      ]
     }
   },
   {
@@ -2938,12 +3314,21 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "requires Oracle Grid Infrastructure",
-        "managed by QoS even if it does have database instances",
-        "administrator managed or policy managed",
-        "multiple databases assigned to the same server pool"
+        "QoS",
+        "Clusterware",
+        "server pool"
       ],
-      "anchor": "Under the actual supplied wording, B, C, D and E are true in 19c."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Quality of Service"
+      ],
+      "rule": "Quality of Service ⇒ QoS · Clusterware · server pool",
+      "anchor": "Quality of Service ⇒ QoS · Clusterware · server pool — Under the actual supplied wording, B, C, D and E are true in 19c.",
+      "cluster_id": "078-server-pools-qos",
+      "cluster_title": "Server Pools, Policy-Managed RAC & QoS",
+      "exclude_keywords": [
+        "UNIFORM"
+      ]
     }
   },
   {
@@ -3005,11 +3390,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "not encrypted unless it is created in an encrypted directory",
-        "ACFS snapshot can be ACFS encrypted",
-        "acfsutil encr on"
+        "encrypted",
+        "encryption key"
       ],
-      "anchor": "The revised key uses the three choices verifiable without inventing that role."
+      "match_mode": "token",
+      "stem_triggers": [
+        "System (ACFS) encryption",
+        "ASM Cluster File"
+      ],
+      "rule": "System (ACFS) encryption · ASM Cluster File ⇒ encrypted · encryption key",
+      "anchor": "System (ACFS) encryption · ASM Cluster File ⇒ encrypted · encryption key — A, B and D are supported.",
+      "cluster_id": "078-acfs",
+      "cluster_title": "ACFS File Systems, Snapshots, Auditing & Encryption"
     }
   },
   {
@@ -3076,11 +3468,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Shadow GRD resources may exist in more than one database instance",
-        "Clustered ASM has GRD resources distributed among all ASM instances",
-        "stored in the shared pool of each instance"
+        "GRD resources",
+        "stored in the shared"
       ],
-      "anchor": "B, C and G are the intended answers, but the detailed master/shadow memory wording is implementation oriented."
+      "match_mode": "token",
+      "stem_triggers": [
+        "GRD",
+        "Clustered ASM"
+      ],
+      "rule": "GRD · Clustered ASM ⇒ GRD resources · stored in the shared",
+      "anchor": "GRD · Clustered ASM ⇒ GRD resources · stored in the shared — The reliable broad concept is distributed resource coordination, not a public tuning interface for moving arbitrary GRD structu...",
+      "cluster_id": "078-flex-asm",
+      "cluster_title": "Flex ASM, ASM Network & Client Failover"
     }
   },
   {
@@ -3136,10 +3535,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Server-side connect time load balancing is done at the time of the initial connection attempt",
-        "Client-side connect time load balancing is done at the time of the initial connection attempt"
+        "database service"
       ],
-      "anchor": "An explicit tnsnames.ora LOAD_BALANCE setting is not the sole supported way for capable clients to obtain multiple-address/SCAN balancing."
+      "match_mode": "token",
+      "stem_triggers": [
+        "load balancing",
+        "RAC environment"
+      ],
+      "rule": "load balancing · RAC environment ⇒ database service",
+      "anchor": "load balancing · RAC environment ⇒ database service — Both forms of connect-time balancing act while establishing a connection, but at different decision points: the client chooses...",
+      "cluster_id": "078-scan-vip-gns",
+      "cluster_title": "SCAN, VIPs, GNS & Connect-Time Load Balancing"
     }
   },
   {
@@ -3209,11 +3615,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "skew in response time",
-        "data captured on all instances",
-        "latency problems in the Cluster Interconnect"
+        "skew",
+        "latency",
+        "data captured"
       ],
-      "anchor": "Option A is too broad: analysis requires an interval represented by suitable AWR snapshots, not an arbitrary period without captured information."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Diagnostic Monitor",
+        "ADDM"
+      ],
+      "rule": "Diagnostic Monitor · ADDM ⇒ skew · latency · data captured",
+      "anchor": "Diagnostic Monitor · ADDM ⇒ skew · latency · data captured — RAC-aware ADDM uses AWR information to identify database/cluster-level problems, including imbalance that cannot be fully expla...",
+      "cluster_id": "078-cache-fusion-grd",
+      "cluster_title": "Cache Fusion, GRD, Affinity & Diagnostics",
+      "exclude_keywords": [
+        "ADDM",
+        "given time"
+      ]
     }
   },
   {
@@ -3269,10 +3687,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "characteristics of the underlying ASM disks",
-        "case of cluster node failure"
+        "ASM",
+        "cluster node"
       ],
-      "anchor": "It protects the server-side service; it does not make every possible client failure disappear."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Availability NFS",
+        "HANFS"
+      ],
+      "rule": "Availability NFS · HANFS ⇒ ASM · cluster node",
+      "anchor": "Availability NFS · HANFS ⇒ ASM · cluster node — HANFS makes an NFS export highly available by pairing it with a Highly Available Virtual IP (HAVIP) and registering the export...",
+      "cluster_id": "078-asm-diskgroups",
+      "cluster_title": "ASM Disk Groups, Redundancy, Mirroring & ADVM"
     }
   },
   {
@@ -3333,11 +3759,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Cluster resources",
+        "Administrator-defined",
         "Local resources",
-        "Administrator-defined resources"
+        "Cluster resources"
       ],
-      "anchor": "A, C, and D identify Clusterware-managed resource categories."
+      "match_mode": "token",
+      "stem_triggers": [
+        "what-if",
+        "19c Clusterware"
+      ],
+      "rule": "what-if · 19c Clusterware ⇒ Administrator-defined · Local resources · Cluster resources",
+      "anchor": "what-if · 19c Clusterware ⇒ Administrator-defined · Local resources · Cluster resources — A, C, and D identify Clusterware-managed resource categories.",
+      "cluster_id": "078-services-srvctl",
+      "cluster_title": "RAC Services, srvctl & Multitenant RAC",
+      "exclude_keywords": [
+        "PDBs",
+        "Database transactions"
+      ]
     }
   },
   {
@@ -3401,10 +3839,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Grid Naming Service is optional",
-        "three voting files regardless of the number of failgroups"
+        "Grid Naming",
+        "voting files"
       ],
-      "anchor": "The crucial distinction is installing ASM software versus choosing to configure and use ASM storage."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Infrastructure 19c",
+        "Oracle Grid"
+      ],
+      "rule": "Infrastructure 19c · Oracle Grid ⇒ Grid Naming · voting files",
+      "anchor": "Infrastructure 19c · Oracle Grid ⇒ Grid Naming · voting files — The crucial distinction is installing ASM software versus choosing to configure and use ASM storage.",
+      "cluster_id": "078-asm-diskgroups",
+      "cluster_title": "ASM Disk Groups, Redundancy, Mirroring & ADVM"
     }
   },
   {
@@ -3461,9 +3907,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "an application resource"
+        "application resource"
       ],
-      "anchor": "D is the only universally required choice as this question is worded."
+      "match_mode": "token",
+      "stem_triggers": [
+        "highly available",
+        "19c Clusterware"
+      ],
+      "rule": "highly available · 19c Clusterware ⇒ application resource",
+      "anchor": "highly available · 19c Clusterware ⇒ application resource — D is the only universally required choice as this question is worded.",
+      "cluster_id": "078-services-srvctl",
+      "cluster_title": "RAC Services, srvctl & Multitenant RAC"
     }
   },
   {
@@ -3521,11 +3975,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "ASM Cluster File System (ACFS) can be deployed on any nodes",
-        "client of an ASM instance running on any node",
-        "ASM instance and database instances can coexist"
+        "ACFS",
+        "database instances",
+        "running on any node"
       ],
-      "anchor": "A, B, and F describe the intended Flex ASM configuration."
+      "match_mode": "token",
+      "stem_triggers": [
+        "four-node cluster",
+        "ASM"
+      ],
+      "rule": "four-node cluster · ASM ⇒ ACFS · database instances · running on any node",
+      "anchor": "four-node cluster · ASM ⇒ ACFS · database instances · running on any node — A, B, and F describe the intended Flex ASM configuration.",
+      "cluster_id": "078-flex-asm",
+      "cluster_title": "Flex ASM, ASM Network & Client Failover"
     }
   },
   {
@@ -3592,9 +4054,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "1, 2, 3, 4 and 6."
+        "1, 2, 3, 4 and 6"
       ],
-      "anchor": "E is the defensible intended choice: requirements 1, 2, 3, 4, and 6, provided the specific patch or upgrade path permits rolling/online application."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "Upgrade databases",
+        "PSU"
+      ],
+      "rule": "Upgrade databases · PSU ⇒ 1, 2, 3, 4 and 6",
+      "anchor": "Upgrade databases · PSU ⇒ 1, 2, 3, 4 and 6 — E is the defensible intended choice: requirements 1, 2, 3, 4, and 6, provided the specific patch or upgrade path permits rollin...",
+      "cluster_id": "078-gi-patching",
+      "cluster_title": "GI Patching, ZDP & Rolling Updates"
     }
   },
   {
@@ -3656,11 +4126,22 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "acfsutil audit read",
-        "acfsutil audit init",
-        "acfsutil audit purge"
+        "purge",
+        "audit init"
       ],
-      "anchor": "ACFS auditing separates the authority to configure audit roles, review records, and purge them."
+      "match_mode": "token",
+      "stem_triggers": [
+        "System (ACFS) auditing",
+        "ASM Cluster File"
+      ],
+      "rule": "System (ACFS) auditing · ASM Cluster File ⇒ purge · audit init",
+      "anchor": "System (ACFS) auditing · ASM Cluster File ⇒ purge · audit init — ACFS auditing separates the authority to configure audit roles, review records, and purge them.",
+      "cluster_id": "078-acfs",
+      "cluster_title": "ACFS File Systems, Snapshots, Auditing & Encryption",
+      "exclude_keywords": [
+        "ACFS",
+        "archive"
+      ]
     }
   },
   {
@@ -3728,12 +4209,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "High availability for the CRM service",
-        "High availability for the ERP service",
-        "ERP across three Single Client Access Name (SCAN) listeners",
-        "CRM across all database instances running on servers in the prod pool"
+        "availability",
+        "ERP across three",
+        "CRM across all database"
       ],
-      "anchor": "Separate distribution of initial requests across SCAN listeners from distribution of sessions among the database instances actually offering a service."
+      "match_mode": "token",
+      "stem_triggers": [
+        "CRM",
+        "ERP"
+      ],
+      "rule": "CRM · ERP ⇒ availability · ERP across three · CRM across all database",
+      "anchor": "CRM · ERP ⇒ availability · ERP across three · CRM across all database — A, C, F, and G are correct.",
+      "cluster_id": "078-scan-vip-gns",
+      "cluster_title": "SCAN, VIPs, GNS & Connect-Time Load Balancing"
     }
   },
   {
@@ -3797,10 +4285,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "multiple library caches for the same stored procedure",
-        "sequence created with the CACHE and ORDER clauses"
+        "CACHE",
+        "stored procedure"
       ],
-      "anchor": "The source key's inclusion of DBMS_LOCK confuses those categories."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Instance Locks",
+        "Oracle 19c RAC"
+      ],
+      "rule": "Instance Locks · Oracle 19c RAC ⇒ CACHE · stored procedure",
+      "anchor": "Instance Locks · Oracle 19c RAC ⇒ CACHE · stored procedure — The source key's inclusion of DBMS_LOCK confuses those categories.",
+      "cluster_id": "078-cache-fusion-grd",
+      "cluster_title": "Cache Fusion, GRD, Affinity & Diagnostics"
     }
   },
   {
@@ -3861,10 +4357,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "converters and waiters in the same instance",
-        "owners and waiters in the same instance"
+        "owners and waiters",
+        "converters and waiters"
       ],
-      "anchor": "Global describes a resource's coordination scope, not a requirement that every conflict involve sessions on different instances."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Instance Locks",
+        "global enqueues"
+      ],
+      "rule": "Instance Locks · global enqueues ⇒ owners and waiters · converters and waiters",
+      "anchor": "Instance Locks · global enqueues ⇒ owners and waiters · converters and waiters — Global describes a resource's coordination scope, not a requirement that every conflict involve sessions on different instances.",
+      "cluster_id": "078-cache-fusion-grd",
+      "cluster_title": "Cache Fusion, GRD, Affinity & Diagnostics"
     }
   },
   {
@@ -3914,9 +4418,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "One ASM instance is shut down and the instance count is reduced by one"
+        "instance is shut"
       ],
-      "anchor": "Flex ASM cardinality is the desired number of ASM instances for the cluster."
+      "match_mode": "token",
+      "stem_triggers": [
+        "12c homes",
+        "asmcmd and srvctl"
+      ],
+      "rule": "12c homes · asmcmd and srvctl ⇒ instance is shut",
+      "anchor": "12c homes · asmcmd and srvctl ⇒ instance is shut — Flex ASM cardinality is the desired number of ASM instances for the cluster.",
+      "cluster_id": "078-flex-asm",
+      "cluster_title": "Flex ASM, ASM Network & Client Failover"
     }
   },
   {
@@ -3978,11 +4490,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Archive logs",
-        "Data files for tablespaces",
-        "Oracle database executables"
+        "logs",
+        "Data files",
+        "Oracle database"
       ],
-      "anchor": "A, C, and F are supported ACFS uses in Oracle 19c."
+      "match_mode": "token",
+      "stem_triggers": [
+        "ACFS",
+        "ASM Cluster file"
+      ],
+      "rule": "ACFS · ASM Cluster file ⇒ logs · Data files · Oracle database",
+      "anchor": "ACFS · ASM Cluster file ⇒ logs · Data files · Oracle database — A, C, and F are supported ACFS uses in Oracle 19c.",
+      "cluster_id": "078-asm-diskgroups",
+      "cluster_title": "ASM Disk Groups, Redundancy, Mirroring & ADVM"
     }
   },
   {
@@ -4044,10 +4564,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "crsctl query css votedisk",
-        "cat /etc/oracle/ocr.loc"
+        "crsctl",
+        "/etc/oracle/ocr.loc"
       ],
-      "anchor": "C, E, and F are correct for the specified UNIX layout."
+      "match_mode": "token",
+      "stem_triggers": [
+        "UNIX system",
+        "OCR Files"
+      ],
+      "rule": "UNIX system · OCR Files ⇒ crsctl · /etc/oracle/ocr.loc",
+      "anchor": "UNIX system · OCR Files ⇒ crsctl · /etc/oracle/ocr.loc — C, E, and F are correct for the specified UNIX layout.",
+      "cluster_id": "078-clusterware-ocr",
+      "cluster_title": "Clusterware, crsctl, OCR & Voting Disks"
     }
   },
   {
@@ -4115,11 +4643,16 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "REDUNDANCY attribute set to HIGH",
-        "three copies for each allocation unit",
-        "MIRROR will have three-way mirroring"
+        "Files created"
       ],
-      "anchor": "HIGH REDUNDANCY places the relevant file extent copies across three failure groups."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Examine this command"
+      ],
+      "rule": "Examine this command ⇒ Files created",
+      "anchor": "Examine this command ⇒ Files created — HIGH REDUNDANCY places the relevant file extent copies across three failure groups.",
+      "cluster_id": "078-asm-diskgroups",
+      "cluster_title": "ASM Disk Groups, Redundancy, Mirroring & ADVM"
     }
   },
   {
@@ -4180,9 +4713,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Single Client Access Name (SCAN) virtual IP addresses (VIPs)"
+        "SCAN"
       ],
-      "anchor": "B is the only supported choice among these options."
+      "match_mode": "token",
+      "stem_triggers": [
+        "IP address",
+        "DHCP"
+      ],
+      "rule": "IP address · DHCP ⇒ SCAN",
+      "anchor": "IP address · DHCP ⇒ SCAN — B is the only supported choice among these options.",
+      "cluster_id": "078-scan-vip-gns",
+      "cluster_title": "SCAN, VIPs, GNS & Connect-Time Load Balancing"
     }
   },
   {
@@ -4244,11 +4785,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "password file for ASM are stored by default in an ASM disk group",
-        "designated network is used for communication between ASM instances and their clients",
-        "ASM clients can fail over to other ASM instances"
+        "SPFILE",
+        "other ASM",
+        "designated network"
       ],
-      "anchor": "B, D, and E are correct for the Flex ASM configuration implied by the options."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Oracle ASM"
+      ],
+      "rule": "Oracle ASM ⇒ SPFILE · other ASM · designated network",
+      "anchor": "Oracle ASM ⇒ SPFILE · other ASM · designated network — B, D, and E are correct for the Flex ASM configuration implied by the options.",
+      "cluster_id": "078-flex-asm",
+      "cluster_title": "Flex ASM, ASM Network & Client Failover"
     }
   },
   {
@@ -4304,10 +4852,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Single Client Access Name (SCAN) VIPs",
-        "Grid Naming Service (GNS) VIP"
+        "GNS",
+        "SCAN"
       ],
-      "anchor": "SRVCTL manages Oracle-managed Clusterware resources, including SCAN and GNS configurations."
+      "match_mode": "token",
+      "stem_triggers": [
+        "IP address",
+        "Clusterware 19c"
+      ],
+      "rule": "IP address · Clusterware 19c ⇒ GNS · SCAN",
+      "anchor": "IP address · Clusterware 19c ⇒ GNS · SCAN — SRVCTL manages Oracle-managed Clusterware resources, including SCAN and GNS configurations.",
+      "cluster_id": "078-scan-vip-gns",
+      "cluster_title": "SCAN, VIPs, GNS & Connect-Time Load Balancing"
     }
   },
   {
@@ -4369,11 +4925,22 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "install RAC database software on a one-node cluster",
-        "CLUVFY) may be used to check the cluster after installing",
-        "multiple RAC Database 12c software homes"
+        "possible to install",
+        "cluster after installing"
       ],
-      "anchor": "B, D, and E are the intended choices."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Oracle 19c RAC",
+        "software installations"
+      ],
+      "rule": "Oracle 19c RAC · software installations ⇒ possible to install · cluster after installing",
+      "anchor": "Oracle 19c RAC · software installations ⇒ possible to install · cluster after installing — B, D, and E are the intended choices.",
+      "cluster_id": "078-node-lifecycle",
+      "cluster_title": "Node Add/Delete & GI Upgrade",
+      "exclude_keywords": [
+        "OS",
+        "cluster before installing"
+      ]
     }
   },
   {
@@ -4424,10 +4991,22 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "CPUs have too large a run queue",
-        "block is busy in the remote cache"
+        "remote cache",
+        "remote CPUs"
       ],
-      "anchor": "D is directly supported by the precise event definition."
+      "match_mode": "token",
+      "stem_triggers": [
+        "busy wait",
+        "gc current"
+      ],
+      "rule": "busy wait · gc current ⇒ remote cache · remote CPUs",
+      "anchor": "busy wait · gc current ⇒ remote cache · remote CPUs — D is directly supported by the precise event definition.",
+      "cluster_id": "078-cache-fusion-grd",
+      "cluster_title": "Cache Fusion, GRD, Affinity & Diagnostics",
+      "exclude_keywords": [
+        "Interconnect",
+        "local cache"
+      ]
     }
   },
   {
@@ -4488,10 +5067,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "crsctl eval fail resource",
-        "srvctl predict filesystem"
+        "crsctl",
+        "srvctl"
       ],
-      "anchor": "D and E are correct after expanding the source's abbreviated command names to actual syntax."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Clusterware stack",
+        "filesystem failure"
+      ],
+      "rule": "Clusterware stack · filesystem failure ⇒ crsctl · srvctl",
+      "anchor": "Clusterware stack · filesystem failure ⇒ crsctl · srvctl — after expanding the source's abbreviated command names to actual syntax.",
+      "cluster_id": "078-cache-fusion-grd",
+      "cluster_title": "Cache Fusion, GRD, Affinity & Diagnostics"
     }
   },
   {
@@ -4545,9 +5132,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Stage the patch on the cluster node where the OPatch utility will be executed"
+        "node where the OPatch"
       ],
-      "anchor": "B is the best answer to this single-choice question."
+      "match_mode": "token",
+      "stem_triggers": [
+        "OPatch utility",
+        "Infrastructure 19c"
+      ],
+      "rule": "OPatch utility · Infrastructure 19c ⇒ node where the OPatch",
+      "anchor": "OPatch utility · Infrastructure 19c ⇒ node where the OPatch — B is the best answer to this single-choice question.",
+      "cluster_id": "078-gi-patching",
+      "cluster_title": "GI Patching, ZDP & Rolling Updates"
     }
   },
   {
@@ -4605,11 +5200,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Ability to perform rolling patches",
-        "Automatic failover for high availability",
-        "Online conversion from RAC One Node databases to multi-instance RAC databases"
+        "rolling",
+        "failover",
+        "multi-instance"
       ],
-      "anchor": "RAC One Node normally runs one instance, using RAC/Grid Infrastructure capabilities for managed relocation and a future transition to multi-instance RAC."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RAC One",
+        "Oracle 19c"
+      ],
+      "rule": "RAC One · Oracle 19c ⇒ rolling · failover · multi-instance",
+      "anchor": "RAC One · Oracle 19c ⇒ rolling · failover · multi-instance — RAC One Node normally runs one instance, using RAC/Grid Infrastructure capabilities for managed relocation and a future transit...",
+      "cluster_id": "078-rac-on-node",
+      "cluster_title": "RAC One Node, DBCA & Templates"
     }
   },
   {
@@ -4680,13 +5283,21 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "snapshot operations for all filesystems are serialized clusterwide",
-        "same volume as their parent file system",
-        "always point-in-time copies of the parent file system",
-        "create a snapshot from an existing snapshot",
-        "only be accessed when the file system is mounted"
+        "snapshot",
+        "file system"
       ],
-      "anchor": "The original Choose three limit is defective."
+      "match_mode": "token",
+      "stem_triggers": [
+        "ACFS snapshots",
+        "snapshot view"
+      ],
+      "rule": "ACFS snapshots · snapshot view ⇒ snapshot · file system",
+      "anchor": "ACFS snapshots · snapshot view ⇒ snapshot · file system — The original Choose three limit is defective.",
+      "cluster_id": "078-acfs",
+      "cluster_title": "ACFS File Systems, Snapshots, Auditing & Encryption",
+      "exclude_keywords": [
+        "ASMCMD"
+      ]
     }
   },
   {
@@ -4747,10 +5358,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "uniformly managed across all instances in prod_pool",
-        "srvctl stop service prevents logins to any instance of CDB1 using service HR"
+        "uniformly managed",
+        "instance of CDB1"
       ],
-      "anchor": "Policy-managed services default to UNIFORM cardinality."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDBs PDB_1",
+        "three-instance, policy-managed"
+      ],
+      "rule": "PDBs PDB_1 · three-instance, policy-managed ⇒ uniformly managed · instance of CDB1",
+      "anchor": "PDBs PDB_1 · three-instance, policy-managed ⇒ uniformly managed · instance of CDB1 — Policy-managed services default to UNIFORM cardinality.",
+      "cluster_id": "078-services-srvctl",
+      "cluster_title": "RAC Services, srvctl & Multitenant RAC"
     }
   },
   {
@@ -4811,7 +5430,15 @@
       "keywords": [
         "1, 3, 4, 6, 8"
       ],
-      "anchor": "Grid Infrastructure installation does not install the separate RAC Database home needed to perform step 8."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "RMAN backup",
+        "DBCA to convert"
+      ],
+      "rule": "RMAN backup · DBCA to convert ⇒ 1, 3, 4, 6, 8",
+      "anchor": "RMAN backup · DBCA to convert ⇒ 1, 3, 4, 6, 8 — C follows Oracle's documented DBCA conversion procedure: create the image/template (1), validate the installed cluster (3), cop...",
+      "cluster_id": "078-rac-on-node",
+      "cluster_title": "RAC One Node, DBCA & Templates"
     }
   },
   {
@@ -4875,10 +5502,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "balanced across all IP addresses defined for the SCAN",
-        "failed over to another SCAN listener"
+        "connection requests"
       ],
-      "anchor": "C and E are correct for a SCAN-aware client."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SCAN listener",
+        "RAC configuration"
+      ],
+      "rule": "SCAN listener · RAC configuration ⇒ connection requests",
+      "anchor": "SCAN listener · RAC configuration ⇒ connection requests — One SCAN hostname resolves to several SCAN VIPs, so a client need not list every database node's listener address to obtain nor...",
+      "cluster_id": "078-scan-vip-gns",
+      "cluster_title": "SCAN, VIPs, GNS & Connect-Time Load Balancing"
     }
   }
 ]

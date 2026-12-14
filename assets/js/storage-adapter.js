@@ -26,6 +26,7 @@
         examCount: 60,
         timeLimitSeconds: 7200,
         passingPercent: 65,
+        domainWeights: { rac: 0.60, asm: 0.25, grid: 0.12, acfs: 0.03 },
         storageKey: 'oracle_dba_stats_1z0-078',
         thresholdKey: 'oracle_dba_threshold_1z0-078',
         historyKey: 'oracle_dba_history_1z0-078',
@@ -53,6 +54,7 @@
         examCount: 68,
         timeLimitSeconds: 7200,
         passingPercent: 65,
+        domainWeights: { multitenant: 0.38, backup: 0.35, upgrade: 0.11, performance: 0.11, flashback: 0.05 },
         storageKey: 'oracle_dba_stats_1z0-083',
         thresholdKey: 'oracle_dba_threshold_1z0-083',
         historyKey: 'oracle_dba_history_1z0-083',
@@ -81,6 +83,7 @@
         examCount: 50,
         timeLimitSeconds: 2700,
         passingPercent: 70,
+        domainWeights: { 'cloud-concepts': 0.28, 'architecture-services': 0.38, 'management-governance': 0.34 },
         storageKey: 'az900_stats_v1',
         thresholdKey: 'az900_threshold_v1',
         historyKey: 'oracle_dba_history_az-900',
@@ -160,7 +163,37 @@
     return customUrl;
   }
 
+  const UI_PREFS_KEY = 'oracle_dba_ui_prefs';
+  const DEFAULT_UI_PREFS = {
+    shuffleStudy: false,
+    showExcludeHints: false,
+    memorySubMode: 'drill',
+    syncExamToStats: true,
+    examSelectionMode: 'weighted'
+  };
+
+  function readUiPrefs() {
+    const raw = StorageAdapter.getJson(UI_PREFS_KEY, {});
+    return {
+      shuffleStudy: Boolean(raw.shuffleStudy),
+      showExcludeHints: Boolean(raw.showExcludeHints),
+      memorySubMode: raw.memorySubMode === 'scan' ? 'scan' : 'drill',
+      syncExamToStats: raw.syncExamToStats === undefined ? true : Boolean(raw.syncExamToStats),
+      examSelectionMode: raw.examSelectionMode === 'adaptive' ? 'adaptive' : 'weighted'
+    };
+  }
+
+  function writeUiPrefs(patch) {
+    const next = Object.assign(readUiPrefs(), patch || {});
+    StorageAdapter.setJson(UI_PREFS_KEY, next);
+    return next;
+  }
+
   function loadCatalog(customUrl) {
+    if (global.__EMBEDDED_CATALOG__ && Array.isArray(global.__EMBEDDED_CATALOG__.exams)) {
+      activeCatalog = global.__EMBEDDED_CATALOG__;
+      return Promise.resolve(activeCatalog);
+    }
     if (!catalogPromise || customUrl) {
       const targetUrl = resolveCatalogUrl(customUrl);
       const pending = fetch(targetUrl)
@@ -378,6 +411,8 @@
     readExamState: readExamState,
     writeExamState: writeExamState,
     appendExamAttempt: appendExamAttempt,
-    clearExamHistory: clearExamHistory
+    clearExamHistory: clearExamHistory,
+    readUiPrefs: readUiPrefs,
+    writeUiPrefs: writeUiPrefs
   };
 })(window);

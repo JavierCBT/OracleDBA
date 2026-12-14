@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oracledba-cache-v19';
+const CACHE_NAME = 'oracledba-cache-v20';
 
 const STATIC_ASSETS = [
   './',
@@ -6,12 +6,15 @@ const STATIC_ASSETS = [
   './manifest.webmanifest',
   './assets/css/simulator.css',
   './assets/js/storage-adapter.js',
+  './assets/js/srs-engine.js',
+  './assets/js/mnemonic-ui.js',
   './assets/js/simulator-core.js',
   './assets/js/gist-sync.js',
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './data/catalog.json',
+  './data/clusters.json',
   './data/1z0-078.json',
   './data/1z0-083.json',
   './data/az-900.json',

@@ -228,6 +228,7 @@ def test_portal_catalog_and_global_import(browser: Any, base_url: str) -> None:
     try:
         page.set_input_files("#global-import-input", tmp2_path)
         page.wait_for_function("document.getElementById('stats-1z0-078-attempts').innerText === '1'")
+        page.wait_for_timeout(150)
         assert page.inner_text("#stats-1z0-078-last") == "85%"
     finally:
         Path(tmp2_path).unlink(missing_ok=True)
@@ -571,6 +572,275 @@ def test_gist_sync_reload_history_and_reset_propagation(browser: Any, base_url: 
     pc_ctx.close()
 
 
+def test_mnemonic_v2_drill_hint_and_cheatsheet(browser: Any, base_url: str) -> None:
+    context = browser.new_context()
+    page = context.new_page()
+    errors: List[str] = []
+    attach_error_listeners(page, errors)
+
+    questions = load_questions_by_id("1z0-078")
+    page.goto(f"{base_url}/1z0-078/", wait_until="networkidle")
+    page.wait_for_function("document.getElementById('stat-total').innerText === '78'")
+
+    # 1. Memory Mode defaults to Recall Drill: neutral options + stem triggers in stem
+    page.click("#tab-memory")
+    page.wait_for_selector(".memory-toolbar")
+    assert page.locator("#btn-mem-drill.active").count() == 1
+    assert page.locator(".option-label.memory-neutral").count() >= 4
+    assert page.locator(".option-label.memory-correct").count() == 0
+    assert page.locator("#q-text mark.mnemonic-trigger").count() >= 1
+
+    # Stage 1: Show Clues -> Cue => Target & keywords shown, options still neutral
+    page.click("#btn-drill-clue")
+    page.wait_for_selector(".mnemonic-formula")
+    assert page.locator(".mnemonic-tag").count() >= 1
+    assert page.locator(".option-label.memory-correct").count() == 0
+
+    # Stage 2: Reveal Answer -> highlights + SRS rating bar
+    page.click("#btn-drill-reveal")
+    page.wait_for_selector(".option-label.memory-correct mark.mnemonic-kw")
+    page.wait_for_selector(".srs-rating-bar")
+
+    # Rate Good -> persists SRS fields & advances to Q#2
+    page.click("button.srs-good")
+    page.wait_for_function("document.querySelector('.badge-id').innerText === '#2'")
+    q1_stat = page.evaluate("JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-078'))['1']")
+    assert q1_stat["streak"] == 1 and q1_stat["intervalDays"] == 1 and q1_stat["nextReviewAt"] > 0
+    assert q1_stat["lastRating"] == "good"
+
+    # 2. Switch to Rapid Scan & toggle Exclude shortcuts on Q#4
+    page.click("#btn-mem-scan")
+    assert page.locator(".option-label.memory-correct").count() >= 1
+    page.fill(".question-jump-input", "4")
+    page.click(".question-jump button[type='submit']")
+    assert page.inner_text(".badge-id") == "#4"
+    page.check("#toggle-exclude-hints")
+    page.wait_for_selector(".mnemonic-exclude-row")
+    assert page.locator("mark.mnemonic-exclude").count() >= 1
+
+    # 3. Cheat Sheet modal: clusters, search & jump to #2
+    page.click("button[title='Concept Cheat Sheet & Master Rules']")
+    page.wait_for_selector("#cheatsheet-modal.active")
+    assert page.locator("#cheatsheet-modal .cs-cluster-section").count() >= 5
+    page.fill("#cs-search-input", "oclumon")
+    page.wait_for_function("document.querySelectorAll('#cheatsheet-modal .cs-id-btn').length === 1")
+    page.click("#cheatsheet-modal .cs-id-btn")
+    page.wait_for_selector("#cheatsheet-modal", state="hidden")
+    assert page.inner_text(".badge-id") == "#2"
+
+    # 4. Progressive Hint in Study Mode: answering correctly after Hint preserves streak (0)
+    page.click("#tab-study")
+    page.fill(".question-jump-input", "5")
+    page.click(".question-jump button[type='submit']")
+    page.click("#btn-hint")
+    page.wait_for_selector("#hint-area .hint-banner")
+    for letter in questions[5]["correct"]:
+        page.click(f"#opt-{letter}")
+    page.click("#btn-verify")
+    page.wait_for_selector(".hint-used-note")
+    assert "0 / 3" in page.inner_text("#streak-indicator")
+    q5_stat = page.evaluate("JSON.parse(localStorage.getItem('oracle_dba_stats_1z0-078'))['5']")
+    assert q5_stat["streak"] == 0 and q5_stat["mastered"] is False and q5_stat["lastRating"] == "hint"
+
+    assert not errors, f"Mnemonic/Drill/Hint errors: {errors}"
+    context.close()
+
+
+def test_srs_due_today_and_gist_sync(browser: Any, base_url: str) -> None:
+    now_ms = 1_700_000_500_000
+    past_due = 1_700_000_000_000
+    gist_state = {
+        "gist_id": "mock_srs_gist",
+        "get_count": 0,
+        "patch_count": 0,
+        "post_count": 0,
+        "payload": {
+            "version": "2.0",
+            "updatedAt": "2026-12-01T00:00:00.000Z",
+            "updatedBy": "dev_tablet_srs",
+            "exams": {
+                "1z0-078": {
+                    "stats": {
+                        "6": {
+                            "streak": 1,
+                            "correct": 1,
+                            "wrong": 0,
+                            "mastered": False,
+                            "updatedAt": past_due,
+                            "ease": 2.5,
+                            "intervalDays": 1,
+                            "nextReviewAt": past_due,
+                            "lastRating": "good",
+                        }
+                    },
+                    "threshold": 3,
+                    "resetAt": 0,
+                    "thresholdUpdatedAt": 0,
+                },
+                "1z0-083": {"stats": {}, "threshold": 3, "resetAt": 0, "thresholdUpdatedAt": 0},
+                "az-900": {"stats": {}, "threshold": 3, "resetAt": 0, "thresholdUpdatedAt": 0},
+            },
+        },
+    }
+
+    ctx = browser.new_context()
+    page = ctx.new_page()
+    errors: List[str] = []
+    attach_error_listeners(page, errors)
+    install_gist_mock(page, gist_state)
+    page.add_init_script("""
+        if (!localStorage.getItem('oracle_dba_device_id')) {
+            localStorage.setItem('oracle_dba_gist_token', 'ghp_testtoken');
+            localStorage.setItem('oracle_dba_gist_id', 'mock_srs_gist');
+            localStorage.setItem('oracle_dba_device_id', 'dev_pc_srs');
+        }
+    """)
+
+    page.goto(f"{base_url}/1z0-078/", wait_until="networkidle")
+    page.wait_for_function(
+        "document.querySelector('.gist-sync-status').classList.contains('status-synced') && document.getElementById('due-count').innerText === '1'"
+    )
+
+    # Clean reload triggers 0 extra PATCHes even with SRS fields present
+    patches_before = gist_state["patch_count"]
+    page.reload(wait_until="networkidle")
+    page.wait_for_function("document.querySelector('.gist-sync-status').classList.contains('status-synced')")
+    assert gist_state["patch_count"] == patches_before
+
+    # Due Today tab surfaces Q#6
+    page.click("#tab-due")
+    assert page.inner_text(".badge-id") == "#6"
+    assert page.inner_text("#stat-active") == "1"
+
+    # Answer Q#6 right -> nextReviewAt moves to future (> now_ms), due-count drops to 0, syncs SRS to Gist
+    questions = load_questions_by_id("1z0-078")
+    for letter in questions[6]["correct"]:
+        page.click(f"#opt-{letter}")
+    page.click("#btn-verify")
+    page.wait_for_function("document.getElementById('due-count').innerText === '0'")
+    page.wait_for_function(
+        "document.querySelector('.gist-sync-status').classList.contains('status-synced')",
+        timeout=5000,
+    )
+    synced_q6 = gist_state["payload"]["exams"]["1z0-078"]["stats"]["6"]
+    assert synced_q6["streak"] == 2 and synced_q6["intervalDays"] == 3 and synced_q6["nextReviewAt"] > now_ms
+
+    assert not errors, f"SRS Gist sync errors: {errors}"
+    ctx.close()
+
+
+def test_exam_realism_shuffle_remap_and_readiness(browser: Any, base_url: str) -> None:
+    context = browser.new_context()
+    page = context.new_page()
+    errors: List[str] = []
+    attach_error_listeners(page, errors)
+    page.on("dialog", lambda d: d.accept())
+
+    questions = load_questions_by_id("1z0-083")
+    page.goto(f"{base_url}/1z0-083/", wait_until="networkidle")
+    page.wait_for_function("document.getElementById('stat-total').innerText === '181'")
+
+    page.click("#tab-exam")
+    page.wait_for_selector("#exam-controls", state="visible")
+    assert page.inner_text("#exam-total-count") == "68"
+
+    # Verify options are shuffled in Exam Mode while preserving id="opt-{origKey}" & sequential visual A..H
+    saw_reordered = False
+    for i in range(6):
+        pairs = page.evaluate("""() => Array.from(document.querySelectorAll('.options-container .option-label')).map(el => ({
+            orig: el.getAttribute('data-orig-key'),
+            disp: el.getAttribute('data-display-letter'),
+            prefix: el.querySelector('.option-prefix').innerText.replace('.', '').trim()
+        }))""")
+        expected_letters = [chr(65 + idx) for idx in range(len(pairs))]
+        assert [p["disp"] for p in pairs] == expected_letters
+        assert [p["prefix"] for p in pairs] == expected_letters
+        if any(p["orig"] != p["disp"] for p in pairs):
+            saw_reordered = True
+            break
+        page.click(".nav-next")
+    assert saw_reordered, "Expected option shuffle to reorder at least one question's options in Exam Mode"
+
+    # Toggle Flag with keyboard 'f'
+    page.keyboard.press("f")
+    assert "Flagged" in page.inner_text("#btn-exam-flag")
+
+    # Open Navigator Grid, verify flagged cell, jump to index 0
+    page.click("#btn-exam-grid")
+    page.wait_for_selector("#exam-grid-modal.active")
+    assert page.locator("#exam-grid-cells .exam-grid-cell").count() == 68
+    assert page.locator("#exam-grid-cells .exam-grid-cell.is-flagged").count() == 1
+    page.click("#exam-grid-cells .exam-grid-cell:first-child")
+    page.wait_for_selector("#exam-grid-modal", state="hidden")
+
+    # Answer Q1 correctly and Q2 incorrectly, submit exam
+    q1_id = int(page.inner_text(".badge-id").lstrip("#"))
+    for letter in questions[q1_id]["correct"]:
+        page.click(f"#opt-{letter}")
+    page.click(".nav-next")
+    q2_id = int(page.inner_text(".badge-id").lstrip("#"))
+    wrong_key = pick_wrong_option(questions[q2_id])
+    page.click(f"#opt-{wrong_key}")
+
+    page.click("#exam-controls button.primary")
+    page.wait_for_selector(".exam-review-actions")
+    assert int(page.inner_text("#weak-count")) >= 1
+
+    # Enter Post-Exam Review (Wrong Only)
+    page.click(".btn-review-wrong")
+    page.wait_for_selector(".exam-review-banner")
+    assert page.inner_text(".badge-id") == f"#{q2_id}"
+    assert page.locator(".option-label.wrong-highlight").count() == 1
+    assert page.locator(".option-label.correct-highlight mark.mnemonic-kw").count() >= 1
+
+    # Return to summary & verify Readiness modal + Train Weakest Domain
+    page.click(".exam-review-banner button.primary")
+    page.click("button[title='Exam Readiness Analytics']")
+    page.wait_for_selector("#readiness-modal.active")
+    assert "%" in page.inner_text("#readiness-modal .readiness-score")
+    assert page.locator("#readiness-modal .readiness-domain-row").count() == 5
+    page.click("#readiness-modal button.primary")
+    page.wait_for_selector("#readiness-modal", state="hidden")
+    assert page.locator("#tab-study.active").count() == 1
+    assert page.is_visible("#active-badge-filters")
+
+    # Portal Readiness bars render across all 3 exam cards
+    page.goto(f"{base_url}/index.html", wait_until="networkidle")
+    page.wait_for_selector("#stats-1z0-083-readiness")
+    assert "%" in page.inner_text("#stats-1z0-083-readiness")
+    assert "%" in page.inner_text("#stats-1z0-078-readiness")
+    assert "%" in page.inner_text("#stats-az-900-readiness")
+
+    assert not errors, f"Exam realism / Readiness errors: {errors}"
+    context.close()
+
+
+def test_az900_standalone_file_protocol(browser: Any) -> None:
+    standalone_uri = (ROOT_DIR / "az-900" / "az-900.html").resolve().as_uri()
+    context = browser.new_context()
+    page = context.new_page()
+    errors: List[str] = []
+    attach_error_listeners(page, errors)
+
+    page.goto(standalone_uri, wait_until="load")
+    page.wait_for_function("document.getElementById('stat-total').innerText === '647'")
+    assert page.inner_text(".badge-id") == "#1"
+
+    page.click("#tab-memory")
+    page.wait_for_selector("#btn-drill-clue")
+    page.click("#btn-drill-clue")
+    page.click("#btn-drill-reveal")
+    page.wait_for_selector(".option-label.memory-correct mark.mnemonic-kw")
+
+    page.click("button[title='Concept Cheat Sheet & Master Rules']")
+    page.wait_for_selector("#cheatsheet-modal.active")
+    assert page.locator("#cheatsheet-modal .cs-cluster-section").count() >= 5
+    page.click("#cheatsheet-modal button:has-text('Close')")
+
+    assert not errors, f"Standalone az-900.html file:// errors: {errors}"
+    context.close()
+
+
 def main() -> None:
     server, base_url = start_test_server()
     try:
@@ -583,6 +853,14 @@ def main() -> None:
                 print("[PASS] 1Z0-078, 1Z0-083, and AZ-900 core flows, finishExam & History modal")
                 test_gist_sync_reload_history_and_reset_propagation(browser, base_url)
                 print("[PASS] Gist sync reload, examHistory merge, independent resets & zero redundant PATCH")
+                test_mnemonic_v2_drill_hint_and_cheatsheet(browser, base_url)
+                print("[PASS] Mnemonic Engine v2, Recall Drill, Rapid Scan, Exclude, Hint & Cheat Sheet")
+                test_srs_due_today_and_gist_sync(browser, base_url)
+                print("[PASS] SRS Due Today queue, SM-2 intervals & Gist sync stability")
+                test_exam_realism_shuffle_remap_and_readiness(browser, base_url)
+                print("[PASS] Exam Flag, Grid, Option Shuffle, Post-Exam Review & Readiness Analytics")
+                test_az900_standalone_file_protocol(browser)
+                print("[PASS] Standalone az-900.html over file:// with zero errors")
             finally:
                 browser.close()
     finally:

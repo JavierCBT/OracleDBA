@@ -58,11 +58,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "querying DBA_ALERT_HISTORY",
-        "space usage management alert is automatically cleared",
-        "statistical counts for a specific unit"
+        "stateful",
+        "automatically cleared",
+        "statistical counts"
       ],
-      "anchor": "A metric is a measured quantity with a unit and an aggregation interval."
+      "match_mode": "token",
+      "stem_triggers": [
+        "server-generated alerts",
+        "thresholds, metrics"
+      ],
+      "rule": "server-generated alerts · thresholds, metrics ⇒ stateful · automatically cleared · statistical counts",
+      "anchor": "server-generated alerts · thresholds, metrics ⇒ stateful · automatically cleared · statistical counts — A metric is a measured quantity with a unit and an aggregation interval.",
+      "cluster_id": "083-awr-addm-alerts",
+      "cluster_title": "AWR, ADDM, Metrics, Baselines & Server-Generated Alerts",
+      "exclude_keywords": [
+        "ALL",
+        "SMON"
+      ]
     }
   },
   {
@@ -125,10 +137,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Oracle Database home",
-        "by a user"
+        "root",
+        "Database home"
       ],
-      "anchor": "A, B and G are the intended GI/Database-home orchestration answers, but the supplied wording does not produce a completely unambiguous three-answer question."
+      "match_mode": "token",
+      "stem_triggers": [
+        "opatchauto"
+      ],
+      "rule": "opatchauto ⇒ root · Database home",
+      "anchor": "opatchauto ⇒ root · Database home — OPatchAuto coordinates supported patching steps; it is not simply another name for a database upgrade.",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -185,7 +204,15 @@
       "keywords": [
         "1, 5, 6"
       ],
-      "anchor": "Option C gives the minimum sequence: 1, 5, 6."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "PDBs, SALES_APP1",
+        "CDB root"
+      ],
+      "rule": "PDBs, SALES_APP1 · CDB root ⇒ 1, 5, 6",
+      "anchor": "PDBs, SALES_APP1 · CDB root ⇒ 1, 5, 6 — Option C gives the minimum sequence: 1, 5, 6.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -237,10 +264,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "privilege must be granted to the user performing the flashback",
-        "Row Movement must be enabled"
+        "Row Movement",
+        "user performing"
       ],
-      "anchor": "B and D are prerequisites for the undo-based `FLASHBACK TABLE ..."
+      "match_mode": "token",
+      "stem_triggers": [
+        "FLASHBACK TABLE",
+        "prerequisites"
+      ],
+      "rule": "FLASHBACK TABLE · prerequisites ⇒ Row Movement · user performing",
+      "anchor": "FLASHBACK TABLE · prerequisites ⇒ Row Movement · user performing — B and D are prerequisites for the undo-based FLASHBACK TABLE ...",
+      "cluster_id": "083-flashback",
+      "cluster_title": "Flashback Technologies (Table, Drop, Database, Query)"
     }
   },
   {
@@ -296,10 +331,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "four sections can be created serially",
-        "four sections can be created in parallel"
+        "parallel",
+        "created serially"
       ],
-      "anchor": "B and D are correct because sections are independently schedulable pieces of work."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RMAN Multisection",
+        "four sections"
+      ],
+      "rule": "RMAN Multisection · four sections ⇒ parallel · created serially",
+      "anchor": "RMAN Multisection · four sections ⇒ parallel · created serially — sections are independently schedulable pieces of work.",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -361,11 +404,16 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "filters in WHERE clauses",
-        "re-optimize execution plans",
-        "considers object statistics"
+        "execution plans"
       ],
-      "anchor": "B, C and D describe cost-based and adaptive optimization."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Oracle Optimizer"
+      ],
+      "rule": "Oracle Optimizer ⇒ execution plans",
+      "anchor": "Oracle Optimizer ⇒ execution plans — B, C and D describe cost-based and adaptive optimization.",
+      "cluster_id": "083-sql-optimizer",
+      "cluster_title": "SQL Optimizer, Statistics Advisor, Plans & Globalization"
     }
   },
   {
@@ -421,10 +469,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "when a new",
-        "the target is"
+        "registered target",
+        "target is first registered"
       ],
-      "anchor": "C and E are the relevant full-resynchronization cases."
+      "match_mode": "token",
+      "stem_triggers": [
+        "resynchronization occur",
+        "target database's"
+      ],
+      "rule": "resynchronization occur · target database's ⇒ registered target · target is first registered",
+      "anchor": "resynchronization occur · target database's ⇒ registered target · target is first registered — C and E are the relevant full-resynchronization cases.",
+      "cluster_id": "083-rman-catalog",
+      "cluster_title": "RMAN Recovery Catalog & Virtual Private Catalog"
     }
   },
   {
@@ -481,10 +537,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "in MOUNT state",
-        "must have the"
+        "MOUNT state",
+        "target platforms"
       ],
-      "anchor": "B and E are the intended pair for the closed-PDB transport workflow, but the stem needs that qualification."
+      "match_mode": "token",
+      "stem_triggers": [
+        "cross-platform PDB",
+        "XTTS"
+      ],
+      "rule": "cross-platform PDB · XTTS ⇒ MOUNT state · target platforms",
+      "anchor": "cross-platform PDB · XTTS ⇒ MOUNT state · target platforms — Whole-PDB transport and transporting selected user tablespaces are not interchangeable operations.",
+      "cluster_id": "083-undo-redo-multitenant",
+      "cluster_title": "Local vs Shared UNDO & CDB Modes"
     }
   },
   {
@@ -547,11 +611,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "uses an auxiliary instance",
-        "after a DDL operation has altered the table structure",
-        "tables owed by the SYSTEM user"
+        "auxiliary",
+        "DDL",
+        "SYSTEM user"
       ],
-      "anchor": "D, F and G are correct, with G subject to the tablespace and object restrictions."
+      "match_mode": "token",
+      "stem_triggers": [
+        "recovering tables",
+        "RMAN"
+      ],
+      "rule": "recovering tables · RMAN ⇒ auxiliary · DDL · SYSTEM user",
+      "anchor": "recovering tables · RMAN ⇒ auxiliary · DDL · SYSTEM user — , with G subject to the tablespace and object restrictions.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -604,7 +676,15 @@
       "keywords": [
         "OSASM"
       ],
-      "anchor": "The question's phrase \"not needed\" should not be read as claiming every other group must exist separately."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "operating system",
+        "Database installation"
+      ],
+      "rule": "operating system · Database installation ⇒ OSASM",
+      "anchor": "operating system · Database installation ⇒ OSASM — OSASM is the intended answer because it authorizes ASM administration, not the ordinary RDBMS installation and database-adminis...",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -652,7 +732,15 @@
       "keywords": [
         "1, 3, 4, 6, 8"
       ],
-      "anchor": "Option A supplies the minimum supported sequence in the listed integrated RMAN/Data Pump workflow: 1, 3, 4, 6, 8."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "UNIVERSITY tablespace read-only",
+        "DATAPUMP clause"
+      ],
+      "rule": "UNIVERSITY tablespace read-only · DATAPUMP clause ⇒ 1, 3, 4, 6, 8",
+      "anchor": "UNIVERSITY tablespace read-only · DATAPUMP clause ⇒ 1, 3, 4, 6, 8 — Option A supplies the minimum supported sequence in the listed integrated RMAN/Data Pump workflow: 1, 3, 4, 6, 8.",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -712,9 +800,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDB2 is not in UPGRADE state"
+        "UPGRADE"
       ],
-      "anchor": "F is the intended outcome: PDB2 has not been opened in UPGRADE mode before being selected by the parallel upgrade command."
+      "match_mode": "token",
+      "stem_triggers": [
+        "preupgrade tasks",
+        "12c Release"
+      ],
+      "rule": "preupgrade tasks · 12c Release ⇒ UPGRADE",
+      "anchor": "preupgrade tasks · 12c Release ⇒ UPGRADE — F is the intended outcome: PDB2 has not been opened in UPGRADE mode before being selected by the parallel upgrade command.",
+      "cluster_id": "083-upgrade-autoupgrade",
+      "cluster_title": "Oracle 19c Database Upgrades, AutoUpgrade & DBUA"
     }
   },
   {
@@ -771,10 +867,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Single-byte character sets provide better performance",
-        "Unicode enables information from any language to be stored"
+        "Unicode enables",
+        "better performance"
       ],
-      "anchor": "A and B are the intended statements."
+      "match_mode": "token",
+      "stem_triggers": [
+        "character sets"
+      ],
+      "rule": "character sets ⇒ Unicode enables · better performance",
+      "anchor": "character sets ⇒ Unicode enables · better performance — Character repertoire, encoding width, storage use and conversion overhead are related but different considerations; no characte...",
+      "cluster_id": "083-sql-optimizer",
+      "cluster_title": "SQL Optimizer, Statistics Advisor, Plans & Globalization"
     }
   },
   {
@@ -836,11 +939,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "backup sets or image copies",
-        "can be consistent",
-        "can be inconsistent"
+        "consistent",
+        "inconsistent",
+        "backup sets"
       ],
-      "anchor": "Option A is true because RMAN can represent a whole backup as backup sets or image copies."
+      "match_mode": "token",
+      "stem_triggers": [
+        "whole database backup"
+      ],
+      "rule": "whole database backup ⇒ consistent · inconsistent · backup sets",
+      "anchor": "whole database backup ⇒ consistent · inconsistent · backup sets — A whole database backup is defined by the datafiles it includes, not by a promise that every recovery-related file is automatic...",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection",
+      "exclude_keywords": [
+        "RMAN",
+        "NOARCHIVELOG",
+        "redo"
+      ]
     }
   },
   {
@@ -896,9 +1011,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Space might be"
+        "Space might be reclaimed"
       ],
-      "anchor": "B and C correctly use the word \"might\" rather than promising immediate reclamation of every old flashback log."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Flashback logs",
+        "reclaiming space"
+      ],
+      "rule": "Flashback logs · reclaiming space ⇒ Space might be reclaimed",
+      "anchor": "Flashback logs · reclaiming space ⇒ Space might be reclaimed — B and C correctly use the word \"might\" rather than promising immediate reclamation of every old flashback log.",
+      "cluster_id": "083-flashback",
+      "cluster_title": "Flashback Technologies (Table, Drop, Database, Query)"
     }
   },
   {
@@ -970,10 +1093,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "DB_CACHE_SIZE for a PDB guarantees a minimum",
-        "SHARED_POOL_SIZE for a PDB guarantees a minimum"
+        "Shared",
+        "Cache"
       ],
-      "anchor": "Only A and C are supported by the supplied choices, so the selection count has been corrected to two."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SGA memory",
+        "multitenant database"
+      ],
+      "rule": "SGA memory · multitenant database ⇒ Shared · Cache",
+      "anchor": "SGA memory · multitenant database ⇒ Shared · Cache — Only A and C are supported by the supplied choices, so the selection count has been corrected to two.",
+      "cluster_id": "083-memory-advisors",
+      "cluster_title": "Memory Management (SGA/PGA/UGA), Pools & Advisors"
     }
   },
   {
@@ -1037,10 +1168,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "CREATE DISKGROUP SQL",
-        "creating an Oracle Automatic"
+        "ASMCA",
+        "DISKGROUP"
       ],
-      "anchor": "Option B and Option F are the documented answers."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Restart",
+        "actions will add"
+      ],
+      "rule": "Restart · actions will add ⇒ ASMCA · DISKGROUP",
+      "anchor": "Restart · actions will add ⇒ ASMCA · DISKGROUP — Option B and Option F are the documented answers.",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -1111,11 +1250,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDB snapshot can be a sparse copy",
-        "DBCA) in silent mode",
-        "PDB snapshot can be a full copy"
+        "sparse",
+        "silent",
+        "snapshot can be a full"
       ],
-      "anchor": "A, D and E are the intended statements, but D's phrase \"no configuration required\" needs a narrow reading."
+      "match_mode": "token",
+      "stem_triggers": [
+        "CDBs",
+        "creating container"
+      ],
+      "rule": "CDBs · creating container ⇒ sparse · silent · snapshot can be a full",
+      "anchor": "CDBs · creating container ⇒ sparse · silent · snapshot can be a full — Creating a PDB-level snapshot and creating a snapshot-copy PDB are different features.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -1167,10 +1314,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "volume management, file system, and automatic restart",
-        "CSS daemon runs from the Grid Infrastructure home"
+        "restart",
+        "CSS"
       ],
-      "anchor": "Oracle Grid Infrastructure for a Standalone Server supplies ASM-related storage facilities and Oracle Restart on one host."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Standalone Server",
+        "Grid Infrastructure"
+      ],
+      "rule": "Standalone Server · Grid Infrastructure ⇒ restart · CSS",
+      "anchor": "Standalone Server · Grid Infrastructure ⇒ restart · CSS — Oracle Grid Infrastructure for a Standalone Server supplies ASM-related storage facilities and Oracle Restart on one host.",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -1222,9 +1377,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "only Oracle Database"
+        "Oracle Database"
       ],
-      "anchor": "B and C describe the Oracle Database server RPM workflow."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RPM-based",
+        "Database installation"
+      ],
+      "rule": "RPM-based · Database installation ⇒ Oracle Database",
+      "anchor": "RPM-based · Database installation ⇒ Oracle Database — B and C describe the Oracle Database server RPM workflow.",
+      "cluster_id": "083-upgrade-autoupgrade",
+      "cluster_title": "Oracle 19c Database Upgrades, AutoUpgrade & DBUA"
     }
   },
   {
@@ -1282,7 +1445,15 @@
       "keywords": [
         "HR_ROOT"
       ],
-      "anchor": "C and D are the two complete methods."
+      "match_mode": "token",
+      "stem_triggers": [
+        "HR_APP application's",
+        "PDB, PDB1"
+      ],
+      "rule": "HR_APP application's · PDB, PDB1 ⇒ HR_ROOT",
+      "anchor": "HR_APP application's · PDB, PDB1 ⇒ HR_ROOT — C and D are the two complete methods.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -1340,11 +1511,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "to create a",
-        "used to patch",
-        "to deploy new"
+        "already-installed",
+        "active databases",
+        "Oracle software"
       ],
-      "anchor": "B, D and E are correct for Rapid Home Provisioning, now called Fleet Patching and Provisioning."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Home Provisioning",
+        "true about Rapid"
+      ],
+      "rule": "Home Provisioning · true about Rapid ⇒ already-installed · active databases · Oracle software",
+      "anchor": "Home Provisioning · true about Rapid ⇒ already-installed · active databases · Oracle software — for Rapid Home Provisioning, now called Fleet Patching and Provisioning.",
+      "cluster_id": "083-rman-duplicate",
+      "cluster_title": "RMAN Duplication & Active Database Clone"
     }
   },
   {
@@ -1396,10 +1575,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "poorly written SQL",
-        "poorly trained users who do not commit transactions"
+        "SQL",
+        "trained users"
       ],
-      "anchor": "inefficient SQL can consume excessive CPU, perform unnecessary I/O, scan too many blocks or hold locks longer than needed."
+      "match_mode": "token",
+      "stem_triggers": [
+        "factors might reduce",
+        "large number"
+      ],
+      "rule": "factors might reduce · large number ⇒ SQL · trained users",
+      "anchor": "factors might reduce · large number ⇒ SQL · trained users — A and C can reduce scalability.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -1473,7 +1660,14 @@
         "V$SESSION",
         "V$SERVICE_EVENT"
       ],
-      "anchor": "Distinguish cumulative statistics for an existing session or service from the current/most-recent wait event and from historical repositories."
+      "match_mode": "token",
+      "stem_triggers": [
+        "monitoring waits"
+      ],
+      "rule": "monitoring waits ⇒ V$SESSION · V$SERVICE_EVENT",
+      "anchor": "monitoring waits ⇒ V$SESSION · V$SERVICE_EVENT — Distinguish cumulative statistics for an existing session or service from the current/most-recent wait event and from historica...",
+      "cluster_id": "083-awr-addm-alerts",
+      "cluster_title": "AWR, ADDM, Metrics, Baselines & Server-Generated Alerts"
     }
   },
   {
@@ -1540,9 +1734,16 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Oracle recovery files normally written to the FRA"
+        "recovery files"
       ],
-      "anchor": "B, C and D are the intended eligible-recovery-file answers."
+      "match_mode": "token",
+      "stem_triggers": [
+        "issued this command"
+      ],
+      "rule": "issued this command ⇒ recovery files",
+      "anchor": "issued this command ⇒ recovery files — BACKUP RECOVERY AREA selects specific classes of recovery files associated with the recovery area; it is not an operating-syste...",
+      "cluster_id": "083-rman-archival-fra",
+      "cluster_title": "RMAN Archival Backups, Retention, Crosscheck & FRA"
     }
   },
   {
@@ -1608,11 +1809,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "SPFILE can be recovered from memory",
-        "orapwd utility",
-        "lost index tablespace can be re-created without performing any recovery"
+        "SPFILE",
+        "orapwd",
+        "lost index"
       ],
-      "anchor": "A, D and F are correct under the usual assumptions for an index-only tablespace."
+      "match_mode": "token",
+      "stem_triggers": [
+        "recovery operations",
+        "RMAN"
+      ],
+      "rule": "recovery operations · RMAN ⇒ SPFILE · orapwd · lost index",
+      "anchor": "recovery operations · RMAN ⇒ SPFILE · orapwd · lost index — under the usual assumptions for an index-only tablespace.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -1669,7 +1878,15 @@
       "keywords": [
         "CDB1_TAB and APP_PDB1_TAB"
       ],
-      "anchor": "The flashback statement names the application root, not the whole CDB and not every PDB that belongs to the application container."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Flashback operation",
+        "PDB in APP_ROOT"
+      ],
+      "rule": "Flashback operation · PDB in APP_ROOT ⇒ CDB1_TAB and APP_PDB1_TAB",
+      "anchor": "Flashback operation · PDB in APP_ROOT ⇒ CDB1_TAB and APP_PDB1_TAB — CDB1_TAB and APP_PDB1_TAB remain.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -1725,10 +1942,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "set being created",
-        "create RMAN proxy"
+        "proxy"
       ],
-      "anchor": "a proxy-copy backup requires the media-management interface and vendor support for that capability."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RMAN backups",
+        "media manager"
+      ],
+      "rule": "RMAN backups · media manager ⇒ proxy",
+      "anchor": "RMAN backups · media manager ⇒ proxy — Proxy copying delegates the movement of data to a capable media manager; it does not mean that RMAN always produces a conventio...",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -1791,11 +2015,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "messages in the error stack are not errors",
-        "channel ID where the failure occurred",
-        "'Additional information' and a number"
+        "stack",
+        "ID",
+        "Additional information"
       ],
-      "anchor": "A, C and F are the intended diagnostic statements, with C understood for channel-associated execution failures."
+      "match_mode": "token",
+      "stem_triggers": [
+        "standard output",
+        "stacks returned"
+      ],
+      "rule": "standard output · stacks returned ⇒ stack · ID · Additional information",
+      "anchor": "standard output · stacks returned ⇒ stack · ID · Additional information — An RMAN stack contains context and wrapper messages as well as the underlying error that explains the failure.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -1867,10 +2099,16 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "containing the block being recovered remains online",
-        "block being recovered is not accessible"
+        "block being recovered"
       ],
-      "anchor": "A and C are the two unqualified supported statements in the supplied wording."
+      "match_mode": "token",
+      "stem_triggers": [
+        "block media"
+      ],
+      "rule": "block media ⇒ block being recovered",
+      "anchor": "block media ⇒ block being recovered — A and C are the two unqualified supported statements in the supplied wording.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -1922,10 +2160,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "upgraded in a specific sequence",
-        "target and source database are on the same platform"
+        "container",
+        "source database"
       ],
-      "anchor": "DBUA supports prioritizing PDB upgrades."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Upgrade Assistant",
+        "two situations"
+      ],
+      "rule": "Upgrade Assistant · two situations ⇒ container · source database",
+      "anchor": "Upgrade Assistant · two situations ⇒ container · source database — DBUA supports prioritizing PDB upgrades.",
+      "cluster_id": "083-upgrade-autoupgrade",
+      "cluster_title": "Oracle 19c Database Upgrades, AutoUpgrade & DBUA"
     }
   },
   {
@@ -1981,10 +2227,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Sorts and Hash Joins",
-        "private SQL area (UGA) is located in the System Global Area (SGA) when using shared servers"
+        "Sorts and Hash Joins use PGA memory",
+        "The private SQL area (UGA) is located in the System Global Area (SGA) when using shared servers"
       ],
-      "anchor": "sorts and hash joins use SQL work areas managed as PGA memory."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "PGA",
+        "Program Global"
+      ],
+      "rule": "PGA ⇒ Sorts and Hash Joins use PGA memory · The private SQL area (UGA) is located in the System Global Area (SGA) when usi...",
+      "anchor": "PGA ⇒ Sorts and Hash Joins use PGA memory · The private SQL area (UGA) is located in the System Global Area (SGA) when usi... — sorts and hash joins use SQL work areas managed as PGA memory.",
+      "cluster_id": "083-memory-advisors",
+      "cluster_title": "Memory Management (SGA/PGA/UGA), Pools & Advisors"
     }
   },
   {
@@ -2036,10 +2290,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Control file backups can be created while connected to the root container",
-        "BACKUP TABLESPACE"
+        "PDB",
+        "file backups can be created while connected to the root"
       ],
-      "anchor": "The control file belongs to the entire CDB, and an RMAN target connection to `CDB$ROOT` can back it up."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RMAN backups",
+        "Oracle container"
+      ],
+      "rule": "RMAN backups · Oracle container ⇒ PDB · file backups can be created while connected to the root",
+      "anchor": "RMAN backups · Oracle container ⇒ PDB · file backups can be created while connected to the root — The control file belongs to the entire CDB, and an RMAN target connection to CDB$ROOT can back it up.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -2097,11 +2359,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "STATISTICS_LEVEL is set to TYPICAL",
-        "STATISTICS_LEVEL is set to ALL",
+        "ALL",
+        "TYPICAL",
         "retained forever"
       ],
-      "anchor": "Option A and Option B are correct for ordinary automatic snapshot collection: `STATISTICS_LEVEL=TYPICAL` or `ALL` enables the statistics needed by AWR."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Repository (AWR) snapshots",
+        "Automatic Workload"
+      ],
+      "rule": "Repository (AWR) snapshots · Automatic Workload ⇒ ALL · TYPICAL · retained forever",
+      "anchor": "Repository (AWR) snapshots · Automatic Workload ⇒ ALL · TYPICAL · retained forever — Option A and Option B are correct for ordinary automatic snapshot collection: STATISTICS_LEVEL=TYPICAL or ALL enables the stati...",
+      "cluster_id": "083-awr-addm-alerts",
+      "cluster_title": "AWR, ADDM, Metrics, Baselines & Server-Generated Alerts"
     }
   },
   {
@@ -2153,9 +2423,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "3, 4, 5, 7"
+        "1, 2, 3, 4, 5, 7, 8"
       ],
-      "anchor": "Option C gives the required minimum sequence: 1, 2, 3, 4, 5, 7, 8."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "UNIVERSITY tablespace read-only",
+        "Convert"
+      ],
+      "rule": "UNIVERSITY tablespace read-only · Convert ⇒ 1, 2, 3, 4, 5, 7, 8",
+      "anchor": "UNIVERSITY tablespace read-only · Convert ⇒ 1, 2, 3, 4, 5, 7, 8 — Option C gives the required minimum sequence: 1, 2, 3, 4, 5, 7, 8.",
+      "cluster_id": "083-datapump-tts",
+      "cluster_title": "Data Pump, Transportable Tablespaces & External Tables"
     }
   },
   {
@@ -2219,9 +2497,17 @@
       "keywords": [
         "PGA",
         "PDB CPU",
-        "plans can limit"
+        "uncommitted UNDO"
       ],
-      "anchor": "A PDB resource plan manages workload inside the PDB, including a per-session PGA limit through its consumer-group directives."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Resource Manager",
+        "multitenant environment"
+      ],
+      "rule": "Resource Manager · multitenant environment ⇒ PGA · PDB CPU · uncommitted UNDO",
+      "anchor": "Resource Manager · multitenant environment ⇒ PGA · PDB CPU · uncommitted UNDO — A PDB resource plan manages workload inside the PDB, including a per-session PGA limit through its consumer-group directives.",
+      "cluster_id": "083-memory-advisors",
+      "cluster_title": "Memory Management (SGA/PGA/UGA), Pools & Advisors"
     }
   },
   {
@@ -2272,9 +2558,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "upgrade mode. In CDB$ROOT"
+        "UNDO ON, and then restart"
       ],
-      "anchor": "Option A is the documented conversion procedure."
+      "match_mode": "token",
+      "stem_triggers": [
+        "local undo",
+        "CDB"
+      ],
+      "rule": "local undo · CDB ⇒ UNDO ON, and then restart",
+      "anchor": "local undo · CDB ⇒ UNDO ON, and then restart — Option A is the documented conversion procedure.",
+      "cluster_id": "083-undo-redo-multitenant",
+      "cluster_title": "Local vs Shared UNDO & CDB Modes"
     }
   },
   {
@@ -2336,11 +2630,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Virtual Private Catalog access to metadata",
-        "base catalog must be enabled",
-        "target PDB must be registered in a base catalog"
+        "PDBs",
+        "enabled for Virtual",
+        "registered in a base"
       ],
-      "anchor": "Option A and Option B describe the delegation model."
+      "match_mode": "token",
+      "stem_triggers": [
+        "target connection",
+        "RMAN Recovery Catalog"
+      ],
+      "rule": "target connection · RMAN Recovery Catalog ⇒ PDBs · enabled for Virtual · registered in a base",
+      "anchor": "target connection · RMAN Recovery Catalog ⇒ PDBs · enabled for Virtual · registered in a base — Option A and Option B describe the delegation model.",
+      "cluster_id": "083-rman-catalog",
+      "cluster_title": "RMAN Recovery Catalog & Virtual Private Catalog"
     }
   },
   {
@@ -2407,11 +2709,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "converting an application PDB to an application root",
-        "converting an application seed to an application PDB",
-        "converting a regular PDB to an application PDB"
+        "root",
+        "converting a regular",
+        "seed to an application"
       ],
-      "anchor": "The intended key is Option B, Option C and Option E, but the word converting is insufficiently precise to establish a unique three-choice answer."
+      "match_mode": "token",
+      "stem_triggers": [
+        "possible for PDBs",
+        "three activities"
+      ],
+      "rule": "possible for PDBs · three activities ⇒ root · converting a regular · seed to an application",
+      "anchor": "possible for PDBs · three activities ⇒ root · converting a regular · seed to an application — The intended key is Option B, Option C and Option E, but the word converting is insufficiently precise to establish a unique th...",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -2469,11 +2779,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "can create any",
-        "can drop any",
-        "from any data"
+        "dictionary",
+        "create any table",
+        "drop any tablespace"
       ],
-      "anchor": "Option A, Option D and Option E match Oracle's documented `SYSBACKUP` administrative privilege set."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SYSBACKUP privilege"
+      ],
+      "rule": "SYSBACKUP privilege ⇒ dictionary · create any table · drop any tablespace",
+      "anchor": "SYSBACKUP privilege ⇒ dictionary · create any table · drop any tablespace — Option A, Option D and Option E match Oracle's documented SYSBACKUP administrative privilege set.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE",
+      "exclude_keywords": [
+        "user-defined",
+        "create restore",
+        "drop tablespaces"
+      ]
     }
   },
   {
@@ -2540,11 +2862,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "SPFILE is included in the archival backup",
-        "recovered to a consistent state",
-        "ARCHIVAL attribute for a backup overrides"
+        "overrides",
+        "consistent",
+        "SPFILE"
       ],
-      "anchor": "KEEP` operation includes the SPFILE when the database is using one, together with the other files needed for the self-contained archival recovery goal."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RESTORE POINT",
+        "RMAN archival"
+      ],
+      "rule": "RESTORE POINT · RMAN archival ⇒ overrides · consistent · SPFILE",
+      "anchor": "RESTORE POINT · RMAN archival ⇒ overrides · consistent · SPFILE — KEEP operation includes the SPFILE when the database is using one, together with the other files needed for the self-contained...",
+      "cluster_id": "083-rman-archival-fra",
+      "cluster_title": "RMAN Archival Backups, Retention, Crosscheck & FRA"
     }
   },
   {
@@ -2606,11 +2936,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDB1 is created",
-        "as does CDB1",
-        "is in mount"
+        "mount",
+        "PDB1",
+        "common users"
       ],
-      "anchor": "creation of a PDB also creates its default service with the PDB name."
+      "match_mode": "token",
+      "stem_triggers": [
+        "local undo",
+        "container database, CDB1"
+      ],
+      "rule": "local undo · container database, CDB1 ⇒ mount · PDB1 · common users",
+      "anchor": "local undo · container database, CDB1 ⇒ mount · PDB1 · common users — creation of a PDB also creates its default service with the PDB name.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -2666,10 +3004,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDB1_C2_SRV will be created but",
-        "CDB2 and left in MOUNT"
+        "MOUNT",
+        "created but not started"
       ],
-      "anchor": "the destination PDB is created in mounted state."
+      "match_mode": "token",
+      "stem_triggers": [
+        "CDB2 referring",
+        "tnsnames.ora pointing"
+      ],
+      "rule": "CDB2 referring · tnsnames.ora pointing ⇒ MOUNT · created but not started",
+      "anchor": "CDB2 referring · tnsnames.ora pointing ⇒ MOUNT · created but not started — the destination PDB is created in mounted state.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -2724,9 +3070,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "creation of a local role is not allowed in CDB$ROOT"
+        "local role"
       ],
-      "anchor": "The connection shown is to the CDB default service and therefore to `CDB$ROOT`."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDB in APP1_ROOT",
+        "COMMON_USER_PREFIX"
+      ],
+      "rule": "PDB in APP1_ROOT · COMMON_USER_PREFIX ⇒ local role",
+      "anchor": "PDB in APP1_ROOT · COMMON_USER_PREFIX ⇒ local role — The connection shown is to the CDB default service and therefore to CDB$ROOT.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -2781,9 +3135,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "eliminate estimation error"
+        "estimation"
       ],
-      "anchor": "Better estimates can let the optimizer compare candidate plans more accurately without rewriting the application's SQL text."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SQL Tuning Advisor",
+        "correctly describes"
+      ],
+      "rule": "SQL Tuning Advisor · correctly describes ⇒ estimation",
+      "anchor": "SQL Tuning Advisor · correctly describes ⇒ estimation — Option D is the best definition.",
+      "cluster_id": "083-sql-optimizer",
+      "cluster_title": "SQL Optimizer, Statistics Advisor, Plans & Globalization"
     }
   },
   {
@@ -2844,10 +3206,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Oracle Inventory group",
-        "owns Oracle Restart and Oracle Automatic Storage Management binaries"
+        "Restart",
+        "primary group"
       ],
-      "anchor": "in the documented Oracle installation ownership model."
+      "match_mode": "token",
+      "stem_triggers": [
+        "OS groups",
+        "RDBMS"
+      ],
+      "rule": "OS groups · RDBMS ⇒ Restart · primary group",
+      "anchor": "OS groups · RDBMS ⇒ Restart · primary group — in the documented Oracle installation ownership model.",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -2908,7 +3278,15 @@
       "keywords": [
         "1, 3, 5, 7, 10"
       ],
-      "anchor": "Option C is the valid sequence: abort the damaged instance, mount it, restore the database, recover using the available redo, and open with RESETLOGS."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "STARTUP MOUNT",
+        "SHUTDOWN ABORT"
+      ],
+      "rule": "STARTUP MOUNT · SHUTDOWN ABORT ⇒ 1, 3, 5, 7, 10",
+      "anchor": "STARTUP MOUNT · SHUTDOWN ABORT ⇒ 1, 3, 5, 7, 10 — Option C is the valid sequence: abort the damaged instance, mount it, restore the database, recover using the available redo, a...",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -2970,10 +3348,22 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "It can contain",
-        "an application root"
+        "root",
+        "single application",
+        "multiple applications"
       ],
-      "anchor": "Option A and Option B are both correct."
+      "match_mode": "token",
+      "stem_triggers": [
+        "application container"
+      ],
+      "rule": "application container ⇒ root · single application · multiple applications",
+      "anchor": "application container ⇒ root · single application · multiple applications — Option A and Option B are both correct.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs",
+      "exclude_keywords": [
+        "containers",
+        "seed PDB"
+      ]
     }
   },
   {
@@ -3042,9 +3432,16 @@
     "mnemonic": {
       "keywords": [
         "ARCHIVELOG",
-        "flashed back using"
+        "flashed back"
       ],
-      "anchor": "SQL*Plus can execute the SQL `FLASHBACK DATABASE` statement."
+      "match_mode": "token",
+      "stem_triggers": [
+        "FLASHBACK DATABASE feature"
+      ],
+      "rule": "FLASHBACK DATABASE feature ⇒ ARCHIVELOG · flashed back",
+      "anchor": "FLASHBACK DATABASE feature ⇒ ARCHIVELOG · flashed back — SQL*Plus can execute the SQL FLASHBACK DATABASE statement.",
+      "cluster_id": "083-flashback",
+      "cluster_title": "Flashback Technologies (Table, Drop, Database, Query)"
     }
   },
   {
@@ -3111,11 +3508,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "a patchset is",
-        "is not needed",
-        "can introduce new"
+        "upgrade",
+        "base release",
+        "introduce new features"
       ],
-      "anchor": "Option B, Option D and Option F describe historical database patch sets."
+      "match_mode": "token",
+      "stem_triggers": [
+        "true about patchsets"
+      ],
+      "rule": "true about patchsets ⇒ upgrade · base release · introduce new features",
+      "anchor": "true about patchsets ⇒ upgrade · base release · introduce new features — Option B, Option D and Option F describe historical database patch sets.",
+      "cluster_id": "083-upgrade-autoupgrade",
+      "cluster_title": "Oracle 19c Database Upgrades, AutoUpgrade & DBUA",
+      "exclude_keywords": [
+        "rolling",
+        "OPatchAuto",
+        "released quarterly"
+      ]
     }
   },
   {
@@ -3171,10 +3580,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Binary compression adds CPU overhead",
-        "only for locally managed tablespaces"
+        "compression"
       ],
-      "anchor": "binary compression trades additional CPU work for reduced backup output."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RMAN default compression",
+        "backup set"
+      ],
+      "rule": "RMAN default compression · backup set ⇒ compression",
+      "anchor": "RMAN default compression · backup set ⇒ compression — binary compression trades additional CPU work for reduced backup output.",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -3237,7 +3653,14 @@
       "keywords": [
         "SGA"
       ],
-      "anchor": "Option A is the supported intended statement for an ordinarily configured ASMM instance with automatic PGA management and the required statistics collection."
+      "match_mode": "token",
+      "stem_triggers": [
+        "memory advisors"
+      ],
+      "rule": "memory advisors ⇒ SGA",
+      "anchor": "memory advisors ⇒ SGA — Option A is the supported intended statement for an ordinarily configured ASMM instance with automatic PGA management and the r...",
+      "cluster_id": "083-memory-advisors",
+      "cluster_title": "Memory Management (SGA/PGA/UGA), Pools & Advisors"
     }
   },
   {
@@ -3295,11 +3718,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDB$SEED will be opened",
+        "ONLY",
         "PDB2 will be MOUNTED",
         "PDB1 will be opened"
       ],
-      "anchor": "PDB1 was open read/write when `SAVE STATE` recorded its desired startup mode."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDB1 and PDB2",
+        "CDB1"
+      ],
+      "rule": "PDB1 and PDB2 · CDB1 ⇒ ONLY · PDB2 will be MOUNTED · PDB1 will be opened",
+      "anchor": "PDB1 and PDB2 · CDB1 ⇒ ONLY · PDB2 will be MOUNTED · PDB1 will be opened — PDB1 was open read/write when SAVE STATE recorded its desired startup mode.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -3369,12 +3800,21 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "ADDM can run in a nonroot container",
-        "AWR snapshots can be created in CDB$ROOT",
-        "AWR reports can be generated while connected to any container",
-        "AWR snapshots can be created in a PDB"
+        "container",
+        "snapshots"
       ],
-      "anchor": "for Oracle 19c: ADDM supports analysis in a PDB/nonroot container, subject to the appropriate diagnostic prerequisites and data collection."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Diagnostic Monitor",
+        "AWR"
+      ],
+      "rule": "Diagnostic Monitor · AWR ⇒ container · snapshots",
+      "anchor": "Diagnostic Monitor · AWR ⇒ container · snapshots — for Oracle 19c: ADDM supports analysis in a PDB/nonroot container, subject to the appropriate diagnostic prerequisites and data...",
+      "cluster_id": "083-awr-addm-alerts",
+      "cluster_title": "AWR, ADDM, Metrics, Baselines & Server-Generated Alerts",
+      "exclude_keywords": [
+        "SYSAUX"
+      ]
     }
   },
   {
@@ -3431,9 +3871,16 @@
     "mnemonic": {
       "keywords": [
         "DBMS_STATS",
-        "gathered by a"
+        "automatically gathered"
       ],
-      "anchor": "`DBMS_STATS` is the supported package for gathering, exporting, importing, locking and managing optimizer object statistics."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Optimizer Statistics"
+      ],
+      "rule": "Optimizer Statistics ⇒ DBMS_STATS · automatically gathered",
+      "anchor": "Optimizer Statistics ⇒ DBMS_STATS · automatically gathered — DBMS_STATS is the supported package for gathering, exporting, importing, locking and managing optimizer object statistics.",
+      "cluster_id": "083-sql-optimizer",
+      "cluster_title": "SQL Optimizer, Statistics Advisor, Plans & Globalization"
     }
   },
   {
@@ -3495,11 +3942,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "CDB$ROOT",
-        "the log writer",
-        "the Process Monitor"
+        "PMON",
+        "LGWR",
+        "dictionary"
       ],
-      "anchor": "for the common Oracle-supplied dictionary metadata housed in `CDB$ROOT`."
+      "match_mode": "token",
+      "stem_triggers": [
+        "shared among CDB$ROOT",
+        "PDBs"
+      ],
+      "rule": "shared among CDB$ROOT · PDBs ⇒ PMON · LGWR · dictionary",
+      "anchor": "shared among CDB$ROOT · PDBs ⇒ PMON · LGWR · dictionary — for the common Oracle-supplied dictionary metadata housed in CDB$ROOT.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -3574,12 +4029,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "pull backup sets from the target database instance",
-        "connection to an auxiliary instance is always required",
-        "subset of the target database can be duplicated",
-        "push copies to the auxiliary database instance"
+        "auxiliary",
+        "database can be duplicated"
       ],
-      "anchor": "active duplication using backup sets is pull-based."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Recovery Manager",
+        "RMAN"
+      ],
+      "rule": "Recovery Manager · RMAN ⇒ auxiliary · database can be duplicated",
+      "anchor": "Recovery Manager · RMAN ⇒ auxiliary · database can be duplicated — active duplication using backup sets is pull-based.",
+      "cluster_id": "083-rman-duplicate",
+      "cluster_title": "RMAN Duplication & Active Database Clone"
     }
   },
   {
@@ -3645,10 +4106,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "database to CDB$ROOT",
-        "the cloned PDB"
+        "cloned PDB",
+        "database to CDB$ROOT"
       ],
-      "anchor": "Option B and Option G are retained for the DBCA remote-clone workflow described here."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Assistant (DBCA) take",
+        "Database 19c"
+      ],
+      "rule": "Assistant (DBCA) take · Database 19c ⇒ cloned PDB · database to CDB$ROOT",
+      "anchor": "Assistant (DBCA) take · Database 19c ⇒ cloned PDB · database to CDB$ROOT — Option B and Option G are retained for the DBCA remote-clone workflow described here.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -3703,9 +4172,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "FLASHBACK DATABASE"
+        "DATABASE"
       ],
-      "anchor": "Option E is the appropriate flashback feature among the choices."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Flashback feature",
+        "owner truncated"
+      ],
+      "rule": "Flashback feature · owner truncated ⇒ DATABASE",
+      "anchor": "Flashback feature · owner truncated ⇒ DATABASE — Option E is the appropriate flashback feature among the choices.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -3764,9 +4241,16 @@
     "mnemonic": {
       "keywords": [
         "DBUA",
-        "part of a"
+        "container"
       ],
-      "anchor": "as the pre-upgrade-checking capability."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Upgrade Assistant"
+      ],
+      "rule": "Upgrade Assistant ⇒ DBUA · container",
+      "anchor": "Upgrade Assistant ⇒ DBUA · container — as the pre-upgrade-checking capability.",
+      "cluster_id": "083-upgrade-autoupgrade",
+      "cluster_title": "Oracle 19c Database Upgrades, AutoUpgrade & DBUA"
     }
   },
   {
@@ -3833,11 +4317,24 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "replication using GoldenGate",
-        "export and import",
-        "Data Pump transportable"
+        "replication",
+        "full database",
+        "Pump transportable"
       ],
-      "anchor": "The defensible general pair is Data Pump logical export/import (B) and user transportable tablespaces (C)."
+      "match_mode": "token",
+      "stem_triggers": [
+        "non-CDB. User-defined",
+        "11g"
+      ],
+      "rule": "non-CDB. User-defined · 11g ⇒ replication · full database · Pump transportable",
+      "anchor": "non-CDB. User-defined · 11g ⇒ replication · full database · Pump transportable — The defensible general pair is Data Pump logical export/import (B) and user transportable tablespaces (C).",
+      "cluster_id": "083-datapump-tts",
+      "cluster_title": "Data Pump, Transportable Tablespaces & External Tables",
+      "exclude_keywords": [
+        "PDB",
+        "DBMS_PDB",
+        "full transportable"
+      ]
     }
   },
   {
@@ -3899,11 +4396,21 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "can get backed up automatically as a binary copy",
-        "can be backed up manually as a binary copy",
-        "can be backed up manually as a trace file"
+        "get backed",
+        "can be backed up"
       ],
-      "anchor": "A control-file backup preserves database structure and repository metadata needed to locate data files, online redo, and backups."
+      "match_mode": "token",
+      "stem_triggers": [
+        "backing up"
+      ],
+      "rule": "backing up ⇒ get backed · can be backed up",
+      "anchor": "backing up ⇒ get backed · can be backed up — A control-file backup preserves database structure and repository metadata needed to locate data files, online redo, and backups.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE",
+      "exclude_keywords": [
+        "RMAN",
+        "cannot be backed up"
+      ]
     }
   },
   {
@@ -3964,10 +4471,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "DBMS_PDB.CHECK_PLUG_COMPATIBILITY",
+        "archive",
         "files in compressed"
       ],
-      "anchor": "A PDB archive is a portable package for moving a pluggable database."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDB archive"
+      ],
+      "rule": "PDB archive ⇒ archive · files in compressed",
+      "anchor": "PDB archive ⇒ archive · files in compressed — A PDB archive is a portable package for moving a pluggable database.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -4019,10 +4533,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "user to own",
-        "the Oracle Inventory"
+        "oinstall",
+        "system user"
       ],
-      "anchor": "A Grid Infrastructure installation needs an operating-system owner and a central Oracle inventory group."
+      "match_mode": "token",
+      "stem_triggers": [
+        "OUI",
+        "Universal Installer"
+      ],
+      "rule": "OUI · Universal Installer ⇒ oinstall · system user",
+      "anchor": "OUI · Universal Installer ⇒ oinstall · system user — A Grid Infrastructure installation needs an operating-system owner and a central Oracle inventory group.",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -4077,9 +4599,16 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "SQL statements to re-create the control file"
+        "SQL"
       ],
-      "anchor": "BACKUP CONTROLFILE TO TRACE writes a text trace containing SQL statements that can recreate the control file."
+      "match_mode": "token",
+      "stem_triggers": [
+        "command successfully"
+      ],
+      "rule": "command successfully ⇒ SQL",
+      "anchor": "command successfully ⇒ SQL — BACKUP CONTROLFILE TO TRACE writes a text trace containing SQL statements that can recreate the control file.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -4146,10 +4675,22 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "application root clone",
-        "be specified to"
+        "root clone",
+        "application name"
       ],
-      "anchor": "An application upgrade automatically clones the application root and identifies the application plus its old/new versions."
+      "match_mode": "token",
+      "stem_triggers": [
+        "application container",
+        "true about upgrading"
+      ],
+      "rule": "application container · true about upgrading ⇒ root clone · application name",
+      "anchor": "application container · true about upgrading ⇒ root clone · application name — An application upgrade automatically clones the application root and identifies the application plus its old/new versions.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs",
+      "exclude_keywords": [
+        "CDB$ROOT",
+        "PDBs remain"
+      ]
     }
   },
   {
@@ -4201,10 +4742,16 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Oracle Virtual Private Database (VPD)",
-        "grant access for an already registered database to a new virtual catalog owner"
+        "RMAN"
       ],
-      "anchor": "An RMAN Virtual Private Catalog (VPC) is a restricted view of the base recovery catalog."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RMAN virtual private"
+      ],
+      "rule": "RMAN virtual private ⇒ RMAN",
+      "anchor": "RMAN virtual private ⇒ RMAN — An RMAN Virtual Private Catalog (VPC) is a restricted view of the base recovery catalog.",
+      "cluster_id": "083-rman-catalog",
+      "cluster_title": "RMAN Recovery Catalog & Virtual Private Catalog"
     }
   },
   {
@@ -4260,10 +4807,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDB1 must be",
-        "files for PDB1"
+        "/u01/app/oracle/oradata/pdb1.xml",
+        "dropped from CDB1"
       ],
-      "anchor": "The unplug manifest records the source file paths at unplug time."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDB1 was unplugged",
+        "OMF-enabled"
+      ],
+      "rule": "PDB1 was unplugged · OMF-enabled ⇒ /u01/app/oracle/oradata/pdb1.xml · dropped from CDB1",
+      "anchor": "PDB1 was unplugged · OMF-enabled ⇒ /u01/app/oracle/oradata/pdb1.xml · dropped from CDB1 — The unplug manifest records the source file paths at unplug time.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -4334,7 +4889,15 @@
       "keywords": [
         "backup encryption"
       ],
-      "anchor": "A and D are the correct RMAN-native encryption choices."
+      "match_mode": "token",
+      "stem_triggers": [
+        "encryption",
+        "backup"
+      ],
+      "rule": "encryption · backup ⇒ backup encryption",
+      "anchor": "encryption · backup ⇒ backup encryption — A and D are the correct RMAN-native encryption choices.",
+      "cluster_id": "083-security-users",
+      "cluster_title": "Common/Local Users, Roles, Privileges & Auditing"
     }
   },
   {
@@ -4393,9 +4956,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "APP_PDB1"
+        "empty in APP_PDB1"
       ],
-      "anchor": "Changing `DEFAULT_SHARING` to `DATA` changes the default for eligible objects created later; it does not convert this existing table or move its rows."
+      "match_mode": "token",
+      "stem_triggers": [
+        "DEFAULT_SHARING is METADATA",
+        "1.0 of COMPANYAPP"
+      ],
+      "rule": "DEFAULT_SHARING is METADATA · 1.0 of COMPANYAPP ⇒ empty in APP_PDB1",
+      "anchor": "DEFAULT_SHARING is METADATA · 1.0 of COMPANYAPP ⇒ empty in APP_PDB1 — Core concept: metadata links and application synchronization.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -4447,10 +5018,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDBs in an",
-        "TSDP policies are"
+        "TSDP policies",
+        "Unified auditing"
       ],
-      "anchor": "Application security features do not all have identical propagation rules."
+      "match_mode": "token",
+      "stem_triggers": [
+        "auditing capabilities",
+        "Oracle security"
+      ],
+      "rule": "auditing capabilities · Oracle security ⇒ TSDP policies · Unified auditing",
+      "anchor": "auditing capabilities · Oracle security ⇒ TSDP policies · Unified auditing — Application security features do not all have identical propagation rules.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -4507,7 +5086,15 @@
       "keywords": [
         "flashback database"
       ],
-      "anchor": "A restore and recover is a media-recovery path that requires restore/recovery steps and may require RESETLOGS; it is not the single-command flashback method."
+      "match_mode": "token",
+      "stem_triggers": [
+        "UNDO RETENTION GUARANTEE",
+        "Multiple undesired"
+      ],
+      "rule": "UNDO RETENTION GUARANTEE · Multiple undesired ⇒ flashback database",
+      "anchor": "UNDO RETENTION GUARANTEE · Multiple undesired ⇒ flashback database — FLASHBACK DATABASE can rewind the CDB, including its PDB data, to a selected earlier point in a single database-level operation...",
+      "cluster_id": "083-flashback",
+      "cluster_title": "Flashback Technologies (Table, Drop, Database, Query)"
     }
   },
   {
@@ -4558,9 +5145,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "are managed by"
+        "AMM"
       ],
-      "anchor": "B and C misstate the SGA/PGA management modes; AMM, rather than manually managed SGA or PGA, controls the overall allocation."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SGA",
+        "PGA"
+      ],
+      "rule": "SGA · PGA ⇒ AMM",
+      "anchor": "SGA · PGA ⇒ AMM — MEMORY_TARGET is nonzero, enabling Automatic Memory Management (AMM), which lets Oracle redistribute memory between the SGA and...",
+      "cluster_id": "083-memory-advisors",
+      "cluster_title": "Memory Management (SGA/PGA/UGA), Pools & Advisors"
     }
   },
   {
@@ -4616,10 +5211,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "to CDB$ROOT in",
+        "database to CDB$ROOT",
         "opening the cloned"
       ],
-      "anchor": "The Oracle 19c DBCA example supplies the remote CDB connection string and the remote PDB name separately, consistent with this root-level connection."
+      "match_mode": "token",
+      "stem_triggers": [
+        "DBCA",
+        "Oracle 19c"
+      ],
+      "rule": "DBCA · Oracle 19c ⇒ database to CDB$ROOT · opening the cloned",
+      "anchor": "DBCA · Oracle 19c ⇒ database to CDB$ROOT · opening the cloned — The correct choices are B and C.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -4671,10 +5274,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "100% of DB",
-        "after each AWR"
+        "AWR",
+        "ADDM"
       ],
-      "anchor": "ADDM analyzes AWR snapshots automatically, normally comparing the latest two snapshot intervals."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Diagnostic Monitor",
+        "Automatic Database"
+      ],
+      "rule": "Diagnostic Monitor · Automatic Database ⇒ AWR · ADDM",
+      "anchor": "Diagnostic Monitor · Automatic Database ⇒ AWR · ADDM — ADDM analyzes AWR snapshots automatically, normally comparing the latest two snapshot intervals.",
+      "cluster_id": "083-awr-addm-alerts",
+      "cluster_title": "AWR, ADDM, Metrics, Baselines & Server-Generated Alerts"
     }
   },
   {
@@ -4733,7 +5344,15 @@
       "keywords": [
         "transport data"
       ],
-      "anchor": "Administrators provision the PDB first, then import into it."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Data Pump",
+        "multitenant environment"
+      ],
+      "rule": "Data Pump · multitenant environment ⇒ transport data",
+      "anchor": "Data Pump · multitenant environment ⇒ transport data — Data Pump is a logical export/import tool, so it can move logical data from a PDB to a non-CDB, between PDBs, and from a non-CD...",
+      "cluster_id": "083-datapump-tts",
+      "cluster_title": "Data Pump, Transportable Tablespaces & External Tables"
     }
   },
   {
@@ -4791,11 +5410,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "groups OSASM and OSDBA be assigned as secondary groups",
-        "creates one disk group during installation",
-        "includes both Oracle Restart and Oracle Automatic Storage Management"
+        "OSASM",
+        "Restart",
+        "disk group"
       ],
-      "anchor": "Oracle Grid Infrastructure for a standalone server includes Oracle Restart and Oracle ASM (F)."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Standalone Server",
+        "Grid Infrastructure"
+      ],
+      "rule": "Standalone Server · Grid Infrastructure ⇒ OSASM · Restart · disk group",
+      "anchor": "Standalone Server · Grid Infrastructure ⇒ OSASM · Restart · disk group — D, E, and F are the keyed answers.",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation",
+      "exclude_keywords": [
+        "ORACLE_BASE",
+        "manage Automatic"
+      ]
     }
   },
   {
@@ -4851,10 +5482,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "created in CDB$ROOT",
-        "created in an"
+        "root",
+        "CDB$ROOT"
       ],
-      "anchor": "B and D are correct: a lockdown profile can be created in an application root or in CDB$ROOT, then applied at an allowed scope."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Lockdown profiles",
+        "CDB"
+      ],
+      "rule": "Lockdown profiles · CDB ⇒ root · CDB$ROOT",
+      "anchor": "Lockdown profiles · CDB ⇒ root · CDB$ROOT — a lockdown profile can be created in an application root or in CDB$ROOT, then applied at an allowed scope.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -4922,9 +5561,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "be converted on"
+        "Data files"
       ],
-      "anchor": "B and C are the unambiguous cross-platform CONVERT DATABASE choices: the conversion work can run on the source or be generated for execution on the destination."
+      "match_mode": "token",
+      "stem_triggers": [
+        "image copies",
+        "transporting databases"
+      ],
+      "rule": "image copies · transporting databases ⇒ Data files",
+      "anchor": "image copies · transporting databases ⇒ Data files — B and C are the unambiguous cross-platform CONVERT DATABASE choices: the conversion work can run on the source or be generated...",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -4976,10 +5623,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "image that can be distributed across multiple servers",
-        "software-only Oracle Database installation and then running the roohctl -enable script"
+        "software-only",
+        "multiple servers"
       ],
-      "anchor": "E is the supported enablement path: install database software in software-only mode, then use roohctl -enable."
+      "match_mode": "token",
+      "stem_triggers": [
+        "read-only",
+        "Oracle home"
+      ],
+      "rule": "read-only · Oracle home ⇒ software-only · multiple servers",
+      "anchor": "read-only · Oracle home ⇒ software-only · multiple servers — A read-only Oracle home keeps the software image unmodified and relocates writable configuration and log data outside the home,...",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -5040,10 +5695,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "CROSSCHECK BACKUP OF ARCHIVELOG ALL",
-        "LIST EXPIRED"
+        "BACKUP",
+        "EXPIRED"
       ],
-      "anchor": "CROSSCHECK compares RMAN repository records with actual backup pieces."
+      "match_mode": "token",
+      "stem_triggers": [
+        "archived log",
+        "accidentally deleted"
+      ],
+      "rule": "archived log · accidentally deleted ⇒ BACKUP · EXPIRED",
+      "anchor": "archived log · accidentally deleted ⇒ BACKUP · EXPIRED — CROSSCHECK compares RMAN repository records with actual backup pieces.",
+      "cluster_id": "083-rman-catalog",
+      "cluster_title": "RMAN Recovery Catalog & Virtual Private Catalog"
     }
   },
   {
@@ -5109,11 +5772,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Oracle Application Express configuration should be updated",
-        "recovery catalog must be upgraded manually",
-        "TNSNAMES.ORA entries must be updated"
+        "RMAN",
+        "TNSNAMES.ORA",
+        "Oracle Database"
       ],
-      "anchor": "The stem mixes DBUA and manual-upgrade contexts, so that third choice needs a qualification."
+      "match_mode": "token",
+      "stem_triggers": [
+        "post-upgrade activities",
+        "Upgrade Assistant"
+      ],
+      "rule": "post-upgrade activities · Upgrade Assistant ⇒ RMAN · TNSNAMES.ORA · Oracle Database",
+      "anchor": "post-upgrade activities · Upgrade Assistant ⇒ RMAN · TNSNAMES.ORA · Oracle Database — A and C are the clear post-upgrade administration topics, and E is the intended third choice only when read as migrating/review...",
+      "cluster_id": "083-rman-catalog",
+      "cluster_title": "RMAN Recovery Catalog & Virtual Private Catalog",
+      "exclude_keywords": [
+        "PL/SQL",
+        "utlrp.sql"
+      ]
     }
   },
   {
@@ -5183,12 +5858,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "each time the SPFILE is backed up manually",
-        "whenever an RMAN backup is successfully recorded in the catalog",
-        "whenever a new tablespace is created",
-        "SPFILE) is automatically backed up each time the control file is backed up"
+        "SPFILE",
+        "RMAN",
+        "tablespace is created"
       ],
-      "anchor": "With CONTROLFILE AUTOBACKUP enabled, A, B, E and F are true under the stated feature's normal prerequisites."
+      "match_mode": "token",
+      "stem_triggers": [
+        "CONTROLFILE AUTOBACKUP",
+        "true about configuring"
+      ],
+      "rule": "CONTROLFILE AUTOBACKUP · true about configuring ⇒ SPFILE · RMAN · tablespace is created",
+      "anchor": "CONTROLFILE AUTOBACKUP · true about configuring ⇒ SPFILE · RMAN · tablespace is created — With CONTROLFILE AUTOBACKUP enabled, A, B, E and F are true under the stated feature's normal prerequisites.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE",
+      "exclude_keywords": [
+        "FRA",
+        "table is created"
+      ]
     }
   },
   {
@@ -5287,11 +5973,23 @@
     ],
     "mnemonic": {
       "keywords": [
+        "auxiliary",
         "CDB$ROOT",
-        "at a time",
-        "must be the"
+        "one PDB"
       ],
-      "anchor": "B,E,F is the supported Oracle 19c existing-CDB duplication answer."
+      "match_mode": "token",
+      "stem_triggers": [
+        "CDB with RMAN",
+        "cloning databases"
+      ],
+      "rule": "CDB with RMAN · cloning databases ⇒ auxiliary · CDB$ROOT · one PDB",
+      "anchor": "CDB with RMAN · cloning databases ⇒ auxiliary · CDB$ROOT · one PDB — B,E,F is the supported Oracle 19c existing-CDB duplication answer.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE",
+      "exclude_keywords": [
+        "non-CDB",
+        "PDBs"
+      ]
     }
   },
   {
@@ -5351,10 +6049,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDB snapshot can be a sparse copy",
-        "PDB snapshot can be a full copy"
+        "sparse",
+        "snapshot can be a full"
       ],
-      "anchor": "A PDB snapshot may be sparse when storage supports it or full otherwise, making B and E the keyed choices."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Oracle 19c",
+        "PDBs"
+      ],
+      "rule": "Oracle 19c · PDBs ⇒ sparse · snapshot can be a full",
+      "anchor": "Oracle 19c · PDBs ⇒ sparse · snapshot can be a full — A PDB snapshot may be sparse when storage supports it or full otherwise, making B and E the keyed choices.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -5404,9 +6110,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "the SQL Tuning"
+        "SQL Tuning"
       ],
-      "anchor": "SQL Tuning Advisor is the targeted tool for individual regressed statements SPA identifies (B)."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SQL statements",
+        "SPA"
+      ],
+      "rule": "SQL statements · SPA ⇒ SQL Tuning",
+      "anchor": "SQL statements · SPA ⇒ SQL Tuning — SQL Tuning Advisor is the targeted tool for individual regressed statements SPA identifies (B).",
+      "cluster_id": "083-sql-optimizer",
+      "cluster_title": "SQL Optimizer, Statistics Advisor, Plans & Globalization"
     }
   },
   {
@@ -5467,10 +6181,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "only to disk",
-        "be applied to"
+        "Binary",
+        "written only to disk"
       ],
-      "anchor": "BACKUP AS COPY creates an image copy, not an RMAN backup set."
+      "match_mode": "token",
+      "stem_triggers": [
+        "BACKUP AS COPY",
+        "restrictions apply"
+      ],
+      "rule": "BACKUP AS COPY · restrictions apply ⇒ Binary · written only to disk",
+      "anchor": "BACKUP AS COPY · restrictions apply ⇒ Binary · written only to disk — BACKUP AS COPY creates an image copy, not an RMAN backup set.",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -5533,9 +6255,17 @@
     "mnemonic": {
       "keywords": [
         "APP1_PDB2",
-        "to APP1_ROOT and"
+        "APP1_ROOT and APP1_PDB1"
       ],
-      "anchor": "USER1 is an application common user in APP1_ROOT and its application PDBs."
+      "match_mode": "token",
+      "stem_triggers": [
+        "APP1_PDB1 and APP1_PDB2",
+        "1.0 of APP1_USER_APP"
+      ],
+      "rule": "APP1_PDB1 and APP1_PDB2 · 1.0 of APP1_USER_APP ⇒ APP1_PDB2 · APP1_ROOT and APP1_PDB1",
+      "anchor": "APP1_PDB1 and APP1_PDB2 · 1.0 of APP1_USER_APP ⇒ APP1_PDB2 · APP1_ROOT and APP1_PDB1 — USER1 is an application common user in APP1_ROOT and its application PDBs.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -5597,10 +6327,21 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "archivelog mode",
-        "local UNDO mode"
+        "archivelog",
+        "local UNDO"
       ],
-      "anchor": "Online PDB relocation uses redo to synchronize the destination while the source remains available."
+      "match_mode": "token",
+      "stem_triggers": [
+        "CDB2 with near-zero",
+        "relocate PDB1"
+      ],
+      "rule": "CDB2 with near-zero · relocate PDB1 ⇒ archivelog · local UNDO",
+      "anchor": "CDB2 with near-zero · relocate PDB1 ⇒ archivelog · local UNDO — Online PDB relocation uses redo to synchronize the destination while the source remains available.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug",
+      "exclude_keywords": [
+        "shared"
+      ]
     }
   },
   {
@@ -5656,10 +6397,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "part of a",
-        "to a patched"
+        "patched Oracle",
+        "switch back"
       ],
-      "anchor": "RHP move database switches a database to another prepared Oracle home."
+      "match_mode": "token",
+      "stem_triggers": [
+        "two purposes",
+        "Examine this command"
+      ],
+      "rule": "two purposes · Examine this command ⇒ patched Oracle · switch back",
+      "anchor": "two purposes · Examine this command ⇒ patched Oracle · switch back — RHP move database switches a database to another prepared Oracle home.",
+      "cluster_id": "083-upgrade-autoupgrade",
+      "cluster_title": "Oracle 19c Database Upgrades, AutoUpgrade & DBUA"
     }
   },
   {
@@ -5722,11 +6471,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "can recover a",
-        "always uses an",
-        "recover tables owned by the SYSTEM"
+        "auxiliary",
+        "DDL",
+        "SYSTEM user"
       ],
-      "anchor": "RMAN table recovery uses an auxiliary instance to restore to a point in time and import the recovered table (G)."
+      "match_mode": "token",
+      "stem_triggers": [
+        "recovering tables",
+        "RMAN"
+      ],
+      "rule": "recovering tables · RMAN ⇒ auxiliary · DDL · SYSTEM user",
+      "anchor": "recovering tables · RMAN ⇒ auxiliary · DDL · SYSTEM user — RMAN table recovery uses an auxiliary instance to restore to a point in time and import the recovered table (G).",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -5777,9 +6534,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDB$SEED, PDB2, PDB1, PDB3"
+        "PDB2, PDB1, PDB3"
       ],
-      "anchor": "In a Multitenant container database upgrade using dbupgrade (catctl.pl), execution strictly follows these rules: 1."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDB1, PDB2, PDB3",
+        "PDB4"
+      ],
+      "rule": "PDB1, PDB2, PDB3 · PDB4 ⇒ PDB2, PDB1, PDB3",
+      "anchor": "PDB1, PDB2, PDB3 · PDB4 ⇒ PDB2, PDB1, PDB3 — In a Multitenant container database upgrade using dbupgrade (catctl.pl), execution strictly follows these rules: 1.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -5843,11 +6608,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "only a common user with the required privilege can create an undo tablespace in CDB&ROOT",
-        "automatically configured to use the default undo tablespace in CDB$ROOT",
-        "each existing PDB has to be reopened for the new undo mode to take effect"
+        "PDB",
+        "common user"
       ],
-      "anchor": "A,B,F are true in the intended shared-undo interpretation, so the count is corrected to three."
+      "match_mode": "token",
+      "stem_triggers": [
+        "LOCAL_UNDO_ENABLED property",
+        "CDB"
+      ],
+      "rule": "LOCAL_UNDO_ENABLED property · CDB ⇒ PDB · common user",
+      "anchor": "LOCAL_UNDO_ENABLED property · CDB ⇒ PDB · common user — A,B,F are true in the intended shared-undo interpretation, so the count is corrected to three.",
+      "cluster_id": "083-undo-redo-multitenant",
+      "cluster_title": "Local vs Shared UNDO & CDB Modes"
     }
   },
   {
@@ -5899,10 +6671,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "asynchronous disk I/O",
-        "level of RMAN multiplexing"
+        "RMAN",
+        "asynchronous"
       ],
-      "anchor": "The bottleneck is disk reading during compressed level 0 streaming to tape."
+      "match_mode": "token",
+      "stem_triggers": [
+        "bottleneck. FORCE LOGGING",
+        "SBT channel"
+      ],
+      "rule": "bottleneck. FORCE LOGGING · SBT channel ⇒ RMAN · asynchronous",
+      "anchor": "bottleneck. FORCE LOGGING · SBT channel ⇒ RMAN · asynchronous — The bottleneck is disk reading during compressed level 0 streaming to tape.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -5958,10 +6738,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "for each SQL",
-        "the impact of"
+        "response",
+        "SQL statement"
       ],
-      "anchor": "SPA predicts SQL workload impact from system changes (B) and compares before/after statistics for statements in its task (C)."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SPA",
+        "SQL Performance"
+      ],
+      "rule": "SPA · SQL Performance ⇒ response · SQL statement",
+      "anchor": "SPA · SQL Performance ⇒ response · SQL statement — SPA predicts SQL workload impact from system changes (B) and compares before/after statistics for statements in its task (C).",
+      "cluster_id": "083-sql-optimizer",
+      "cluster_title": "SQL Optimizer, Statistics Advisor, Plans & Globalization"
     }
   },
   {
@@ -6018,7 +6806,15 @@
       "keywords": [
         "V$SESSION_EVENT"
       ],
-      "anchor": "V$SESSION_EVENT accumulates wait statistics by session and event, including events waited on earlier (A)."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "I/O activity",
+        "view displays"
+      ],
+      "rule": "I/O activity · view displays ⇒ V$SESSION_EVENT",
+      "anchor": "I/O activity · view displays ⇒ V$SESSION_EVENT — V$SESSION_EVENT accumulates wait statistics by session and event, including events waited on earlier (A).",
+      "cluster_id": "083-awr-addm-alerts",
+      "cluster_title": "AWR, ADDM, Metrics, Baselines & Server-Generated Alerts"
     }
   },
   {
@@ -6074,10 +6870,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "only in CDB$ROOT",
-        "DBMS_STATS.GATHER_DATABASE_STATS while connected to a"
+        "read/write",
+        "only in CDB$ROOT"
       ],
-      "anchor": "DBMS_STATS.GATHER_DATABASE_STATS follows current-container scope."
+      "match_mode": "token",
+      "stem_triggers": [
+        "gathering optimizer"
+      ],
+      "rule": "gathering optimizer ⇒ read/write · only in CDB$ROOT",
+      "anchor": "gathering optimizer ⇒ read/write · only in CDB$ROOT — DBMS_STATS.GATHER_DATABASE_STATS follows current-container scope.",
+      "cluster_id": "083-sql-optimizer",
+      "cluster_title": "SQL Optimizer, Statistics Advisor, Plans & Globalization"
     }
   },
   {
@@ -6134,10 +6937,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDB3 can use",
-        "be unable to"
+        "statements in parallel",
+        "all available parallel"
       ],
-      "anchor": "PDB3 has no explicit PARALLEL_SERVER_LIMIT and can use all available parallel processes at times (B)."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Examine this output"
+      ],
+      "rule": "Examine this output ⇒ statements in parallel · all available parallel",
+      "anchor": "Examine this output ⇒ statements in parallel · all available parallel — PDB3 has no explicit PARALLEL_SERVER_LIMIT and can use all available parallel processes at times (B).",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -6194,10 +7004,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "orainstRoot.sh can be executed automatically",
-        "root password cannot be specified in a response file"
+        "orainstRoot.sh",
+        "root password"
       ],
-      "anchor": "Installer automation can run orainstRoot.sh using root or sudo credentials (A)."
+      "match_mode": "token",
+      "stem_triggers": [
+        "scripts starting",
+        "operating system"
+      ],
+      "rule": "scripts starting · operating system ⇒ orainstRoot.sh · root password",
+      "anchor": "scripts starting · operating system ⇒ orainstRoot.sh · root password — Installer automation can run orainstRoot.sh using root or sudo credentials (A).",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -6252,9 +7070,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Memory Advisor for the shared pool"
+        "shared"
       ],
-      "anchor": "Hard parses can indicate shared-pool pressure because Oracle repeatedly locates or creates cursor structures."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Shared Memory",
+        "SQL statements"
+      ],
+      "rule": "Shared Memory · SQL statements ⇒ shared",
+      "anchor": "Shared Memory · SQL statements ⇒ shared — Hard parses can indicate shared-pool pressure because Oracle repeatedly locates or creates cursor structures.",
+      "cluster_id": "083-memory-advisors",
+      "cluster_title": "Memory Management (SGA/PGA/UGA), Pools & Advisors"
     }
   },
   {
@@ -6306,10 +7132,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "DB_FLASHBACK_RETENTION_TARGET is set",
-        "in DB_FLASHBACK_RETENTION_TARGET before"
+        "purged when DB_FLASHBACK_RETENTION_TARGET",
+        "DB_FLASHBACK_RETENTION_TARGET before there is space"
       ],
-      "anchor": "A is true: when the target is lowered, logs older than the new target become eligible for removal."
+      "match_mode": "token",
+      "stem_triggers": [
+        "flashback features",
+        "Database 19c"
+      ],
+      "rule": "flashback features ⇒ purged when DB_FLASHBACK_RETENTION_TARGET · DB_FLASHBACK_RETENTION_TARGET before there is space",
+      "anchor": "flashback features ⇒ purged when DB_FLASHBACK_RETENTION_TARGET · DB_FLASHBACK_RETENTION_TARGET before there is space — Flashback Database uses flashback logs in the fast recovery area (FRA) to rewind data files, while DB_FLASHBACK_RETENTION_TARGE...",
+      "cluster_id": "083-flashback",
+      "cluster_title": "Flashback Technologies (Table, Drop, Database, Query)"
     }
   },
   {
@@ -6369,9 +7203,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "24 can be recovered"
+        "CDB$ROOT",
+        "PDB2 is opened"
       ],
-      "anchor": "This is recovery of a PDB SYSTEM data file, not loss of CDB$ROOT's SYSTEM tablespace."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDBs result",
+        "instance restart"
+      ],
+      "rule": "PDBs result · instance restart ⇒ CDB$ROOT · PDB2 is opened",
+      "anchor": "PDBs result · instance restart ⇒ CDB$ROOT · PDB2 is opened — This is recovery of a PDB SYSTEM data file, not loss of CDB$ROOT's SYSTEM tablespace.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -6436,9 +7279,16 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "to disk can"
+        "written to disk"
       ],
-      "anchor": "A duplexed backup set has multiple identical copies of each backup piece, normally created during the backup operation; it is not a general tape-copy feature."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RMAN duplexed backup"
+      ],
+      "rule": "RMAN duplexed backup ⇒ written to disk",
+      "anchor": "RMAN duplexed backup ⇒ written to disk — A duplexed backup set has multiple identical copies of each backup piece, normally created during the backup operation; it is n...",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -6509,11 +7359,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "V$RMAN_CONFIGURATION",
         "FRA",
-        "stored in the"
+        "V$RMAN_CONFIGURATION",
+        "control file"
       ],
-      "anchor": "C: when the FRA needs space, Oracle may automatically remove eligible obsolete files, subject to retention and file dependencies."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RMAN persistent",
+        "settings, administration"
+      ],
+      "rule": "RMAN persistent · settings, administration ⇒ FRA · V$RMAN_CONFIGURATION · control file",
+      "anchor": "RMAN persistent · settings, administration ⇒ FRA · V$RMAN_CONFIGURATION · control file — A: RMAN CONFIGURE settings for a target are stored in its control file; a recovery catalog can also hold repository metadata, b...",
+      "cluster_id": "083-rman-archival-fra",
+      "cluster_title": "RMAN Archival Backups, Retention, Crosscheck & FRA"
     }
   },
   {
@@ -6575,10 +7433,18 @@
     "original_text": "For which two requirements can you use the USER_TABLESPACE clause with the CREATE PLUGGABLE DATABASE command? (Choose two.)",
     "mnemonic": {
       "keywords": [
-        "specify the list of user",
-        "SYSTEM, SYSAUX"
+        "SYSTEM",
+        "non-CDB"
       ],
-      "anchor": "B describes excluding user tablespaces so that only core tablespaces remain."
+      "match_mode": "token",
+      "stem_triggers": [
+        "CREATE PLUGGABLE DATABASE",
+        "USER_TABLESPACES clause"
+      ],
+      "rule": "CREATE PLUGGABLE DATABASE · USER_TABLESPACES clause ⇒ SYSTEM · non-CDB",
+      "anchor": "CREATE PLUGGABLE DATABASE · USER_TABLESPACES clause ⇒ SYSTEM · non-CDB — B and D are the valid uses.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -6645,10 +7511,18 @@
     "mnemonic": {
       "keywords": [
         "DBMS_STATS",
-        "to improve the",
-        "every night by"
+        "runs automatically",
+        "recommend changes"
       ],
-      "anchor": "Optimizer Statistics Advisor is implemented through DBMS_STATS, and its task evaluates statistics collection practices against Oracle recommendations."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Statistics Advisor",
+        "true about Optimizer"
+      ],
+      "rule": "Statistics Advisor · true about Optimizer ⇒ DBMS_STATS · runs automatically · recommend changes",
+      "anchor": "Statistics Advisor · true about Optimizer ⇒ DBMS_STATS · runs automatically · recommend changes — Optimizer Statistics Advisor is implemented through DBMS_STATS, and its task evaluates statistics collection practices against...",
+      "cluster_id": "083-sql-optimizer",
+      "cluster_title": "SQL Optimizer, Statistics Advisor, Plans & Globalization"
     }
   },
   {
@@ -6701,9 +7575,16 @@
     "mnemonic": {
       "keywords": [
         "not in the current FRA",
-        "Oracle recovery files in the current FRA that have not been backed up already"
+        "recovery files in the current FRA"
       ],
-      "anchor": "It is not a command to back up every file indiscriminately: already-backed-up files are excluded according to RMAN selection rules, so D is too broad."
+      "match_mode": "token",
+      "stem_triggers": [
+        "issued this command"
+      ],
+      "rule": "issued this command ⇒ not in the current FRA · recovery files in the current FRA",
+      "anchor": "issued this command ⇒ not in the current FRA · recovery files in the current FRA — BACKUP RECOVERY FILES selects Oracle recovery-related files that have not already been backed up, including eligible files outs...",
+      "cluster_id": "083-rman-archival-fra",
+      "cluster_title": "RMAN Archival Backups, Retention, Crosscheck & FRA"
     }
   },
   {
@@ -6764,10 +7645,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "stop once agreed",
-        "model should be"
+        "time model",
+        "once agreed"
       ],
-      "anchor": "A is therefore the evidence-based starting point."
+      "match_mode": "token",
+      "stem_triggers": [
+        "database methodology"
+      ],
+      "rule": "database methodology ⇒ time model · once agreed",
+      "anchor": "database methodology ⇒ time model · once agreed — Oracle's performance method uses the time model, especially DB time and its breakdown, to find where sessions spend time and id...",
+      "cluster_id": "083-awr-addm-alerts",
+      "cluster_title": "AWR, ADDM, Metrics, Baselines & Server-Generated Alerts"
     }
   },
   {
@@ -6830,11 +7718,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "when using synchronous I/O.",
-        "noticeably less than an actual backup",
-        "then read I/O is a likely bottleneck"
+        "likely bottleneck",
+        "using synchronous"
       ],
-      "anchor": "If validate is much faster than backup, destination writing is a likely bottleneck (C)."
+      "match_mode": "token",
+      "stem_triggers": [
+        "FRA",
+        "performance bottleneck"
+      ],
+      "rule": "FRA · performance bottleneck ⇒ likely bottleneck · using synchronous",
+      "anchor": "FRA · performance bottleneck ⇒ likely bottleneck · using synchronous — BACKUP VALIDATE reads and checks source files without writing a normal backup set, so comparing its duration with a real backup...",
+      "cluster_id": "083-rman-archival-fra",
+      "cluster_title": "RMAN Archival Backups, Retention, Crosscheck & FRA"
     }
   },
   {
@@ -6896,10 +7791,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "on USER1.EMP remain",
-        "on USER2.DEPT fails"
+        "parent",
+        "USER1.EMP remain"
       ],
-      "anchor": "ALTER SESSION SET CONTAINER changes the current container for the session; it does not commit or roll back the existing transaction."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SYS executes",
+        "USER1.EMP"
+      ],
+      "rule": "SYS executes · USER1.EMP ⇒ parent · USER1.EMP remain",
+      "anchor": "SYS executes · USER1.EMP ⇒ parent · USER1.EMP remain — ALTER SESSION SET CONTAINER changes the current container for the session; it does not commit or roll back the existing transac...",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -6950,9 +7853,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDB$SEED, and PDB1"
+        "PDB1 only"
       ],
-      "anchor": "fixup scripts are produced for CDB1 (the root), PDB$SEED, and PDB1, which are open in the stated configuration."
+      "match_mode": "token",
+      "stem_triggers": [
+        "READ WRITE",
+        "PDB$SEED, PDB1"
+      ],
+      "rule": "READ WRITE · PDB$SEED, PDB1 ⇒ PDB1 only",
+      "anchor": "READ WRITE · PDB$SEED, PDB1 ⇒ PDB1 only — fixup scripts are produced for CDB1 (the root), PDB$SEED, and PDB1, which are open in the stated configuration.",
+      "cluster_id": "083-upgrade-autoupgrade",
+      "cluster_title": "Oracle 19c Database Upgrades, AutoUpgrade & DBUA"
     }
   },
   {
@@ -7012,10 +7923,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "FLASHBACK DROP can undrop an index",
-        "FLASHBACK DATABASE command, it is sometimes rolled forward using redo logs"
+        "logs",
+        "DROP"
       ],
-      "anchor": "FLASHBACK DROP uses the recycle bin to restore a dropped table and can restore its dependent indexes along with it, so D is true."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Flashback features"
+      ],
+      "rule": "Flashback features ⇒ logs · DROP",
+      "anchor": "Flashback features ⇒ logs · DROP — FLASHBACK DROP uses the recycle bin to restore a dropped table and can restore its dependent indexes along with it, so D is true.",
+      "cluster_id": "083-flashback",
+      "cluster_title": "Flashback Technologies (Table, Drop, Database, Query)"
     }
   },
   {
@@ -7082,11 +8000,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "old version of the application installed after cloning completes",
-        "up-to-date version of the application installed after cloning completes",
-        "not required in an application container"
+        "seed PDB",
+        "required in an application container"
       ],
-      "anchor": "An application seed is optional, so G is true; an application container can exist without one."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDB",
+        "application seed"
+      ],
+      "rule": "PDB · application seed ⇒ seed PDB · required in an application container",
+      "anchor": "PDB · application seed ⇒ seed PDB · required in an application container — An application seed is optional, so G is true; an application container can exist without one.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -7142,10 +8067,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "in PDB1 have",
-        "PDB1 is closed"
+        "PDB1 is closed",
+        "transactions in PDB1"
       ],
-      "anchor": "SHUTDOWN IMMEDIATE issued while the session's current container is PDB1 shuts down that PDB, not the entire CDB."
+      "match_mode": "token",
+      "stem_triggers": [
+        "READ WRITE",
+        "PDB1 and PDB2"
+      ],
+      "rule": "READ WRITE · PDB1 and PDB2 ⇒ PDB1 is closed · transactions in PDB1",
+      "anchor": "READ WRITE · PDB1 and PDB2 ⇒ PDB1 is closed · transactions in PDB1 — SHUTDOWN IMMEDIATE issued while the session's current container is PDB1 shuts down that PDB, not the entire CDB.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -7207,10 +8140,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "the buffer cache",
-        "By default, AWR"
+        "cache",
+        "default, AWR"
       ],
-      "anchor": "MMON creates AWR snapshots at a one-hour default interval, so C's 30-minute value is incorrect."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Monitor (MMON) background",
+        "Repository (AWR), Automatic"
+      ],
+      "rule": "Monitor (MMON) background · Repository (AWR), Automatic ⇒ cache · default, AWR",
+      "anchor": "Monitor (MMON) background · Repository (AWR), Automatic ⇒ cache · default, AWR — ADDM analyzes AWR data and can recommend either reducing or increasing the buffer cache when its analysis indicates a different...",
+      "cluster_id": "083-awr-addm-alerts",
+      "cluster_title": "AWR, ADDM, Metrics, Baselines & Server-Generated Alerts"
     }
   },
   {
@@ -7278,10 +8219,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "FLASHBACK drop requires that the RECYCLEBIN",
-        "FLASHBACK version query requires undo"
+        "version query requires undo",
+        "drop requires that the RECYCLEBIN"
       ],
-      "anchor": "The defensible intended pair is B and F, with an important timing qualification for B."
+      "match_mode": "token",
+      "stem_triggers": [
+        "FLASHBACK operations",
+        "requirements for various"
+      ],
+      "rule": "FLASHBACK operations ⇒ version query requires undo · drop requires that the RECYCLEBIN",
+      "anchor": "FLASHBACK operations ⇒ version query requires undo · drop requires that the RECYCLEBIN — The defensible intended pair is B and F, with an important timing qualification for B.",
+      "cluster_id": "083-flashback",
+      "cluster_title": "Flashback Technologies (Table, Drop, Database, Query)"
     }
   },
   {
@@ -7344,11 +8293,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "CREATE_FILE_DEST clause to the statement",
-        "Set only the PDB_FILE_NAME_CONVERT parameter",
-        "Enable only OMF"
+        "CREATE_FILE_DEST",
+        "only OMF",
+        "only the PDB_FILE_NAME_CONVERT"
       ],
-      "anchor": "B, C and E are the intended independent file-placement mechanisms."
+      "match_mode": "token",
+      "stem_triggers": [
+        "CDB2",
+        "PDB2 in container"
+      ],
+      "rule": "CDB2 · PDB2 in container ⇒ CREATE_FILE_DEST · only OMF · only the PDB_FILE_NAME_CONVERT",
+      "anchor": "CDB2 · PDB2 in container ⇒ CREATE_FILE_DEST · only OMF · only the PDB_FILE_NAME_CONVERT — CREATE_FILE_DEST supplies a destination for Oracle-managed PDB files; PDB_FILE_NAME_CONVERT supplies a source/destination conve...",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug",
+      "exclude_keywords": [
+        "FILE_NAME_CONVERT",
+        "enable OMF"
+      ]
     }
   },
   {
@@ -7409,10 +8370,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "up as that",
+        "bottom up",
         "log file only"
       ],
-      "anchor": "Thus C reverses the useful diagnostic order."
+      "match_mode": "token",
+      "stem_triggers": [
+        "diagnostic message",
+        "Recovery Manager"
+      ],
+      "rule": "diagnostic message · Recovery Manager ⇒ bottom up · log file only",
+      "anchor": "diagnostic message · Recovery Manager ⇒ bottom up · log file only — RMAN error stacks should be read from the bottom upward: the lowest-level message is usually the original failure, while higher...",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -7474,11 +8443,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "increase the Large Pool size by reducing the Shared Pool size",
-        "increase the System Global Area size by reducing the Program Global Area size",
-        "Decision Support Systems"
+        "Shared Pool",
+        "Line Transaction",
+        "increase the System"
       ],
-      "anchor": "Automatic Memory Management manages both SGA and PGA through MEMORY_TARGET, allowing memory to shift between them, so B is true."
+      "match_mode": "token",
+      "stem_triggers": [
+        "managing memory"
+      ],
+      "rule": "managing memory ⇒ Shared Pool · Line Transaction · increase the System",
+      "anchor": "managing memory ⇒ Shared Pool · Line Transaction · increase the System — With Automatic Shared Memory Management, Oracle can resize SGA components dynamically; it may enlarge the large pool by reducin...",
+      "cluster_id": "083-memory-advisors",
+      "cluster_title": "Memory Management (SGA/PGA/UGA), Pools & Advisors",
+      "exclude_keywords": [
+        "restart",
+        "physical memory",
+        "reducing the System"
+      ]
     }
   },
   {
@@ -7541,11 +8522,22 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "after losing all copies of the control file",
-        "after losing an archived log from before the most recent backup",
-        "after losing the SYSTEM tablespace"
+        "SYSTEM",
+        "control file",
+        "before the most recent backup"
       ],
-      "anchor": "B, D and E describe scenarios in which complete recovery is possible, subject to the normal backup, metadata and redo requirements."
+      "match_mode": "token",
+      "stem_triggers": [
+        "backup to trace",
+        "ARCHIVELOG mode"
+      ],
+      "rule": "backup to trace · ARCHIVELOG mode ⇒ SYSTEM · control file · before the most recent backup",
+      "anchor": "backup to trace · ARCHIVELOG mode ⇒ SYSTEM · control file · before the most recent backup — B, D and E describe scenarios in which complete recovery is possible, subject to the normal backup, metadata and redo requireme...",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE",
+      "exclude_keywords": [
+        "after the most recent backup"
+      ]
     }
   },
   {
@@ -7603,9 +8595,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "database must be"
+        "MOUNT",
+        "ARCHIVELOG",
+        "RESETLOGS"
       ],
-      "anchor": "Core idea: Database point-in-time recovery (DBPITR) restores a database backup and applies redo only up to a chosen target."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Point-in-Time"
+      ],
+      "rule": "Point-in-Time ⇒ MOUNT · ARCHIVELOG · RESETLOGS",
+      "anchor": "Point-in-Time ⇒ MOUNT · ARCHIVELOG · RESETLOGS — Core idea: Database point-in-time recovery (DBPITR) restores a database backup and applies redo only up to a chosen target.",
+      "cluster_id": "083-undo-redo-multitenant",
+      "cluster_title": "Local vs Shared UNDO & CDB Modes"
     }
   },
   {
@@ -7668,10 +8669,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "It checks each",
-        "It can recommend"
+        "checks each query",
+        "semantic changes"
       ],
-      "anchor": "The correct choices are A, B and D."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SQL Tuning Advisor"
+      ],
+      "rule": "SQL Tuning Advisor ⇒ checks each query · semantic changes",
+      "anchor": "SQL Tuning Advisor ⇒ checks each query · semantic changes — The correct choices are A, B and D.",
+      "cluster_id": "083-sql-optimizer",
+      "cluster_title": "SQL Optimizer, Statistics Advisor, Plans & Globalization"
     }
   },
   {
@@ -7723,10 +8731,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "CDB$ROOT",
-        "RMAN DUPLICATE"
+        "PDBs",
+        "CDB$ROOT"
       ],
-      "anchor": "Core idea: RMAN PDB duplication creates PDB copies inside a valid destination CDB."
+      "match_mode": "token",
+      "stem_triggers": [
+        "duplicating pluggable",
+        "RMAN"
+      ],
+      "rule": "duplicating pluggable · RMAN ⇒ PDBs · CDB$ROOT",
+      "anchor": "duplicating pluggable · RMAN ⇒ PDBs · CDB$ROOT — Core idea: RMAN PDB duplication creates PDB copies inside a valid destination CDB.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -7784,11 +8800,22 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "deploy Oracle Database homes",
-        "deploy Grid Infrastructure homes, including Oracle Restart",
-        "Oracle Grid Infrastructure service"
+        "Grid Infrastructure",
+        "deploy Oracle"
       ],
-      "anchor": "Core idea: Rapid Home Provisioning (RHP) centrally provisions and manages Oracle software images."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RHP",
+        "Home Provisioning"
+      ],
+      "rule": "RHP · Home Provisioning ⇒ Grid Infrastructure · deploy Oracle",
+      "anchor": "RHP · Home Provisioning ⇒ Grid Infrastructure · deploy Oracle — Core idea: Rapid Home Provisioning (RHP) centrally provisions and manages Oracle software images.",
+      "cluster_id": "083-upgrade-autoupgrade",
+      "cluster_title": "Oracle 19c Database Upgrades, AutoUpgrade & DBUA",
+      "exclude_keywords": [
+        "provision",
+        "Database service"
+      ]
     }
   },
   {
@@ -7856,11 +8883,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "C##_APP_USER1 can be created",
-        "APP1_ROOT",
-        "APP1_USER1 can be created in PDB1"
+        "PDB",
+        "PDB1",
+        "C##_APP_USER1"
       ],
-      "anchor": "A, C and D are true with the supplied names and COMMON_USER_PREFIX=C##."
+      "match_mode": "token",
+      "stem_triggers": [
+        "COMMON_USER_PREFIX",
+        "PDB contained"
+      ],
+      "rule": "COMMON_USER_PREFIX · PDB contained ⇒ PDB · PDB1 · C##_APP_USER1",
+      "anchor": "COMMON_USER_PREFIX · PDB contained ⇒ PDB · PDB1 · C##_APP_USER1 — A, C and D are true with the supplied names and COMMON_USER_PREFIX=C##.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -7912,10 +8947,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "the physical data",
-        "of storage arrays"
+        "physical data",
+        "storage arrays"
       ],
-      "anchor": "Core idea: Performance planning includes logical design and the physical path by which the database stores and reads data."
+      "match_mode": "token",
+      "stem_triggers": [
+        "considered or implemented",
+        "performance planning"
+      ],
+      "rule": "considered or implemented · performance planning ⇒ physical data · storage arrays",
+      "anchor": "considered or implemented · performance planning ⇒ physical data · storage arrays — Core idea: Performance planning includes logical design and the physical path by which the database stores and reads data.",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -7974,10 +9017,18 @@
     "mnemonic": {
       "keywords": [
         "OSDBA",
-        "creating the oracle",
-        "creating the oraInventory"
+        "oinstall",
+        "oracle OS"
       ],
-      "anchor": "Core idea: The Oracle Linux preinstallation RPM prepares common operating-system prerequisites for Oracle software."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Preinstallation RPM, oracle-database-server-xxxx-preinstall",
+        "Infrastructure, where xxxx"
+      ],
+      "rule": "Preinstallation RPM, oracle-database-server-xxxx-preinstall ⇒ OSDBA · oinstall · oracle OS",
+      "anchor": "Preinstallation RPM, oracle-database-server-xxxx-preinstall ⇒ OSDBA · oinstall · oracle OS — Core idea: The Oracle Linux preinstallation RPM prepares common operating-system prerequisites for Oracle software.",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -8039,11 +9090,24 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "empties the RECYCLE BIN",
-        "prerequisite checks to verify if the Oracle database is ready for upgrade",
-        "increases tablespace size, if required, to meet upgrade requirements"
+        "prerequisite",
+        "BIN",
+        "meet upgrade"
       ],
-      "anchor": "Core idea: DBUA automates a guided database upgrade, including prerequisite checks and some cleanup or space preparation."
+      "match_mode": "token",
+      "stem_triggers": [
+        "DBUA",
+        "Upgrade Assistant"
+      ],
+      "rule": "DBUA · Upgrade Assistant ⇒ prerequisite · BIN · meet upgrade",
+      "anchor": "DBUA · Upgrade Assistant ⇒ prerequisite · BIN · meet upgrade — Core idea: DBUA automates a guided database upgrade, including prerequisite checks and some cleanup or space preparation.",
+      "cluster_id": "083-upgrade-autoupgrade",
+      "cluster_title": "Oracle 19c Database Upgrades, AutoUpgrade & DBUA",
+      "exclude_keywords": [
+        "read-only",
+        "PL/SQL",
+        "AUDSYS"
+      ]
     }
   },
   {
@@ -8099,10 +9163,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "use PARALLELISM 2",
-        "even if no"
+        "RMAN compression",
+        "PARALLELISM"
       ],
-      "anchor": "Core idea: RMAN binary compression and tape-device compression are separate mechanisms."
+      "match_mode": "token",
+      "stem_triggers": [
+        "tape drives",
+        "RMAN backups"
+      ],
+      "rule": "tape drives · RMAN backups ⇒ RMAN compression · PARALLELISM",
+      "anchor": "tape drives · RMAN backups ⇒ RMAN compression · PARALLELISM — Core idea: RMAN binary compression and tape-device compression are separate mechanisms.",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -8154,10 +9226,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "oracle will be an owner of the Oracle Inventory",
-        "oinstall, can be used for all Oracle software installations"
+        "oinstall",
+        "Oracle Inventory"
       ],
-      "anchor": "Core idea: Oracle software ownership is an OS installation choice."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Standalone Server",
+        "Grid Infrastructure"
+      ],
+      "rule": "Standalone Server · Grid Infrastructure ⇒ oinstall · Oracle Inventory",
+      "anchor": "Standalone Server · Grid Infrastructure ⇒ oinstall · Oracle Inventory — Core idea: Oracle software ownership is an OS installation choice.",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -8212,9 +9292,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "will re-create '/u02/app/oracle/fast_recover_area/cdb1/CDB1/controlfile02.ctl'"
+        "re-create"
       ],
-      "anchor": "Core idea: Multiplexed control files are copies of the same control-file contents at locations listed by CONTROL_FILES."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SNAPSHOT CONTROLFILE NAME",
+        "AUTOBACKUP was OFF"
+      ],
+      "rule": "SNAPSHOT CONTROLFILE NAME · AUTOBACKUP was OFF ⇒ re-create",
+      "anchor": "SNAPSHOT CONTROLFILE NAME · AUTOBACKUP was OFF ⇒ re-create — Core idea: Multiplexed control files are copies of the same control-file contents at locations listed by CONTROL_FILES.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -8274,7 +9362,15 @@
       "keywords": [
         "2, 4, 5"
       ],
-      "anchor": "D, actions 2, 4 and 5, is the minimum combination offered."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "CREATE CATALOG",
+        "RECOVERY_CATALOG_OWNER role"
+      ],
+      "rule": "CREATE CATALOG · RECOVERY_CATALOG_OWNER role ⇒ 2, 4, 5",
+      "anchor": "CREATE CATALOG · RECOVERY_CATALOG_OWNER role ⇒ 2, 4, 5 — D, actions 2, 4 and 5, is the minimum combination offered.",
+      "cluster_id": "083-rman-catalog",
+      "cluster_title": "RMAN Recovery Catalog & Virtual Private Catalog"
     }
   },
   {
@@ -8340,10 +9436,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "snapshot copy PDB depends on a storage snapshot which can only be stored on specific file systems",
-        "snapshot copy PDB can be created from a stand-alone clone PDB"
+        "stand-alone",
+        "PDB depends on a storage snapshot which can only"
       ],
-      "anchor": "Core idea: A PDB snapshot and a snapshot-copy PDB are related but distinct."
+      "match_mode": "token",
+      "stem_triggers": [
+        "snapshots",
+        "Oracle 19c"
+      ],
+      "rule": "snapshots · Oracle 19c ⇒ stand-alone · PDB depends on a storage snapshot which can only",
+      "anchor": "snapshots · Oracle 19c ⇒ stand-alone · PDB depends on a storage snapshot which can only — Core idea: A PDB snapshot and a snapshot-copy PDB are related but distinct.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -8395,10 +9499,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "to create new",
-        "are key criteria"
+        "key criteria",
+        "create new databases"
       ],
-      "anchor": "Core idea: DBCA templates capture choices for creating databases."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Assistant (DBCA) templates"
+      ],
+      "rule": "Assistant (DBCA) templates ⇒ key criteria · create new databases",
+      "anchor": "Assistant (DBCA) templates ⇒ key criteria · create new databases — Core idea: DBCA templates capture choices for creating databases.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -8468,10 +9579,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "key on a",
-        "are not pruned"
+        "PDBs",
+        "MAPTABLE tables"
       ],
-      "anchor": "C and F are the defensible choices for ordinary queries issued in the application root."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SALES_ROOT application container",
+        "FIN.REVENUE"
+      ],
+      "rule": "SALES_ROOT application container · FIN.REVENUE ⇒ PDBs · MAPTABLE tables",
+      "anchor": "SALES_ROOT application container · FIN.REVENUE ⇒ PDBs · MAPTABLE tables — C and F are the defensible choices for ordinary queries issued in the application root.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -8527,9 +9646,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "in CDB2"
+        "mount",
+        "CREATE"
       ],
-      "anchor": "Core idea: Remote PDB cloning uses a database link to copy a PDB from a source CDB into a destination CDB."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDB, HR_PDB1",
+        "container, HR_ROOT"
+      ],
+      "rule": "PDB, HR_PDB1 · container, HR_ROOT ⇒ mount · CREATE",
+      "anchor": "PDB, HR_PDB1 · container, HR_ROOT ⇒ mount · CREATE — Core idea: Remote PDB cloning uses a database link to copy a PDB from a source CDB into a destination CDB.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -8596,11 +9724,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "restored from backup files copied using O/S utilities",
-        "added to the RMAN catalog as IMAGE COPIES",
-        "NOARCHIVELOG mode using O/S utilities requires that the database instance be shut down"
+        "IMAGE",
+        "backup files",
+        "shut down"
       ],
-      "anchor": "Core idea: A user-managed backup copies database files with operating-system tools."
+      "match_mode": "token",
+      "stem_triggers": [
+        "backup, restore",
+        "recovery operations"
+      ],
+      "rule": "backup, restore · recovery operations ⇒ IMAGE · backup files · shut down",
+      "anchor": "backup, restore · recovery operations ⇒ IMAGE · backup files · shut down — Core idea: A user-managed backup copies database files with operating-system tools.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -8665,10 +9801,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "exist in user-defined schemas only in application containers",
-        "exist in CDB$ROOT and an application root"
+        "containers",
+        "exist in CDB$ROOT"
       ],
-      "anchor": "C and D are correct under Oracle's distinction between Oracle-supplied common objects and application common objects."
+      "match_mode": "token",
+      "stem_triggers": [
+        "common objects"
+      ],
+      "rule": "common objects ⇒ containers · exist in CDB$ROOT",
+      "anchor": "common objects ⇒ containers · exist in CDB$ROOT — under Oracle's distinction between Oracle-supplied common objects and application common objects.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -8728,10 +9871,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDB1 and PDB2 are in MOUNT state",
-        "CDB$ROOT is in MOUNT state"
+        "MOUNT"
       ],
-      "anchor": "Oracle starts the instance and mounts the CDB, opening its control files but not opening the database data files and online redo logs for normal operation."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDB1 and PDB2",
+        "1. CDB1"
+      ],
+      "rule": "PDB1 and PDB2 · 1. CDB1 ⇒ MOUNT",
+      "anchor": "PDB1 and PDB2 · 1. CDB1 ⇒ MOUNT — A and D follow from STARTUP MOUNT.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -8795,10 +9945,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "separate Oracle Grid Infrastructure home on the same server",
-        "existing Oracle base can be used"
+        "Oracle base",
+        "newer version"
       ],
-      "anchor": "B and C are the two generally correct statements offered."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Grid Infrastructure",
+        "upgrading Oracle"
+      ],
+      "rule": "Grid Infrastructure · upgrading Oracle ⇒ Oracle base · newer version",
+      "anchor": "Grid Infrastructure · upgrading Oracle ⇒ Oracle base · newer version — B and C are the two generally correct statements offered.",
+      "cluster_id": "083-upgrade-autoupgrade",
+      "cluster_title": "Oracle 19c Database Upgrades, AutoUpgrade & DBUA"
     }
   },
   {
@@ -8859,9 +10017,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "CURRENT online redo log group"
+        "CURRENT"
       ],
-      "anchor": "C is the intended redo-loss scenario, provided the lost current redo contains changes needed for recovery and no alternate copy is available."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RMAN backup exists",
+        "ARCHIVELOG mode"
+      ],
+      "rule": "RMAN backup exists · ARCHIVELOG mode ⇒ CURRENT",
+      "anchor": "RMAN backup exists · ARCHIVELOG mode ⇒ CURRENT — C is the intended redo-loss scenario, provided the lost current redo contains changes needed for recovery and no alternate copy...",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -8922,10 +10088,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "FAST_START_MTTR_TARGET to a lower value reduces",
-        "MOUNT state. Then"
+        "MOUNT",
+        "lower value"
       ],
-      "anchor": "Core idea: Instance recovery restores database consistency after an instance failure."
+      "match_mode": "token",
+      "stem_triggers": [
+        "instance recovery"
+      ],
+      "rule": "instance recovery ⇒ MOUNT · lower value",
+      "anchor": "instance recovery ⇒ MOUNT · lower value — Core idea: Instance recovery restores database consistency after an instance failure.",
+      "cluster_id": "083-undo-redo-multitenant",
+      "cluster_title": "Local vs Shared UNDO & CDB Modes"
     }
   },
   {
@@ -8988,11 +10161,21 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Index balanced B*Tree height is considered",
-        "evaluating the cost of accessing a table using an index",
-        "Statistics Advisor can help recommend"
+        "evaluating the cost",
+        "gather statistics"
       ],
-      "anchor": "A, B and C are correct; the original choose-two count omitted a normal input to index costing."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Optimizer Statistics"
+      ],
+      "rule": "Optimizer Statistics ⇒ evaluating the cost · gather statistics",
+      "anchor": "Optimizer Statistics ⇒ evaluating the cost · gather statistics — ; the original choose-two count omitted a normal input to index costing.",
+      "cluster_id": "083-sql-optimizer",
+      "cluster_title": "SQL Optimizer, Statistics Advisor, Plans & Globalization",
+      "exclude_keywords": [
+        "DBMS_STATS",
+        "Advisor generates"
+      ]
     }
   },
   {
@@ -9060,7 +10243,15 @@
       "keywords": [
         "recovered while connected"
       ],
-      "anchor": "Core idea: In a CDB, data-file numbers are unique across the CDB, so RMAN can identify a PDB data file while connected to CDB$ROOT."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDB2. The LOCAL_UNDO_ENABLED",
+        "file 24"
+      ],
+      "rule": "PDB2. The LOCAL_UNDO_ENABLED · file 24 ⇒ recovered while connected",
+      "anchor": "PDB2. The LOCAL_UNDO_ENABLED · file 24 ⇒ recovered while connected — Core idea: In a CDB, data-file numbers are unique across the CDB, so RMAN can identify a PDB data file while connected to CDB$R...",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -9128,11 +10319,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Tablespaces are automatically created as needed while importing full exports",
-        "convert conventional database users to local users",
-        "convert common users to conventional users"
+        "convert",
+        "full exports"
       ],
-      "anchor": "A, B and D describe an ordinary privileged full or schema movement under the relevant import prerequisites."
+      "match_mode": "token",
+      "stem_triggers": [
+        "non-CDB",
+        "PDB using Data"
+      ],
+      "rule": "non-CDB · PDB using Data ⇒ convert · full exports",
+      "anchor": "non-CDB · PDB using Data ⇒ convert · full exports — A, B and D describe an ordinary privileged full or schema movement under the relevant import prerequisites.",
+      "cluster_id": "083-security-users",
+      "cluster_title": "Common/Local Users, Roles, Privileges & Auditing"
     }
   },
   {
@@ -9194,11 +10392,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "using SQL Developer",
-        "using Oracle Data Pump",
-        "CREATE TABLE AS SELECT SQL statement"
+        "SQL",
+        "Data Pump"
       ],
-      "anchor": "Core idea: Heap-table data migration moves rows into a new or reorganized table structure."
+      "match_mode": "token",
+      "stem_triggers": [
+        "heap table",
+        "data migration"
+      ],
+      "rule": "heap table · data migration ⇒ SQL · Data Pump",
+      "anchor": "heap table · data migration ⇒ SQL · Data Pump — Core idea: Heap-table data migration moves rows into a new or reorganized table structure.",
+      "cluster_id": "083-datapump-tts",
+      "cluster_title": "Data Pump, Transportable Tablespaces & External Tables"
     }
   },
   {
@@ -9255,10 +10460,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "checkpoint process (CKPT)",
-        "opens the database. SMON then rolls back any dead transactions"
+        "CKPT",
+        "SMON then rolls"
       ],
-      "anchor": "Core idea: Instance recovery starts from a checkpoint and applies redo records needed to bring data files forward after an instance failure."
+      "match_mode": "token",
+      "stem_triggers": [
+        "instance recovery"
+      ],
+      "rule": "instance recovery ⇒ CKPT · SMON then rolls",
+      "anchor": "instance recovery ⇒ CKPT · SMON then rolls — Core idea: Instance recovery starts from a checkpoint and applies redo records needed to bring data files forward after an inst...",
+      "cluster_id": "083-sql-optimizer",
+      "cluster_title": "SQL Optimizer, Statistics Advisor, Plans & Globalization"
     }
   },
   {
@@ -9309,9 +10521,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "ORCL database, the Oracle ASM instances, the +DATA and +FRA disk groups, and the LISTENER are started"
+        "LISTENER"
       ],
-      "anchor": "Core idea: Oracle Restart tracks resources and their dependencies."
+      "match_mode": "token",
+      "stem_triggers": [
+        "ASM disk",
+        "ORCL"
+      ],
+      "rule": "ASM disk · ORCL ⇒ LISTENER",
+      "anchor": "ASM disk · ORCL ⇒ LISTENER — Core idea: Oracle Restart tracks resources and their dependencies.",
+      "cluster_id": "083-rman-archival-fra",
+      "cluster_title": "RMAN Archival Backups, Retention, Crosscheck & FRA"
     }
   },
   {
@@ -9367,10 +10587,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "runs automatically after each AWR snapshot",
-        "DBA can run it manually"
+        "AWR",
+        "DBA"
       ],
-      "anchor": "Core idea: ADDM analyzes database performance using AWR snapshots and reports findings with likely causes and recommended actions."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Diagnostic Monitor",
+        "ADDM"
+      ],
+      "rule": "Diagnostic Monitor · ADDM ⇒ AWR · DBA",
+      "anchor": "Diagnostic Monitor · ADDM ⇒ AWR · DBA — Core idea: ADDM analyzes database performance using AWR snapshots and reports findings with likely causes and recommended actions.",
+      "cluster_id": "083-awr-addm-alerts",
+      "cluster_title": "AWR, ADDM, Metrics, Baselines & Server-Generated Alerts"
     }
   },
   {
@@ -9443,9 +10671,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "be used"
+        "NOREDO",
+        "SBT-based",
+        "disk-based"
       ],
-      "anchor": "Core idea: Backup-based RMAN duplication without a TARGET connection uses existing backup pieces accessible to the auxiliary instance."
+      "match_mode": "token",
+      "stem_triggers": [
+        "TARGET connection",
+        "Manager (RMAN) duplication"
+      ],
+      "rule": "TARGET connection · Manager (RMAN) duplication ⇒ NOREDO · SBT-based · disk-based",
+      "anchor": "TARGET connection · Manager (RMAN) duplication ⇒ NOREDO · SBT-based · disk-based — Core idea: Backup-based RMAN duplication without a TARGET connection uses existing backup pieces accessible to the auxiliary in...",
+      "cluster_id": "083-rman-duplicate",
+      "cluster_title": "RMAN Duplication & Active Database Clone"
     }
   },
   {
@@ -9516,11 +10754,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "cannot be created",
-        "PDBs in an",
-        "TSDP policies are"
+        "TSDP policies",
+        "root outside",
+        "Unified auditing"
       ],
-      "anchor": "B, D and G follow the feature-specific application-container restrictions."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Choose"
+      ],
+      "rule": "Choose ⇒ TSDP policies · root outside · Unified auditing",
+      "anchor": "Choose ⇒ TSDP policies · root outside · Unified auditing — B, D and G follow the feature-specific application-container restrictions.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -9573,11 +10818,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
+        "60",
         "STATISTICS_LEVEL",
-        "taken every 60",
-        "The taking of"
+        "taking of AWR"
       ],
-      "anchor": "Core idea: AWR captures workload and performance statistics for later diagnosis."
+      "match_mode": "token",
+      "stem_triggers": [
+        "AWR",
+        "Workload Repository"
+      ],
+      "rule": "AWR · Workload Repository ⇒ 60 · STATISTICS_LEVEL · taking of AWR",
+      "anchor": "AWR · Workload Repository ⇒ 60 · STATISTICS_LEVEL · taking of AWR — Core idea: AWR captures workload and performance statistics for later diagnosis.",
+      "cluster_id": "083-awr-addm-alerts",
+      "cluster_title": "AWR, ADDM, Metrics, Baselines & Server-Generated Alerts",
+      "exclude_keywords": [
+        "SYSTEM",
+        "7 days"
+      ]
     }
   },
   {
@@ -9637,10 +10894,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "done on that physical standby database",
-        "done on its primary database"
+        "physical standby database"
       ],
-      "anchor": "Core idea: Automatic block repair can replace a corrupted block by retrieving a good copy from a Data Guard partner."
+      "match_mode": "token",
+      "stem_triggers": [
+        "block repair",
+        "true about automatic"
+      ],
+      "rule": "block repair · true about automatic ⇒ physical standby database",
+      "anchor": "block repair · true about automatic ⇒ physical standby database — Core idea: Automatic block repair can replace a corrupted block by retrieving a good copy from a Data Guard partner.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -9702,10 +10966,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "PDB$SEED",
-        "application root"
+        "root",
+        "PDB$SEED"
       ],
-      "anchor": "Core idea: Creating a PDB with AS APPLICATION CONTAINER creates an application root."
+      "match_mode": "token",
+      "stem_triggers": [
+        "OMF",
+        "CDB"
+      ],
+      "rule": "OMF · CDB ⇒ root · PDB$SEED",
+      "anchor": "OMF · CDB ⇒ root · PDB$SEED — Core idea: Creating a PDB with AS APPLICATION CONTAINER creates an application root.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -9761,10 +11033,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "stored in a database keystore",
-        "SET ENCRYPTION command overrides encryption settings specified by the CONFIGURE ENCRYPTION command"
+        "overrides",
+        "RMAN encryption"
       ],
-      "anchor": "Core idea: RMAN supports transparent keystore-based encryption, password-based encryption, and dual-mode encryption."
+      "match_mode": "token",
+      "stem_triggers": [
+        "encryption",
+        "RMAN"
+      ],
+      "rule": "encryption · RMAN ⇒ overrides · RMAN encryption",
+      "anchor": "encryption · RMAN ⇒ overrides · RMAN encryption — Core idea: RMAN supports transparent keystore-based encryption, password-based encryption, and dual-mode encryption.",
+      "cluster_id": "083-security-users",
+      "cluster_title": "Common/Local Users, Roles, Privileges & Auditing"
     }
   },
   {
@@ -9831,11 +11111,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "done before installing Grid Infrastructure for a Standalone Server",
-        "Oracle Preinstallation RPM can be used",
-        "done after installing Grid Infrastructure for a Standalone Server"
+        "installing Grid",
+        "RPM can be used to configure"
       ],
-      "anchor": "It is recommended but not mandatory."
+      "match_mode": "token",
+      "stem_triggers": [
+        "install on Linux",
+        "performing an Oracle"
+      ],
+      "rule": "install on Linux · performing an Oracle ⇒ installing Grid · RPM can be used to configure",
+      "anchor": "install on Linux · performing an Oracle ⇒ installing Grid · RPM can be used to configure — Core idea: Oracle Database installation on Linux can be performed before or after standalone Grid Infrastructure, and the prein...",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -9897,11 +11184,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "can be created in a pluggable database",
-        "always possible for RMAN to connect to a pluggable database as a target.",
-        "non-container database"
+        "It is always possible for RMAN to connect to a pluggable database as a target",
+        "A Virtual Private Catalog used to register a container database can be created in a non-container database",
+        "A Virtual Private Catalog used to register a container database can be created in a pluggable database"
       ],
-      "anchor": "Core idea: RMAN can target a PDB directly, while a virtual private catalog (VPC) limits a catalog user's metadata view."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "Database 19c",
+        "Recovery Manager"
+      ],
+      "rule": "Database 19c ⇒ It is always possible for RMAN to connect to a pluggable database as a target · A Virtual Private Catalog u...",
+      "anchor": "Database 19c ⇒ It is always possible for RMAN to connect to a pluggable database as a target · A Virtual Private Catalog u... — Core idea: RMAN can target a PDB directly, while a virtual private catalog (VPC) limits a catalog user's metadata view.",
+      "cluster_id": "083-rman-catalog",
+      "cluster_title": "RMAN Recovery Catalog & Virtual Private Catalog"
     }
   },
   {
@@ -9963,11 +11258,19 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Schema Only accounts can be granted administrator privileges",
-        "Privilege Analysis is included in Oracle Enterprise Edition and no longer requires Database Vault",
-        "audit only events that are issued directly by an audited user"
+        "Vault",
+        "issued directly",
+        "granted administrator"
       ],
-      "anchor": "Core idea: 19c schema-only accounts separate ownership of objects from password-based logon."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Oracle 19c",
+        "later releases"
+      ],
+      "rule": "Oracle 19c · later releases ⇒ Vault · issued directly · granted administrator",
+      "anchor": "Oracle 19c · later releases ⇒ Vault · issued directly · granted administrator — Core idea: 19c schema-only accounts separate ownership of objects from password-based logon.",
+      "cluster_id": "083-security-users",
+      "cluster_title": "Common/Local Users, Roles, Privileges & Auditing"
     }
   },
   {
@@ -10029,11 +11332,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "self-contained archive backup are not considered obsolete for two years",
-        "SPFILE is included in the self-contained archival backup",
-        "control file is included in the self-contained archival backup"
+        "self-contained"
       ],
-      "anchor": "Core idea: RMAN KEEP creates an archival backup exempt from the configured retention policy until the specified time."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SBT channels",
+        "RMAN backup"
+      ],
+      "rule": "SBT channels · RMAN backup ⇒ self-contained",
+      "anchor": "SBT channels · RMAN backup ⇒ self-contained — Core idea: RMAN KEEP creates an archival backup exempt from the configured retention policy until the specified time.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -10096,11 +11405,21 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Stateless alerts can be purged manually",
-        "Stateless alerts can be cleared manually",
-        "Stateful alerts are purged automatically"
+        "alert history",
+        "cleared manually"
       ],
-      "anchor": "B, C and E are defensible when the question includes Enterprise Manager alert management as well as the database server alert-history lifecycle."
+      "match_mode": "token",
+      "stem_triggers": [
+        "server-generated alerts"
+      ],
+      "rule": "server-generated alerts ⇒ alert history · cleared manually",
+      "anchor": "server-generated alerts ⇒ alert history · cleared manually — B, C and E are defensible when the question includes Enterprise Manager alert management as well as the database server alert-h...",
+      "cluster_id": "083-awr-addm-alerts",
+      "cluster_title": "AWR, ADDM, Metrics, Baselines & Server-Generated Alerts",
+      "exclude_keywords": [
+        "DBA",
+        "automatically cleared"
+      ]
     }
   },
   {
@@ -10161,10 +11480,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "database is in ARCHIVELOG mode",
+        "ARCHIVELOG",
         "Backups can be done incrementally"
       ],
-      "anchor": "Core idea: An open RMAN backup is inconsistent while it is being read, so Oracle must have redo available to make the restored files consistent."
+      "match_mode": "token",
+      "stem_triggers": [
+        "USERS tablespace",
+        "read/write mode"
+      ],
+      "rule": "USERS tablespace · read/write mode ⇒ ARCHIVELOG · Backups can be done incrementally",
+      "anchor": "USERS tablespace · read/write mode ⇒ ARCHIVELOG · Backups can be done incrementally — Core idea: An open RMAN backup is inconsistent while it is being read, so Oracle must have redo available to make the restored...",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -10237,12 +11564,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "backup piece can belong to only one backup set",
-        "different backup pieces in the same backup set",
-        "multiple data files can be contained in one backup piece",
-        "multiple data files can be contained in one backup set"
+        "multiple data",
+        "one backup set",
+        "same backup"
       ],
-      "anchor": "Core idea: A backup set is RMAN's logical container for backed-up blocks; it consists of one or more backup pieces."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RMAN backup sets"
+      ],
+      "rule": "RMAN backup sets ⇒ multiple data · one backup set · same backup",
+      "anchor": "RMAN backup sets ⇒ multiple data · one backup set · same backup — Core idea: A backup set is RMAN's logical container for backed-up blocks; it consists of one or more backup pieces.",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -10302,10 +11635,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "BACKUP DATABASE command will create a pluggable database",
-        "BACKUP PLUGGABLE DATABASE command can be used to back up CDB$ROOT"
+        "PLUGGABLE"
       ],
-      "anchor": "Core idea: RMAN backup scope depends on the target container."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RMAN backups",
+        "Oracle container"
+      ],
+      "rule": "RMAN backups · Oracle container ⇒ PLUGGABLE",
+      "anchor": "RMAN backups · Oracle container ⇒ PLUGGABLE — Core idea: RMAN backup scope depends on the target container.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -10377,10 +11717,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "pluggable database in silent mode",
-        "cloning a remote container database in silent mode"
+        "pluggable database in silent",
+        "cloning a remote container database in silent"
       ],
-      "anchor": "B, E and F are the documented silent-mode capabilities."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Assistant (DBCA) starting",
+        "Database 19c"
+      ],
+      "rule": "Assistant (DBCA) starting ⇒ pluggable database in silent · cloning a remote container database in silent",
+      "anchor": "Assistant (DBCA) starting ⇒ pluggable database in silent · cloning a remote container database in silent — B, E and F are the documented silent-mode capabilities.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -10435,9 +11783,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "lack of a clean restore point"
+        "clean restore"
       ],
-      "anchor": "E is the intended answer only if “this” means the FLASHBACK PLUGGABLE DATABASE methods offered in A through D."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Point R1",
+        "RMAN backup"
+      ],
+      "rule": "Point R1 · RMAN backup ⇒ clean restore",
+      "anchor": "Point R1 · RMAN backup ⇒ clean restore — E is the intended answer only if “this” means the FLASHBACK PLUGGABLE DATABASE methods offered in A through D.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -10489,9 +11845,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "Recovery Advisor can"
+        "proactively check",
+        "database is closed"
       ],
-      "anchor": "Core idea: Data Recovery Advisor (DRA) inspects failure information and can proactively check for problems."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Advisor",
+        "failure situations"
+      ],
+      "rule": "Advisor · failure situations ⇒ proactively check · database is closed",
+      "anchor": "Advisor · failure situations ⇒ proactively check · database is closed — Core idea: Data Recovery Advisor (DRA) inspects failure information and can proactively check for problems.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -10547,10 +11912,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "used for both Oracle Database and Oracle Grid Infrastructure installation",
-        "install and upgrade Oracle Database for single-instance and cluster configurations"
+        "upgrade",
+        "Oracle Grid"
       ],
-      "anchor": "Core idea: A gold image is a prepared Oracle software home that can be deployed across hosts."
+      "match_mode": "token",
+      "stem_triggers": [
+        "gold image-based",
+        "18c"
+      ],
+      "rule": "gold image-based · 18c ⇒ upgrade · Oracle Grid",
+      "anchor": "gold image-based · 18c ⇒ upgrade · Oracle Grid — Core idea: A gold image is a prepared Oracle software home that can be deployed across hosts.",
+      "cluster_id": "083-upgrade-autoupgrade",
+      "cluster_title": "Oracle 19c Database Upgrades, AutoUpgrade & DBUA"
     }
   },
   {
@@ -10610,10 +11983,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "RMAN CONFIGURE command to specify duplexing",
-        "can be written to media."
+        "RMAN",
+        "can be written to media"
       ],
-      "anchor": "Core idea: RMAN duplexing creates identical copies of a backup set."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RMAN duplexed backup"
+      ],
+      "rule": "RMAN duplexed backup ⇒ RMAN · can be written to media",
+      "anchor": "RMAN duplexed backup ⇒ RMAN · can be written to media — Core idea: RMAN duplexing creates identical copies of a backup set.",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -10668,9 +12048,17 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "SQL statements"
+        "SQL"
       ],
-      "anchor": "Core idea: SQL statements are the direct source of database work: they drive CPU, logical and physical I/O, memory use, and concurrency."
+      "match_mode": "token",
+      "stem_triggers": [
+        "tuned first",
+        "tuning exercise"
+      ],
+      "rule": "tuned first · tuning exercise ⇒ SQL",
+      "anchor": "tuned first · tuning exercise ⇒ SQL — Core idea: SQL statements are the direct source of database work: they drive CPU, logical and physical I/O, memory use, and con...",
+      "cluster_id": "083-rman-arch",
+      "cluster_title": "RMAN Architecture, Backup Sets, Image Copies & Multisection"
     }
   },
   {
@@ -10736,11 +12124,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "leave a plugged-in tablespace in read-only mode",
-        "leave a plugged-in tablespace in read/write mode",
-        "Simultaneous data pump jobs can be limited"
+        "plugged-in",
+        "PDB"
       ],
-      "anchor": "Resource Manager can also enforce limits on PDB activity, including Data Pump concurrency."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Oracle 19c",
+        "later releases"
+      ],
+      "rule": "Oracle 19c · later releases ⇒ plugged-in · PDB",
+      "anchor": "Oracle 19c · later releases ⇒ plugged-in · PDB — Core idea: Transportable Data Pump imports plug tablespaces into a target database and may leave them in either read-only or re...",
+      "cluster_id": "083-datapump-tts",
+      "cluster_title": "Data Pump, Transportable Tablespaces & External Tables"
     }
   },
   {
@@ -10803,9 +12198,17 @@
     "mnemonic": {
       "keywords": [
         "configuration files",
-        "space used by"
+        "disk space"
       ],
-      "anchor": "Core idea: Oracle uses environment variables for software paths, network configuration, and temporary installer files."
+      "match_mode": "token",
+      "stem_triggers": [
+        "environment variables",
+        "three are located"
+      ],
+      "rule": "environment variables · three are located ⇒ configuration files · disk space",
+      "anchor": "environment variables · three are located ⇒ configuration files · disk space — Core idea: Oracle uses environment variables for software paths, network configuration, and temporary installer files.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -10865,10 +12268,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "installer will prompt for the root or sudo password",
-        "specify the path of the sudo program"
+        "sudo program",
+        "installer will prompt"
       ],
-      "anchor": "B and E describe the documented 19c automatic privileged-script workflow."
+      "match_mode": "token",
+      "stem_triggers": [
+        "performing silent",
+        "system scripts"
+      ],
+      "rule": "performing silent · system scripts ⇒ sudo program · installer will prompt",
+      "anchor": "performing silent · system scripts ⇒ sudo program · installer will prompt — B and E describe the documented 19c automatic privileged-script workflow.",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -10930,11 +12341,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "KEEP FOREVER clause with the BACKUP command",
-        "RMAN stored scripts",
-        "REPORT SCHEMA command to list a database's data files and tablespaces at times in the past"
+        "RMAN",
+        "BACKUP",
+        "database's data"
       ],
-      "anchor": "Option analysis: A is correct: KEEP FOREVER requires a recovery catalog so RMAN can retain the archival backup metadata beyond control-file record retention."
+      "match_mode": "token",
+      "stem_triggers": [
+        "RMAN recovery catalog"
+      ],
+      "rule": "RMAN recovery catalog ⇒ RMAN · BACKUP · database's data",
+      "anchor": "RMAN recovery catalog ⇒ RMAN · BACKUP · database's data — Core idea: The control file holds a limited RMAN repository history; a recovery catalog provides additional persistent metadata...",
+      "cluster_id": "083-rman-catalog",
+      "cluster_title": "RMAN Recovery Catalog & Virtual Private Catalog"
     }
   },
   {
@@ -10997,10 +12415,18 @@
     "mnemonic": {
       "keywords": [
         "ADRCI",
-        "and uses it",
-        "uses the ADR"
+        "Advisor",
+        "separate home"
       ],
-      "anchor": "Core idea: The Automatic Diagnostic Repository (ADR) stores diagnostic files and metadata for Oracle products."
+      "match_mode": "token",
+      "stem_triggers": [
+        "failure situations",
+        "tools for diagnosing"
+      ],
+      "rule": "failure situations · tools for diagnosing ⇒ ADRCI · Advisor · separate home",
+      "anchor": "failure situations · tools for diagnosing ⇒ ADRCI · Advisor · separate home — Core idea: The Automatic Diagnostic Repository (ADR) stores diagnostic files and metadata for Oracle products.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE"
     }
   },
   {
@@ -11068,10 +12494,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "HR_ROOT replica must exist in the remote CDB",
-        "proxy PDB must exist in the application root in the local CDB"
+        "HR_ROOT",
+        "root in the local"
       ],
-      "anchor": "The application container needs a local proxy PDB and the corresponding remote application-root replica."
+      "match_mode": "token",
+      "stem_triggers": [
+        "PDB PDB3",
+        "HR_ROOT application container"
+      ],
+      "rule": "PDB PDB3 · HR_ROOT application container ⇒ HR_ROOT · root in the local",
+      "anchor": "PDB PDB3 · HR_ROOT application container ⇒ HR_ROOT · root in the local — The application container needs a local proxy PDB and the corresponding remote application-root replica.",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   },
   {
@@ -11123,10 +12557,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "best optimizes one SQL statement can degrade the performance of others",
-        "tuned automatically by the Oracle server"
+        "one SQL",
+        "performing SQL"
       ],
-      "anchor": "Core idea: SQL tuning is a workload problem."
+      "match_mode": "token",
+      "stem_triggers": [
+        "SQL statements",
+        "poorly performing"
+      ],
+      "rule": "SQL statements · poorly performing ⇒ one SQL · performing SQL",
+      "anchor": "SQL statements · poorly performing ⇒ one SQL · performing SQL — Core idea: SQL tuning is a workload problem.",
+      "cluster_id": "083-sql-optimizer",
+      "cluster_title": "SQL Optimizer, Statistics Advisor, Plans & Globalization"
     }
   },
   {
@@ -11183,9 +12625,17 @@
     "mnemonic": {
       "keywords": [
         "applications and middleware",
-        "both Oracle Database and Oracle Grid Infrastructure, including Oracle Restart"
+        "Database and Oracle Grid Infrastructure, including"
       ],
-      "anchor": "Core idea: Rapid Home Provisioning centrally deploys and manages Oracle software homes and supported application or middleware software."
+      "match_mode": "token",
+      "stem_triggers": [
+        "Home Provisioning",
+        "Oracle software"
+      ],
+      "rule": "Home Provisioning ⇒ applications and middleware · Database and Oracle Grid Infrastructure, including",
+      "anchor": "Home Provisioning ⇒ applications and middleware · Database and Oracle Grid Infrastructure, including — Core idea: Rapid Home Provisioning centrally deploys and manages Oracle software homes and supported application or middleware...",
+      "cluster_id": "083-opatch-gi-restart",
+      "cluster_title": "OPatch, OUI, Gold Images, Oracle Restart & Installation"
     }
   },
   {
@@ -11250,10 +12700,18 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "the archived log",
-        "the backup retention"
+        "backup retention",
+        "deletion policy"
       ],
-      "anchor": "Core idea: The fast recovery area (FRA) has a size and location, but space reclamation depends on whether files are still required."
+      "match_mode": "token",
+      "stem_triggers": [
+        "space availability",
+        "ARCHIVELOG mode"
+      ],
+      "rule": "space availability · ARCHIVELOG mode ⇒ backup retention · deletion policy",
+      "anchor": "space availability · ARCHIVELOG mode ⇒ backup retention · deletion policy — Core idea: The fast recovery area (FRA) has a size and location, but space reclamation depends on whether files are still requi...",
+      "cluster_id": "083-rman-archival-fra",
+      "cluster_title": "RMAN Archival Backups, Retention, Crosscheck & FRA"
     }
   },
   {
@@ -11306,9 +12764,17 @@
     "mnemonic": {
       "keywords": [
         "OUI",
-        "used to create"
+        "create container"
       ],
-      "anchor": "Core idea: DBCA is Oracle's graphical and command-line assistant for database creation and selected lifecycle operations."
+      "match_mode": "token",
+      "stem_triggers": [
+        "DBCA",
+        "Configuration Assistant"
+      ],
+      "rule": "DBCA · Configuration Assistant ⇒ OUI · create container",
+      "anchor": "DBCA · Configuration Assistant ⇒ OUI · create container — Core idea: DBCA is Oracle's graphical and command-line assistant for database creation and selected lifecycle operations.",
+      "cluster_id": "083-cdb-pdb-lifecycle",
+      "cluster_title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug"
     }
   },
   {
@@ -11370,11 +12836,23 @@
     "review_date": "2026-11-10",
     "mnemonic": {
       "keywords": [
-        "mounting disk groups",
-        "managing Allocation Units (AUs)",
-        "managing space allocation for Oracle ASM files"
+        "ASM files",
+        "disk group",
+        "disk groups"
       ],
-      "anchor": "Core idea: ASM manages storage at the disk-group and ASM-file level."
+      "match_mode": "token",
+      "stem_triggers": [
+        "ASM",
+        "Automatic Storage"
+      ],
+      "rule": "ASM · Automatic Storage ⇒ ASM files · disk group · disk groups",
+      "anchor": "ASM · Automatic Storage ⇒ ASM files · disk group · disk groups — Core idea: ASM manages storage at the disk-group and ASM-file level.",
+      "cluster_id": "083-rman-recovery",
+      "cluster_title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE",
+      "exclude_keywords": [
+        "I/O",
+        "managing extent"
+      ]
     }
   },
   {
@@ -11438,7 +12916,15 @@
       "keywords": [
         "seven"
       ],
-      "anchor": "The question is ambiguous because D (eight) counts the existing per-container default-temporary contexts, including the standard seed."
+      "match_mode": "exact",
+      "stem_triggers": [
+        "standard PDB$SEED",
+        "PDBs as well"
+      ],
+      "rule": "standard PDB$SEED · PDBs as well ⇒ seven",
+      "anchor": "standard PDB$SEED · PDBs as well ⇒ seven — B (seven) is the intended answer if “can be assigned” means default-temporary-tablespace assignments that an administrator may...",
+      "cluster_id": "083-app-containers",
+      "cluster_title": "Application Containers, Sync & Proxy PDBs"
     }
   }
 ]

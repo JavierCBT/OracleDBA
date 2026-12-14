@@ -41,6 +41,23 @@
     };
     const ts = Number(entry.updatedAt) || 0;
     if (ts > 0) normalized.updatedAt = ts;
+
+    // Optional SRS fields (preserved only when present for backward-compatible digest stability)
+    if (entry.ease !== undefined && Number.isFinite(Number(entry.ease))) {
+      normalized.ease = Number(entry.ease);
+    }
+    if (entry.intervalDays !== undefined && Number.isFinite(Number(entry.intervalDays))) {
+      normalized.intervalDays = Number(entry.intervalDays);
+    }
+    if (entry.nextReviewAt !== undefined && Number(entry.nextReviewAt) > 0) {
+      normalized.nextReviewAt = Number(entry.nextReviewAt);
+    }
+    if (entry.lapses !== undefined && Number(entry.lapses) > 0) {
+      normalized.lapses = Number(entry.lapses);
+    }
+    if (typeof entry.lastRating === 'string' && entry.lastRating) {
+      normalized.lastRating = entry.lastRating;
+    }
     return normalized;
   }
 
@@ -187,16 +204,18 @@
 
       let streak;
       let mastered;
+      let winner;
       if (lTs > 0 && rTs > 0) {
-        const winner = lTs >= rTs ? l : r;
+        winner = lTs >= rTs ? l : r;
         streak = winner.streak;
         mastered = winner.mastered;
       } else if (lTs === 0 && rTs === 0) {
+        winner = (l.streak || 0) >= (r.streak || 0) ? l : r;
         streak = Math.max(l.streak || 0, r.streak || 0);
         mastered = Boolean(l.mastered || r.mastered);
       } else {
         const legacyWon = (lTs === 0 ? lTotal > rTotal : rTotal > lTotal);
-        const winner = legacyWon ? (lTs === 0 ? l : r) : (lTs > 0 ? l : r);
+        winner = legacyWon ? (lTs === 0 ? l : r) : (lTs > 0 ? l : r);
         streak = winner.streak;
         mastered = winner.mastered;
       }
@@ -209,6 +228,15 @@
       };
       const maxTs = Math.max(lTs, rTs);
       if (maxTs > 0) entry.updatedAt = maxTs;
+
+      // Merge optional SRS fields from winning record; lapses uses max
+      if (winner.ease !== undefined) entry.ease = winner.ease;
+      if (winner.intervalDays !== undefined) entry.intervalDays = winner.intervalDays;
+      if (winner.nextReviewAt !== undefined) entry.nextReviewAt = winner.nextReviewAt;
+      if (winner.lastRating !== undefined) entry.lastRating = winner.lastRating;
+      const maxLapses = Math.max(Number(l.lapses) || 0, Number(r.lapses) || 0);
+      if (maxLapses > 0) entry.lapses = maxLapses;
+
       merged[qid] = entry;
     });
 

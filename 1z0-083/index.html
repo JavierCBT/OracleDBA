@@ -33,6 +33,8 @@
 
   <div class="header-actions">
     <button type="button" class="gist-sync-status" onclick="GistSync.openModal()" title="GitHub Gist Synchronization">☁️ Connect Gist</button>
+    <button type="button" onclick="OracleApp.openReadinessModal()" title="Exam Readiness Analytics">🎯 Readiness</button>
+    <button type="button" onclick="OracleApp.openCheatSheetModal()" title="Concept Cheat Sheet & Master Rules">📋 Cheat Sheet</button>
     <button type="button" onclick="OracleApp.openHistoryModal()" title="Exam Simulator History">📊 History (<span id="history-count">0</span>)</button>
     <button type="button" onclick="OracleApp.exportProgress()" title="Export progress to JSON">💾 Backup</button>
     <button type="button" onclick="document.getElementById('import-input').click()" title="Import progress from JSON">📥 Restore</button>
@@ -43,6 +45,7 @@
 
 <nav class="tabs">
   <button class="tab-btn active" id="tab-study" onclick="OracleApp.setMode('study')">📖 Practice / Study Mode</button>
+  <button class="tab-btn" id="tab-due" onclick="OracleApp.setMode('due')">📅 Due Today (<span id="due-count">0</span>)</button>
   <button class="tab-btn" id="tab-exam" onclick="OracleApp.setMode('exam')">⏱️ Real Exam Simulator</button>
   <button class="tab-btn" id="tab-weak" onclick="OracleApp.setMode('weak')">⚠️ Weak Questions (<span id="weak-count">0</span>)</button>
   <button class="tab-btn tab-memory" id="tab-memory" onclick="OracleApp.setMode('memory')">🧠 Memory Mode</button>
@@ -53,6 +56,9 @@
     <input type="text" id="search-input" placeholder="Search by keyword, #ID, topic (e.g. #123, multitenant, rman)..." oninput="OracleApp.onSearch()">
     <label class="filter-label">
       <input type="checkbox" id="hide-mastered" checked onchange="OracleApp.renderCurrentQuestion()"> Hide mastered
+    </label>
+    <label class="filter-label">
+      <input type="checkbox" id="shuffle-options" onchange="OracleApp.toggleShuffleStudy(this.checked)"> 🔀 Shuffle options
     </label>
     <div class="mastery-select-wrapper">
       Mastery Threshold: 
@@ -67,9 +73,19 @@
   </div>
 
   <div id="exam-controls" style="display:none;" class="exam-header">
-    <div>Exam Mode: <strong>68 Random Questions</strong> (Time Limit: 120 mins)</div>
-    <div class="timer-display" id="exam-timer">120:00</div>
-    <button class="primary" onclick="OracleApp.finishExam()">Submit Exam</button>
+    <div class="exam-summary-label">Exam Mode: <strong>68 Random Questions</strong> (Time Limit: 120 mins)</div>
+    <div class="exam-controls-right">
+      <select id="exam-mode-select" aria-label="Exam question selection mode" onchange="OracleApp.setExamSelectionMode(this.value)">
+        <option value="weighted">Official Weighted</option>
+        <option value="adaptive">Adaptive Weak-Biased</option>
+      </select>
+      <label class="filter-label" style="font-size:0.8rem;" title="Record exam answers into Study / SRS streaks">
+        <input type="checkbox" id="exam-sync-stats" checked onchange="OracleApp.toggleExamSyncStats(this.checked)"> Sync to SRS
+      </label>
+      <button type="button" id="btn-exam-grid" onclick="OracleApp.openExamGridModal()" title="Open Exam Navigator Grid">🗺️ Grid (<span id="exam-answered-count">0</span>/<span id="exam-total-count">0</span>)</button>
+      <div class="timer-display" id="exam-timer">120:00</div>
+      <button class="primary" onclick="OracleApp.finishExam()">Submit Exam</button>
+    </div>
   </div>
 
   <div id="quiz-container"></div>
@@ -88,6 +104,8 @@
 </div>
 
 <script src="../assets/js/storage-adapter.js"></script>
+<script src="../assets/js/srs-engine.js"></script>
+<script src="../assets/js/mnemonic-ui.js"></script>
 <script src="../assets/js/simulator-core.js"></script>
 <script src="../assets/js/gist-sync.js"></script>
 <script>
@@ -96,7 +114,7 @@
   });
 
   // Register PWA Service Worker
-  if ('serviceWorker' in navigator) {
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('../sw.js').catch(err => console.log('SW registration error:', err));
   }
 </script>

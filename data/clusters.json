@@ -1,0 +1,312 @@
+{
+  "version": "1.0",
+  "exams": {
+    "1z0-078": [
+      {
+        "id": "078-gi-patching",
+        "domain": "rac",
+        "title": "GI Patching, ZDP & Rolling Updates",
+        "masterRule": "Zero-downtime / out-of-place GI patching keeps 19c RAC running, relocates VIPs on patched node, updates root.sh, and leaves ACFS/AFD/OKA out-of-band.",
+        "questionCount": 6
+      },
+      {
+        "id": "078-clusterware-ocr",
+        "domain": "grid",
+        "title": "Clusterware, crsctl, OCR & Voting Disks",
+        "masterRule": "crsctl manages CRS/resources/CSS/OCR/voting (query css votedisk, ocr.loc, ocrdump, cluvfy); voting disks follow 2N+1 redundancy.",
+        "questionCount": 6
+      },
+      {
+        "id": "078-node-lifecycle",
+        "domain": "rac",
+        "title": "Node Add/Delete & GI Upgrade",
+        "masterRule": "Node deletion runs delete node on surviving node + rootcrs.pl -deconfig -force on removed node; GI upgrades run out-of-place with cluvfy fixups.",
+        "questionCount": 3
+      },
+      {
+        "id": "078-scan-vip-gns",
+        "domain": "rac",
+        "title": "SCAN, VIPs, GNS & Connect-Time Load Balancing",
+        "masterRule": "SCAN uses 3 VIPs/listeners across cluster; client-side/server-side connect-time balancing happens at initial connect; GNS delegates subdomain dynamically.",
+        "questionCount": 9
+      },
+      {
+        "id": "078-server-pools-qos",
+        "domain": "rac",
+        "title": "Server Pools, Policy-Managed RAC & QoS",
+        "masterRule": "Policy-managed DBs bind services to server pools via cardinality/importance; QoS manages policy sets (cannot edit policy set directly when QoS active).",
+        "questionCount": 6
+      },
+      {
+        "id": "078-services-srvctl",
+        "domain": "rac",
+        "title": "RAC Services, srvctl & Multitenant RAC",
+        "masterRule": "srvctl manages RAC DBs/PDBs/services; UNIFORM services run on all pool instances, SINGLETON on one; local temp/undo per instance.",
+        "questionCount": 10
+      },
+      {
+        "id": "078-rac-on-node",
+        "domain": "rac",
+        "title": "RAC One Node, DBCA & Templates",
+        "masterRule": "RAC One Node enables online conversion to multi-instance RAC, rolling patches, and Omotion failover; DBCA creates templates/PDBs/RAC clones.",
+        "questionCount": 4
+      },
+      {
+        "id": "078-cache-fusion-grd",
+        "domain": "rac",
+        "title": "Cache Fusion, GRD, Affinity & Diagnostics",
+        "masterRule": "GRD lives in shared pool of every instance; Cache Fusion coordinates block pings/waiters; CHM (osysmond/ologgerd/oclumon) collects OS metrics; ADDM/AWR inspect interconnect skew.",
+        "questionCount": 11
+      },
+      {
+        "id": "078-flex-asm",
+        "domain": "asm",
+        "title": "Flex ASM, ASM Network & Client Failover",
+        "masterRule": "Flex ASM allows DB clients to connect remotely over dedicated ASM network and fail over across ASM instances; password files reside in ASM disk group.",
+        "questionCount": 9
+      },
+      {
+        "id": "078-asm-diskgroups",
+        "domain": "asm",
+        "title": "ASM Disk Groups, Redundancy, Mirroring & ADVM",
+        "masterRule": "HIGH redundancy = 3-way mirror (3 AU copies), NORMAL = 2-way; quorum failgroups hold OCR/voting; ADVM/RDBMS compatibility attributes govern features.",
+        "questionCount": 8
+      },
+      {
+        "id": "078-acfs",
+        "domain": "acfs",
+        "title": "ACFS File Systems, Snapshots, Auditing & Encryption",
+        "masterRule": "ACFS supports online snapshots (serialized clusterwide, same volume), acfsutil audit/encr commands, and storage for database files/executables.",
+        "questionCount": 6
+      }
+    ],
+    "1z0-083": [
+      {
+        "id": "083-cdb-pdb-lifecycle",
+        "domain": "multitenant",
+        "title": "CDB/PDB Lifecycle, Cloning, Snapshots & Unplug/Plug",
+        "masterRule": "CREATE PLUGGABLE DATABASE / PDB_FILE_NAME_CONVERT / OMF / CREATE_FILE_DEST govern PDB creation; snapshot copy PDBs require sparse/storage snapshots; unplug produces XML/PDB archive.",
+        "questionCount": 28
+      },
+      {
+        "id": "083-app-containers",
+        "domain": "multitenant",
+        "title": "Application Containers, Sync & Proxy PDBs",
+        "masterRule": "Application root installs/upgrades/patches apps; SYNC propagates metadata/data/extended data links to APP PDBs; Proxy PDBs mirror remote PDBs locally.",
+        "questionCount": 17
+      },
+      {
+        "id": "083-undo-redo-multitenant",
+        "domain": "multitenant",
+        "title": "Local vs Shared UNDO & CDB Modes",
+        "masterRule": "Local UNDO mode is required for hot cloning/relocate/refreshable PDBs and gives each PDB its own UNDO tablespace; shared UNDO uses CDB$ROOT UNDO.",
+        "questionCount": 5
+      },
+      {
+        "id": "083-security-users",
+        "domain": "multitenant",
+        "title": "Common/Local Users, Roles, Privileges & Auditing",
+        "masterRule": "Common users/roles start with C## (or common prefix) created in CDB$ROOT; local roles/users are prohibited in CDB$ROOT; Privilege Analysis & Schema-Only accounts need no Database Vault.",
+        "questionCount": 4
+      },
+      {
+        "id": "083-rman-arch",
+        "domain": "backup",
+        "title": "RMAN Architecture, Backup Sets, Image Copies & Multisection",
+        "masterRule": "Backup sets contain backup pieces (1 piece -> 1 set, compressed, unused block compression); image copies are bit-for-bit; MULTISECTION splits large files serially or in parallel.",
+        "questionCount": 14
+      },
+      {
+        "id": "083-rman-archival-fra",
+        "domain": "backup",
+        "title": "RMAN Archival Backups, Retention, Crosscheck & FRA",
+        "masterRule": "KEEP FOREVER / archival backups override retention and include SPFILE + control file; CROSSCHECK updates repository status to EXPIRED; FRA holds recovery files.",
+        "questionCount": 7
+      },
+      {
+        "id": "083-rman-recovery",
+        "domain": "backup",
+        "title": "RMAN Recovery, Block Media, Table PITR, Controlfile & SPFILE",
+        "masterRule": "RECOVER BLOCK keeps datafile online while blocked blocks wait; RECOVER TABLE uses an auxiliary instance; SPFILE/controlfile autobackup protects metadata; CURRENT redo loss requires incomplete/special recovery.",
+        "questionCount": 28
+      },
+      {
+        "id": "083-rman-catalog",
+        "domain": "backup",
+        "title": "RMAN Recovery Catalog & Virtual Private Catalog",
+        "masterRule": "Recovery catalog stores RMAN metadata + stored scripts + historical REPORT SCHEMA; Virtual Private Catalog (VPD-based) isolates target PDB/DB access.",
+        "questionCount": 8
+      },
+      {
+        "id": "083-rman-duplicate",
+        "domain": "backup",
+        "title": "RMAN Duplication & Active Database Clone",
+        "masterRule": "DUPLICATE FROM ACTIVE DATABASE pushes/pulls without prior backups via auxiliary connection; backup-based duplication works without target connection.",
+        "questionCount": 3
+      },
+      {
+        "id": "083-flashback",
+        "domain": "flashback",
+        "title": "Flashback Technologies (Table, Drop, Database, Query)",
+        "masterRule": "FLASHBACK TABLE needs ROW MOVEMENT + undo + privilege; FLASHBACK DROP uses RECYCLEBIN (indexes keep system-generated names); FLASHBACK DATABASE uses flashback logs + clean restore point.",
+        "questionCount": 7
+      },
+      {
+        "id": "083-upgrade-autoupgrade",
+        "domain": "upgrade",
+        "title": "Oracle 19c Database Upgrades, AutoUpgrade & DBUA",
+        "masterRule": "Preupgrade/AutoUpgrade checks prerequisites, empties recyclebin, extends tablespaces, and upgrades CDB$ROOT before PDBs; manual catalog/APEX/tnsnames checks may follow.",
+        "questionCount": 11
+      },
+      {
+        "id": "083-opatch-gi-restart",
+        "domain": "upgrade",
+        "title": "OPatch, OUI, Gold Images, Oracle Restart & Installation",
+        "masterRule": "Oracle Restart (GI Standalone) uses CSS/ASM/ACFS and roohctl -enable; Gold Images distribute software homes; oinstall owns Oracle Inventory; OSASM/OSDBA separate duties.",
+        "questionCount": 14
+      },
+      {
+        "id": "083-datapump-tts",
+        "domain": "multitenant",
+        "title": "Data Pump, Transportable Tablespaces & External Tables",
+        "masterRule": "Data Pump (expdp/impdp) migrates/converts conventional to PDBs or transports tablespaces (read-only during export); SQL Developer / CTAS move subsets.",
+        "questionCount": 5
+      },
+      {
+        "id": "083-memory-advisors",
+        "domain": "performance",
+        "title": "Memory Management (SGA/PGA/UGA), Pools & Advisors",
+        "masterRule": "Shared server places UGA in SGA (Large Pool); Dedicated puts UGA in PGA; Memory Advisors size Shared/Buffer/PGA; PDB DB_CACHE_SIZE/SHARED_POOL_SIZE set minimums.",
+        "questionCount": 7
+      },
+      {
+        "id": "083-awr-addm-alerts",
+        "domain": "performance",
+        "title": "AWR, ADDM, Metrics, Baselines & Server-Generated Alerts",
+        "masterRule": "STATISTICS_LEVEL=TYPICAL/ALL enables AWR/ADDM; AWR runs in CDB$ROOT and PDBs; stateful alerts clear automatically (DBA_ALERT_HISTORY), stateless alerts require manual clear/purge.",
+        "questionCount": 11
+      },
+      {
+        "id": "083-sql-optimizer",
+        "domain": "performance",
+        "title": "SQL Optimizer, Statistics Advisor, Plans & Globalization",
+        "masterRule": "Optimizer uses B*Tree height/histograms/adaptive plans; Statistics Advisor inspects stale/missing stats; SQL Tuning Advisor balances single-statement vs workload impact; Unicode stores multi-language.",
+        "questionCount": 12
+      }
+    ],
+    "az-900": [
+      {
+        "id": "az-shared-resp",
+        "domain": "cloud-concepts",
+        "title": "Shared Responsibility Model",
+        "masterRule": "Customer ALWAYS owns Data, Endpoints, Accounts, and Identity; Microsoft ALWAYS owns Physical Datacenter, Host, and Network; OS/Apps depend on IaaS vs PaaS vs SaaS.",
+        "questionCount": 17
+      },
+      {
+        "id": "az-cloud-models",
+        "domain": "cloud-concepts",
+        "title": "Cloud Models (Public, Private, Hybrid, Multi-Cloud)",
+        "masterRule": "Public = multi-tenant shared provider hardware; Private = dedicated/on-prem self-hosted; Hybrid = connected on-prem + public cloud.",
+        "questionCount": 34
+      },
+      {
+        "id": "az-capex-opex",
+        "domain": "cloud-concepts",
+        "title": "CapEx vs OpEx & Consumption Pricing",
+        "masterRule": "Cloud shifts upfront CapEx (buying servers) to metered OpEx (pay-as-you-go operational expense per usage).",
+        "questionCount": 23
+      },
+      {
+        "id": "az-cloud-benefits",
+        "domain": "cloud-concepts",
+        "title": "Cloud Benefits: HA, Scalability, Elasticity, Agility & DR",
+        "masterRule": "Scalability = grow capacity (vertical/horizontal); Elasticity = dynamic auto-scale up/down; HA = uptime; Fault Tolerance = zero single point of failure; Agility = rapid deployment.",
+        "questionCount": 29
+      },
+      {
+        "id": "az-service-models",
+        "domain": "cloud-concepts",
+        "title": "IaaS vs PaaS vs SaaS & Serverless",
+        "masterRule": "IaaS = VMs/OS control; PaaS = managed runtime/App Service/Azure SQL without OS patching; SaaS = ready software (M365/Dynamics); Serverless = event-driven Functions.",
+        "questionCount": 37
+      },
+      {
+        "id": "az-regions-az",
+        "domain": "architecture-services",
+        "title": "Regions, Availability Zones, Region Pairs & Geographies",
+        "masterRule": "Availability Zones = physically separate datacenters in 1 region (99.99% SLA with 2+ VMs); Region Pairs = >=300 miles apart for geo-DR/sequential updates; Sovereign = isolated compliance.",
+        "questionCount": 21
+      },
+      {
+        "id": "az-compute",
+        "domain": "architecture-services",
+        "title": "Azure Compute: VMs, VMSS, Containers, AKS, Functions & AVD",
+        "masterRule": "VMs = IaaS; VMSS = auto-scaling identical VMs; ACI = fast serverless containers; AKS = orchestrated Kubernetes; Functions = event serverless; App Service = PaaS web; AVD = virtual desktop.",
+        "questionCount": 32
+      },
+      {
+        "id": "az-networking",
+        "domain": "architecture-services",
+        "title": "Azure Networking: VNet, Subnets, NSG, VPN, ExpressRoute & DNS",
+        "masterRule": "VNet/Subnets isolate IPs; NSG filters L3/L4 traffic; Azure Firewall = stateful L3-L7; VPN Gateway = encrypted over public Internet; ExpressRoute = private dedicated fiber; Bastion = browser RDP/SSH.",
+        "questionCount": 40
+      },
+      {
+        "id": "az-storage",
+        "domain": "architecture-services",
+        "title": "Azure Storage: Tiers (Hot/Cool/Cold/Archive), Redundancy & Services",
+        "masterRule": "Archive is offline and must be rehydrated; Cool >=30d, Cold >=90d, Archive >=180d; LRS (3 copies 1 DC) < ZRS (3 AZs) < GRS (paired region) < GZRS; Blob/Files (SMB/NFS)/Disks/Queues.",
+        "questionCount": 62
+      },
+      {
+        "id": "az-data-ai",
+        "domain": "architecture-services",
+        "title": "Azure Data, Analytics, IoT & AI Services",
+        "masterRule": "Cosmos DB = multi-region NoSQL; Synapse = analytics/warehouse; Data Lake (ADLS Gen2) = hierarchical big-data storage; IoT Hub = bi-directional device telemetry.",
+        "questionCount": 2
+      },
+      {
+        "id": "az-identity-entra",
+        "domain": "architecture-services",
+        "title": "Identity & Security: Microsoft Entra ID, MFA, SSO, Conditional Access & Zero Trust",
+        "masterRule": "Entra ID = cloud IAM/directory; MFA = 2+ factors; Conditional Access = signal-based allow/block; Zero Trust = Verify explicitly, Least privilege, Assume breach.",
+        "questionCount": 81
+      },
+      {
+        "id": "az-security-tools",
+        "domain": "architecture-services",
+        "title": "Azure Security: Defender for Cloud, Key Vault & Sentinel",
+        "masterRule": "Key Vault stores secrets/keys/certs; Defender for Cloud = CSPM/Secure Score; Sentinel = cloud SIEM/SOAR; Defense in Depth = layered security.",
+        "questionCount": 16
+      },
+      {
+        "id": "az-governance-rbac",
+        "domain": "management-governance",
+        "title": "Governance Hierarchy, RBAC, Policy & Resource Locks",
+        "masterRule": "Scope hierarchy: Management Group -> Subscription -> Resource Group -> Resource (1 RG per resource); RBAC = who can do what; Policy = enforce compliance; Locks (CanNotDelete/ReadOnly) block deletes/edits.",
+        "questionCount": 98
+      },
+      {
+        "id": "az-cost-management",
+        "domain": "management-governance",
+        "title": "Cost Management: Pricing Calculator, TCO, Reservations & Budgets",
+        "masterRule": "Pricing Calculator = estimate future Azure spend; TCO Calculator = compare on-prem vs Azure; Cost Management/Budgets = track/alert actual spend; Reservations/Savings Plans = 1-3yr discounts; Spot = preemptible.",
+        "questionCount": 33
+      },
+      {
+        "id": "az-deploy-iac",
+        "domain": "management-governance",
+        "title": "Deployment & IaC: ARM Templates, Bicep, CLI, PowerShell, Cloud Shell & Arc",
+        "masterRule": "ARM (JSON) & Bicep = declarative IaC; Cloud Shell = browser Bash (CLI) + PowerShell; Azure Arc = manage hybrid/on-prem/multi-cloud resources from Azure.",
+        "questionCount": 51
+      },
+      {
+        "id": "az-monitoring",
+        "domain": "management-governance",
+        "title": "Monitoring & Compliance: Azure Monitor, Advisor, Service Health & Trust",
+        "masterRule": "Azure Monitor = metrics/logs/alerts/App Insights; Advisor = personalized best-practice recommendations; Service Health = Azure incidents/maintenance; Resource Health = individual resource; Trust Center/Purview = compliance.",
+        "questionCount": 71
+      }
+    ]
+  }
+}
